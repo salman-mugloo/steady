@@ -1,0 +1,52 @@
+Basic Geometrical Concepts|A point marks a location; a line extends indefinitely. A segment has two endpoints and a measurable length. Lengths of adjacent non-overlapping segments add.|AB+BC=AC when B lies between A and C|AB, BC and AC denote segment lengths. First establish the order of the three points.
+AB={n} cm, BC=3 cm, B between A,C. Find AC.~n+3~Travel from A through B to C; add the lengths.
+A midpoint splits a segment of length {4*n}. Distance from midpoint to an endpoint?~2*n~Both halves are equal.
+Points lie at −{n}, 0 and {2*n} on a ruler. Distance between outer points?~3*n~Lengths to the origin are {n} and {2*n}; add them.
+Points, Lines and Planes|Two distinct points determine one straight line. Three noncollinear points determine a plane. Counting lines by point pairs works only when no three points share a line.|Lines through pairs of N points, no three collinear: N(N−1)/2|N counts distinct points. Each pair gives one line only under the stated collinearity condition.
+How many distinct lines pass through two specified distinct points?~1~A unique straight line joins them.
+From {n+2} points with no three collinear, how many lines pass through one chosen point and another point?~n+1~Pair the chosen point with every other point once.
+With {n+2} points and no three collinear, how many different joining lines?~(n+2)*(n+1)//2~Count ordered endpoints then divide by two because reversing endpoints gives the same line.
+Lines and Angles|An angle measures turn between rays with a shared endpoint. A straight turn is 180° and a full turn is 360°. Opposite angles of crossing lines are equal.|Adjacent angles on a straight line sum to 180°|Adjacent angles share a vertex and a side. Subtract a known angle from a straight turn.
+Angle supplementary to {10*n}°?~180-10*n~Subtract the known angle from a straight turn.
+Two intersecting lines form an angle {10*n}°. Its vertically opposite angle?~10*n~Both are supplements of the same adjacent angle.
+Around a point three angles are 90°, {10*n}° and x. Find x.~270-10*n~Subtract both known angles from 360°.
+Parallel and Perpendicular Lines|Parallel lines in a plane never meet. A transversal crossing them creates equal corresponding and alternate angles. Perpendicular lines meet at right angles.|Co-interior angles sum to 180° when the lines are parallel|Identify two interior angles on the same side of the transversal before using this rule.
+A transversal crosses parallel lines at {10*n}°. Corresponding angle?~10*n~Corresponding angles have equal turns.
+One interior angle is {10*n}°. Its same-side interior partner?~180-10*n~These angles supplement each other.
+An acute transversal makes {5*n}° with a horizontal parallel. Its acute angle with a vertical perpendicular?~90-5*n~Subtract its horizontal inclination from a right angle.
+Triangles|A triangle has three straight sides. Its interior angles add to a straight turn. Any two sides must together exceed the third for a nondegenerate triangle.|A+B+C=180°; abs(a−b) < c < a+b|A, B and C are angles. Lowercase a, b and c are lengths. Equality in a triangle inequality gives a flat shape.
+Find the third angle when two are 60° and {5*n}°.~120-5*n~Subtract both known angles from 180°.
+Sides {n+2} and {n+3}: largest integer third side?~2*n+4~The third side must be strictly less than their sum.
+Exterior angle 120°, one remote interior angle {5*n}°. Other remote angle?~120-5*n~Exterior angle equals the sum of the two remote interior angles.
+Types and Properties of Triangles|An isosceles triangle has two equal sides and equal opposite angles. An equilateral triangle has all sides equal. Classify angles separately from side lengths.|Isosceles base angle = (180°−vertex angle)/2|The vertex angle lies between the equal sides. The other two angles split the remaining turn equally.
+In an equilateral triangle, what is each angle in degrees?~60~Divide 180 by three equal angles.
+An isosceles triangle has vertex angle {10*n}°. Find a base angle.~90-5*n~Subtract the vertex angle and share the remainder equally.
+Isosceles sides are {n+4} each and perimeter {3*n+10}. Base length?~n+2~Subtract twice the equal side from the perimeter.
+Congruence and Similarity|Congruent figures match in shape and size. Similar figures match in shape but can scale. Corresponding lengths scale once and areas scale twice.|If length factor is k, area factor is k²|k is a corresponding new length divided by its old length. Square this ratio when comparing areas.
+A similar copy doubles a side of {n} cm. Corresponding side?~2*n~Multiply the original length by the scale.
+Similar triangles have length ratio 1:3. Small area {n}. Larger area?~9*n~Square the length factor before scaling area.
+Similar triangles have areas {4*n} and {9*n}. Small perimeter 20 cm. Larger perimeter?~30~Area ratio is 4:9 so length ratio is 2:3; scale the perimeter.
+Pythagorean Theorem|In a right triangle the hypotenuse lies opposite the right angle. Its square equals the sum of the squares of the other two sides. Do not apply this equality to arbitrary triangles.|a²+b²=c², where c is the hypotenuse|a and b are perpendicular legs and c is the opposite, longest side.
+Right triangle legs {3*n} and {4*n}. Hypotenuse?~5*n~Square both legs, add, then take the positive root.
+Ladder length {5*n} m, foot {3*n} m from wall. Height?~4*n~Subtract horizontal distance squared from ladder length squared and take the root.
+A rectangle has diagonal {13*n} and width {5*n}. Perimeter?~34*n~Find length {12*n} by Pythagoras, then double length plus width.
+Quadrilaterals|Four-sided polygons have angle sum 360° because a diagonal splits them into two triangles. Parallelograms have equal opposite angles and supplementary adjacent angles.|A+B+C+D=360°|A through D are the four interior angles of a simple quadrilateral.
+Fourth angle if three are 90°, 90° and {10*n}°?~180-10*n~Subtract three angles from 360°.
+A parallelogram has one angle {10*n}°. Adjacent angle?~180-10*n~Parallel opposite sides give supplementary adjacent angles.
+A rhombus has diagonals {6*n} and {8*n}. Perimeter?~20*n~Half-diagonals form right legs {3*n} and {4*n}; side {5*n} repeats four times.
+Polygons|A polygon is a closed chain of straight sides. Drawing diagonals from one vertex of a convex polygon creates N−2 triangles. Exterior turning angles add to one complete turn.|Interior sum = 180°(N−2); regular exterior angle = 360°/N|N counts sides. The exterior-angle expression assumes a regular polygon.
+Interior angle sum of a convex {n+3}-gon?~180*(n+1)~Multiply the number of triangles by 180°.
+How many diagonals can one vertex of a convex {n+4}-gon have?~n+1~Exclude the vertex itself and its two neighbours.
+Count all diagonals in a convex {n+4}-gon.~(n+4)*(n+1)//2~Count diagonals from each vertex then halve to remove double counting.
+Circles|All points on a circle are the same distance from its centre. A diameter passes through the centre. A central angle is twice an inscribed angle subtending the same arc.|diameter = 2r; central angle = 2 × inscribed angle on the same arc|r is the radius. To apply the angle relation, check that both angles intercept the same arc.
+Radius {n} cm. Diameter?~2*n~Two radii span the centre.
+Inscribed angle {5*n}° subtends an arc. Central angle on that arc?~10*n~Double the inscribed angle.
+A triangle is inscribed with a diameter as one side. One acute angle is {5*n}°. Other acute angle?~90-5*n~The angle opposite the diameter is 90°; subtract from 90°.
+Chords, Tangents and Secants|A chord joins two points on a circle. A tangent touches once, perpendicular to the radius there. A secant crosses twice. Segment products from the same external point agree.|tangent² = external secant × whole secant|Measure the tangent and both secant distances from the same external point.
+Radius to a point of tangency forms what angle with the tangent?~90~A tangent is perpendicular to the contact radius.
+Radius {5*n}; chord distance from centre {3*n}. Full chord length?~8*n~Perpendicular bisects chord; Pythagoras gives half-length {4*n}.
+External secant segment {n}, full secant {9*n}. Positive tangent length?~3*n~Multiply external by whole, then square-root the product.
+Coordinate Geometry|Ordered pairs locate points by horizontal and vertical displacement. Coordinate differences form the legs of a right triangle. Negative coordinates are positions, not negative lengths.|distance = √((x₂−x₁)²+(y₂−y₁)²); midpoint = coordinate-wise average|(x₁,y₁) and (x₂,y₂) are the endpoints. Use the same length scale on both axes.
+From ({n},2) to ({n+4},2), what distance?~4~Only the horizontal coordinate changes.
+Midpoint x-coordinate between (−{n},0) and ({3*n},8)?~n~Add x-coordinates and halve.
+Distance between (1,2) and ({1+3*n},{2+4*n})?~5*n~Horizontal and vertical changes form a scaled 3:4:5 triangle.

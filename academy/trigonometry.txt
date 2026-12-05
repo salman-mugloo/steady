@@ -1,0 +1,52 @@
+Introduction to Trigonometry|Two right triangles with the same acute angle have proportional sides. Their side ratios depend on that angle, not on the size of the triangle. This lets us estimate inaccessible heights.|opposite/hypotenuse stays constant when similar triangles are scaled|Identify sides relative to the same acute angle in each triangle.
+A right triangle has opposite 3 and hypotenuse 5. Opposite side in a similar triangle with hypotenuse {5*n}?~3*n~Keep the ratio 3/5.
+Opposite/adjacent is 3/4 and adjacent side is {4*n}. Opposite side?~3*n~Multiply adjacent length by the fixed ratio.
+Two similar right triangles have hypotenuses 5 and {5*n}. If the first area is 6, what is the second area?~6*n*n~Each length scales by {n}; area scales by its square.
+Angles and Measurements|An angle describes rotation. A full turn is 360 degrees. Counterclockwise turns are usually positive; angles differing by a full turn point in the same direction.|equivalent directions: θ + 360°k for integer k|θ is the starting direction and k any integer number of complete turns.
+How many degrees in {n} complete turns?~360*n~Each turn contributes 360 degrees.
+Least nonnegative angle pointing the same way as {360*n+30}°?~30~Remove {n} whole turns.
+A wheel turns clockwise {360*n+45}°. Standard positive direction angle in [0°,360°)?~315~Remove whole turns; clockwise 45° is counterclockwise 315°.
+Degrees and Radians|A radian is the central angle that cuts off an arc equal in length to its radius. A complete circle spans 2π radians. The arc-length formula uses radians only.|θ radians = degrees × π/180; arc length = rθ|θ is measured in radians for arc length, and r is the radius.
+How many degrees equal π radians?~180~Half a full turn equals half of 360°.
+Convert {n}π/6 radians into degrees.~30*n~Multiply by 180/π and cancel π.
+A circular path has radius {3*n} m. An arc is {6*n} m. Central angle in radians?~2~Divide arc length by radius.
+Right-Angled Triangles|The hypotenuse faces the right angle. Opposite and adjacent depend on the acute reference angle. Draw and label the triangle before using a ratio.|hypotenuse² = opposite² + adjacent²|Use perpendicular legs for opposite and adjacent. The hypotenuse always faces the right angle.
+Opposite leg {3*n}, adjacent leg {4*n}. Hypotenuse?~5*n~Apply the square-root of the sum of squares.
+Hypotenuse {13*n} and adjacent leg {12*n}. Opposite length?~5*n~Subtract the squared adjacent side from squared hypotenuse.
+A ramp rises {3*n} over horizontal {4*n}. Extra distance along ramp compared with horizontal?~n~Ramp length is {5*n}; subtract the horizontal distance.
+Six Trigonometric Ratios|For an acute angle, sine, cosine and tangent compare opposite O, adjacent A and hypotenuse H. Their reciprocals cosecant, secant and cotangent reverse the corresponding ratios. Do not divide by zero.|sin=O/H, cos=A/H, tan=O/A; csc=H/O, sec=H/A, cot=A/O|O, A and H mean opposite, adjacent and hypotenuse, relative to angle θ.
+O=3, A=4, H=5. Give sin θ as a decimal.~.6~Divide opposite by hypotenuse.
+cos θ=4/5. Give sec θ as a decimal.~1.25~Take the reciprocal: 5/4.
+Acute θ has cot θ=4/3. What is 3 csc θ?~5~Use a 3:4:5 triangle; csc is 5/3.
+SOH-CAH-TOA|Select a ratio containing the known side and the side you want. SOH pairs sine with opposite and hypotenuse; CAH pairs cosine with adjacent and hypotenuse; TOA pairs tangent with opposite and adjacent.|O=H sin θ; A=H cos θ; O=A tan θ|Pick the relation that includes your unknown and the given side.
+H={2*n}, sin θ=0.5. Opposite length?~n~Multiply hypotenuse by sine.
+A={4*n}, cos θ=0.8. Hypotenuse?~5*n~Divide adjacent by cosine.
+A slope has tan θ=3/4 and vertical rise {3*n}. Length along slope?~5*n~Horizontal is {4*n}; apply Pythagoras to the two legs.
+Standard Angles|Split an equilateral triangle to get the 30° and 60° ratios. A right isosceles triangle gives 45°. Read 0° and 90° from the axes on a unit circle.|sin 30°=1/2, sin 45°=√2/2, sin 60°=√3/2|θ is measured in degrees here. A squared sine means square the ratio after evaluating it.
+Evaluate {2*n} sin 30°.~n~Use one half for the sine.
+Evaluate {2*n} sin²45°.~n~Squaring √2/2 gives one half.
+Evaluate {4*n}(sin²60°−sin²30°).~2*n~The squares are three quarters and one quarter; take their difference.
+Trigonometric Tables|Read a table by choosing both the correct angle column and the correct ratio row. Sine climbs from 0 to 1 over the first quadrant; cosine moves the other way. Tangent at 90° is undefined.|tan θ = sin θ / cos θ where cos θ ≠ 0|Choose a row for the function and a column for the angle. Division by zero is undefined.
+What is sin 90°?~1~The unit-circle point at the top has y-coordinate 1.
+Evaluate {n} cos 0° + {n} sin 0°.~n~Use the table values 1 and 0 respectively.
+Evaluate {n} tan 45° + {2*n} cos 60°.~2*n~Read tan 45° as 1 and cos 60° as one half.
+Trigonometric Identities|An identity holds for every angle where both expressions are defined. Replace a ratio by its equivalent sides or complementary angle to simplify without guessing the angle.|sin(90°−θ)=cos θ; tan θ=sin θ/cos θ|θ is the angle. Its complement is the angle needed to complete a right angle.
+If cos θ=0.8, find sin(90°−θ).~.8~Complementary acute angles swap opposite and adjacent.
+At acute θ, sin θ=3/5 and cos θ=4/5. Find tan θ.~.75~Divide 3/5 by 4/5.
+Evaluate {n} tan θ cos θ / sin θ for acute θ.~n~Replace tan by sin/cos and cancel the nonzero factors.
+Pythagorean Identities|On a unit circle, x²+y²=1. Substituting cosine and sine gives an identity for every angle. Dividing by cosine squared gives the secant identity when defined.|sin²θ+cos²θ=1; 1+tan²θ=sec²θ|The superscript two squares the function value, so sin²θ means (sin θ)².
+If sin²θ=0.36, find cos²θ.~.64~Subtract the sine squared from one.
+Acute θ has sin θ=0.6. Find cos θ.~.8~Square 0.6, subtract from one, then take the positive root.
+If tan θ=3/4, evaluate 16 sec²θ.~25~Add one to 9/16 then multiply by 16.
+Unit Circle|On a circle of radius one, the point at angle θ has coordinates (cos θ,sin θ). Signs depend on the quadrant, and rotations by 360° repeat coordinates.|x=cos θ and y=sin θ on the unit circle|x and y are horizontal and vertical coordinates. θ is measured counterclockwise from the positive x-axis.
+What is the x-coordinate at 180°?~-1~The point lies one unit left of the origin.
+Find 2 cos 120°.~-1~The reference angle is 60° and cosine is negative in quadrant II.
+A point in quadrant III has x=−0.6. Find its y-coordinate.~-.8~Compute √(1−0.36); choose the negative sign for quadrant III.
+Heights and Distances|An angle of elevation is measured above the horizontal line through the observer. Tangent relates vertical change to horizontal distance. Add eye height if the question asks for full object height.|object height = eye height + horizontal distance × tan θ|θ is the elevation angle at the observer. Horizontal distance begins directly below the observation point.
+Standing {n} m from a pole at ground level, elevation is 45°. Height?~n~The vertical rise equals horizontal distance at 45°.
+At horizontal distance {4*n} m, tan θ=3/4, eye height 1.5 m. Tower height?~3*n+1.5~Find the rise above eye level then add 1.5 m.
+At one point tan elevation is 1; after stepping {n} m directly away it is 1/2. Height above eye level?~n~Let initial distance be h. Then h/(h+{n})=1/2, so 2h=h+{n}.
+Trigonometric Equations|Unlike a linear equation, a trigonometric equation can repeat its solutions. Find a reference angle, choose the correct quadrants, then restrict to the stated interval.|sin θ=sin α gives θ=α+360°k or θ=180°−α+360°k|α is one known solution, θ a candidate and k an integer. Keep only solutions in the requested interval.
+Smallest positive angle in degrees satisfying sin θ=1/2?~30~Use the standard-angle table in quadrant I.
+For 0°≤θ<360°, larger solution of sin θ=1/2?~150~Sine is positive in quadrants I and II; reflect 30° across 90°.
+How many solutions of tan θ=1 lie in 0°≤θ<{180*n}°?~n~The first is 45° and solutions repeat every 180°; one lies in each half-turn.

@@ -1,0 +1,82 @@
+# 2D Mensuration
+Perimeter|Perimeter measures distance around the boundary. Trace the outside exactly once. Internal edges disappear when figures are joined.|P = sum of outer side lengths in a common unit|P is boundary length. Count an edge only if it touches the outside.
+A fence encloses a square of side {n} m. Fence length?~4*n~Count four equal exterior sides.
+Rectangle sides {n} and {n+3}. Find perimeter.~4*n+6~Both lengths and both widths are exposed.
+Two squares of side {n} share a whole side. Combined perimeter?~6*n~Start with eight side lengths; remove both copies of the shared edge.
+Area|Area counts square units covering a surface. Multiplying lengths introduces square units; changing the length unit changes the area conversion twice.|1 m² = 100 × 100 cm² = 10,000 cm²|Square both parts of a length conversion when converting an area.
+How many unit squares cover {n} rows of 5?~5*n~Multiply rows by squares per row.
+Convert {n} m² to square centimetres.~10000*n~Scale both dimensions by 100.
+A floor is {2*n} m by 3 m. How many square tiles of side 0.5 m cover it?~24*n~Divide the floor area by 0.25 m² per tile.
+Square|A square has equal sides and right angles. Knowing one side determines both its boundary and its area.|A=s²; P=4s, where s is side length|A measures enclosed area and P the boundary length.
+Area for side {n} cm?~n*n~Multiply equal perpendicular sides.
+A square perimeter is {8*n} cm. Find area in cm².~4*n*n~Divide by four for side {2*n}, then square.
+A square path surrounds a square garden of side {n} m. Outer side is {n+2}. Path area?~4*n+4~Subtract inner square area from outer square area.
+Rectangle|A rectangle is tiled in rows and columns. Area is the product of perpendicular sides; a given perimeter alone cannot determine area.|A=lw; P=2(l+w)|l and w are rectangle length and width. Add pairs for perimeter and multiply for area.
+Area of a {n} by 6 rectangle?~6*n~Multiply length by width.
+Area is {12*n}, width 4. Length?~3*n~Divide the area by its known dimension.
+Rectangle perimeter {6*n+4}, width {n}. Area?~n*(2*n+2)~Halve perimeter, subtract width to find length, then multiply.
+Triangle area|Two identical triangles make a parallelogram with the same base and perpendicular height. That is why triangle area uses half the base-height product.|A=bh/2; h is perpendicular to the chosen base|A is area, b is the base and h is its perpendicular height.
+Base {2*n} cm, height 5 cm. Area?~5*n~Multiply base by height and halve.
+Area {6*n}, base {3*n}. Height?~4~Double the area and divide by the base.
+A median divides a triangle of base {4*n}, height 6 into two triangles. Area of one?~6*n~Each has half the original base and the same altitude.
+Parallelogram|Cutting a triangle from one side and sliding it to the other forms a rectangle. The slanted edge is not generally the perpendicular height.|A=bh using perpendicular height h|A is area, b the base and h the perpendicular separation of the parallel sides.
+Base {3*n}, perpendicular height 4. Area?~12*n~Multiply base by perpendicular height.
+Area {15*n} and base 5. Perpendicular height?~3*n~Divide area by base.
+Sides {3*n} and {4*n}; altitude to longer side 3. Altitude to shorter side?~4~Compute area {12*n}, then divide by {3*n}.
+Rhombus|A rhombus has four equal sides. Its perpendicular diagonals divide its area into four right triangles.|A=d₁d₂/2 using full diagonals|d₁ and d₂ are the lengths of both complete diagonals.
+Diagonals {2*n} and 6. Area?~6*n~Halve their product.
+Area {12*n}, one diagonal {3*n}. Other diagonal?~8~Double area and divide by known diagonal.
+Diagonals {6*n} and {8*n}. Height relative to a side?~round(4.8*n,2)~Area is {24*n*n}; side from half-diagonals is {5*n}; divide area by side.
+Trapezium|A trapezium has a pair of parallel sides. Pair two identical copies to form a parallelogram, giving the average parallel length times the separation.|A=(a+b)h/2 for parallel sides a,b|h is the perpendicular gap between the parallel sides. Multiply by their average length.
+Parallel sides {n} and {n+4}, height 2. Area?~2*n+4~Use their average length and multiply by height.
+Area {12*n}; parallel sides {2*n} and {4*n}. Height?~4~Divide area by their mean {3*n}.
+Height 4, area {8*n+8}; one parallel side {n}. Other side?~3*n+4~Double area and divide by height to obtain the sum of parallel sides, then subtract the known side.
+Circle area and circumference|The boundary length is proportional to radius; area grows as its square. A ring is the difference between two concentric disks.|C=2πr; A=πr²; r is radius|C is circumference, A enclosed area and π the circumference-to-diameter ratio.
+Radius {n}. What is circumference divided by π?~2*n~Use the diameter as the coefficient of π.
+Disk area is {4*n*n}π. Radius?~2*n~Divide by π and take a positive square root.
+Ring has radii {n} and {n+2}. What is its area divided by π?~4*n+4~Subtract the smaller squared radius from the larger one.
+Sector and semicircle|A sector is the fraction of a disk swept by a central angle. Its perimeter includes the arc and straight edges. A semicircle includes a diameter.|sector area = θπr²/360; arc = θ(2πr)/360 with θ in degrees|θ is the central angle and r is radius. The fraction θ/360 selects part of the whole circle.
+Semicircle radius {2*n}. Area divided by π?~2*n*n~Halve the full disk area.
+Quarter-circle radius {2*n}. Arc length divided by π?~n~Take one quarter of the full circumference.
+Semicircle radius {n}. Using π=3.14, total perimeter?~round(5.14*n,2)~Add the half-circumference 3.14r and the straight diameter 2r.
+# 3D Mensuration
+Cube|A cube stacks identical square layers. Each of six faces is the same square. Volume counts cubic units, not the squares on the outside.|V=s³; total area=6s²|s is one edge and V volume. The six square faces give total surface area.
+Cube of side {n}. Volume?~n**3~Multiply length, width and height.
+Cube volume {8*n**3}. Find surface area.~24*n*n~Side is {2*n}; add six squares of that side.
+A cube with side {n+2} is painted then cut into unit cubes. Count cubes with no painted face.~n**3~Remove one outer layer from every side; the inner cube has side {n}.
+Cuboid|A rectangular box has three pairs of matching opposite faces. Distinguish the space it holds from the material used to wrap it.|V=lwh; total area=2(lw+lh+wh)|l, w and h are length, width and height. Opposite faces come in equal pairs.
+Volume of box {n} × 3 × 4?~12*n~Multiply its three interior dimensions.
+Volume {24*n}, base {2*n} × 3. Height?~4~Divide volume by base area {6*n}.
+Open box dimensions {n} × 3 × 4, height 4. Material area?~11*n+24~Add base {3*n}, two long walls {8*n}, and two end walls 24.
+Cylinder|A right circular cylinder stacks equal disks. Unrolling its wall gives a rectangle with width equal to base circumference.|V=πr²h; curved area=2πrh|r is base radius, h perpendicular height and V volume. Unrolling the curved side gives a rectangle.
+Radius {n}, height 3. Volume divided by π?~3*n*n~Multiply squared radius by height.
+Radius {n}, height 5. Curved area divided by π?~10*n~Use circumference times height.
+With constant volume, doubling radius makes height what percentage of its former value?~25~Base area quadruples, so height must fall to one quarter.
+Cone|A cone occupies one third of a cylinder with the same base and perpendicular height. Slant height measures the sloped surface and is not vertical height.|V=πr²h/3; curved area=πrℓ; ℓ²=r²+h² for a right cone|r is radius, h vertical height and ℓ slant height. Use ℓ only for the curved area.
+Radius {n}, height 3. Volume divided by π?~n*n~Divide the matching cylinder volume by three.
+Radius {3*n}, vertical height {4*n}. Slant length?~5*n~Use the right triangle in an axial cross-section.
+Radius {3*n}, height {4*n}. Total surface area divided by π?~24*n*n~Slant is {5*n}; add rℓ and r².
+Sphere|Every point on a sphere lies the same distance from its centre. Volume scales with the cube of radius, while surface area scales with its square.|V=4πr³/3; surface area=4πr²|r is the radius and V the volume inside the sphere.
+Radius {n}. Surface area divided by π?~4*n*n~Multiply the squared radius by four.
+Radius {3*n}. Volume divided by π?~36*n**3~Cube the radius, then multiply by four thirds.
+A sphere of radius {2*n} is recast into spheres of radius {n}. How many without waste?~8~Divide volumes: the radius ratio of two is cubed.
+Hemisphere|Cutting a solid sphere through its centre halves volume and curved area. The cut exposes one extra flat disk for total surface area.|V=2πr³/3; curved area=2πr²; total area=3πr²|r is radius. Include the circular base when total area is requested.
+Hemisphere radius {n}. Curved area divided by π?~2*n*n~Halve the surface of the original sphere.
+Solid hemisphere radius {n}. Total area divided by π?~3*n*n~Include the flat disk as well as the curve.
+Hemisphere radius {3*n}. Capacity divided by π?~18*n**3~Take half of the volume of the corresponding sphere.
+Prism|A prism keeps the same polygonal cross-section along its length. Every thin slice has the same area, so stacking slices multiplies area by height.|V=Bh; right prism lateral area=base perimeter × h|B is the area of one base and h the perpendicular distance between the parallel bases.
+Base area {2*n}, height 5. Volume?~10*n~Stack base area through five units of height.
+Triangular prism base legs {n} and 4 perpendicular; length 6. Volume?~12*n~Triangular base area is {2*n}; multiply by six.
+Right prism has base perimeter {6*n}, base area {2*n}, height 5. Total surface area?~34*n~Add both end areas to lateral area {30*n}.
+Pyramid|A pyramid tapers from a polygonal base to an apex. Its perpendicular height controls volume; triangular face altitudes control surface area.|V=Bh/3; regular pyramid lateral area=base perimeter × slant height / 2|B is base area and h perpendicular height. Use a face’s slant height for its triangular area.
+Base area {3*n}, height 6. Volume?~6*n~Divide base times height by three.
+Square base side {2*n}, height 3. Volume?~4*n*n~Square the side before multiplying by one third of height.
+Regular square pyramid base side {2*n}, face altitude {3*n}. Total area?~16*n*n~Four triangular faces total {12*n*n}; add the square base.
+Volume|Volume measures enclosed space in cubic units. Capacity conversions come from cubing the linear scale; 1 litre is a cube 10 cm on each side.|1 L=1000 cm³; 1 m³=1000 L|L denotes litres. Convert all three dimensions to the same unit before multiplying.
+Convert {n} litres to cm³.~1000*n~Multiply by the number of cubic centimetres in a litre.
+A tank has volume {3*n} m³. Litres at half capacity?~1500*n~Halve the cubic metres then multiply by 1000.
+A tank base is {100*n} cm². Pour in {n} litres. Rise in cm?~10~Convert added volume to {1000*n} cm³ and divide by base area.
+Curved and total surface area|Curved area counts only a rounded wall. Total area includes exposed bases. Joined surfaces hidden inside a solid are not counted.|closed cylinder total = 2πrh+2πr²; open top removes one base|r is radius and h height. Include only the circular ends physically present.
+Cylinder r={n}, h=2. Curved area divided by π?~4*n~Use only the wall, 2rh.
+Open-top cylinder r={n}, h=2. Exterior area divided by π?~4*n+n*n~Add one bottom disk to the wall.
+A hemisphere caps a cylinder of radius {n}, cylinder height 3. Exposed area including bottom, divided by π?~3*n*n+6*n~Add hemisphere curve, cylinder wall and one bottom; omit the joined circles.

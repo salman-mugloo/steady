@@ -1,0 +1,60 @@
+Introduction to Algebra|A letter can stand for a number before we know it. Translate a phrase into operations; substituting a number tests your translation.|twice a number plus three = 2x+3|x represents the unknown quantity. Translate words in their stated order.
+If x={n}, find 2x+3.~2*n+3~Double x before adding three.
+A notebook costs x rupees. Three notebooks and a ₹5 pen cost how much when x={n}?~3*n+5~Multiply the unit price by three then add the fixed cost.
+A machine doubles input then adds 3. Its output is {4*n+3}. Input?~2*n~Undo operations in reverse: subtract 3, then halve.
+Variables and Constants|A variable may change between observations. A constant stays fixed in the model. A coefficient multiplies a variable; it is not the fixed charge.|C = ax+b, unit charge a and fixed charge b|C is the total charge for x units at price a plus fixed charge b.
+In C=4x+{n}, what is the fixed charge?~n~Set x to zero; only the constant remains.
+At ₹{n} per km plus ₹8, what does a 3 km trip cost?~3*n+8~Multiply distance by unit rate and add the base.
+Two trips of 2 km and 5 km cost ₹{2*n+8} and ₹{5*n+8}. Rate per km?~n~Subtract costs to cancel the constant; divide by the extra three kilometres.
+Algebraic Expressions|An expression describes a quantity but makes no equality claim. Terms are separated by addition or subtraction. Evaluate powers before combining terms.|ax²+bx+c at x=t becomes at²+bt+c|a, b and c are fixed coefficients. Substitute t at every appearance of x.
+Evaluate x+7 at x={n}.~n+7~Substitute for the letter.
+Evaluate 2x²−3x at x={n}.~2*n*n-3*n~Square first, then form both products and subtract.
+A square of side x has a strip of area 2x removed. Remaining area at x={n+3}?~(n+3)**2-2*(n+3)~Start with x² and subtract 2x, not 2 from each side.
+Algebraic Identities|An identity is true for every permitted input. Expanding a square counts two cross products, which explains the middle term.|(a+b)²=a²+2ab+b²; (a−b)(a+b)=a²−b²|a and b may represent numbers or whole expressions. Keep the middle term when squaring a sum.
+Find the middle term value 2ab if a={n}, b=3.~6*n~Multiply both factors and double.
+Compute {10*n+1}² using a nearby round number.~(10*n+1)**2~Square {10*n}, add twice {10*n}, then add one.
+Compute {10*n-1} × {10*n+1} mentally.~100*n*n-1~The factors straddle {10*n}; subtract 1 from its square.
+Addition and Subtraction of Expressions|Like terms have identical variable parts. Combine their coefficients. A minus sign before a bracket reverses every sign inside.|ax+bx=(a+b)x|a and b are the coefficients of the same variable x to the same power.
+Coefficient of x in {n}x+3x?~n+3~Add coefficients, leaving x unchanged.
+Constant term of (2x+{n+5})−(x+{n})?~5~Subtract the whole second expression.
+At x={n}, evaluate (3x−2)−(x−5).~2*n+3~Distribute the minus to get 3x−2−x+5, then combine.
+Multiplication and Division|Distributivity multiplies every term in a bracket. Cancel factors, never isolated terms in a sum. Division requires a nonzero divisor.|a(b+c)=ab+ac|a multiplies each term in the parentheses.
+Evaluate 3(x+2) at x={n}.~3*(n+2)~Add inside brackets and multiply by three.
+Coefficient of x in (x+{n})(x+2)?~n+2~The cross products are 2x and {n}x.
+For x={n}, simplify (6x²+9x)/(3x) and evaluate.~2*n+3~Factor 3x from the numerator; x is nonzero so cancel.
+Factorisation|Factoring reverses multiplication. Pull out a common factor or look for two numbers whose sum and product match the polynomial.|x²+(a+b)x+ab=(x+a)(x+b)|Find two constants a and b whose product and sum match the quadratic coefficients.
+Factor {2*n}x+{3*n}. What positive common numerical factor is largest?~n~The coefficients share {n} while 2 and 3 share no factor.
+In x²+{n+2}x+{2*n}=(x+2)(x+k), find k.~n~Compare constant products: 2k={2*n}.
+At x={n+1}, evaluate (x²−{n*n})/(x−{n}).~2*n+1~Factor the difference of squares; cancel the nonzero factor and evaluate x+{n}.
+Linear Equations|An equation balances two expressions. Apply the same reversible operation on both sides until the unknown is isolated.|ax+b=c gives x=(c−b)/a if a≠0|x is the unknown, a its nonzero coefficient, b the constant added and c the known result.
+Solve x+4={n+4}.~n~Subtract four from both sides.
+Solve 3(x−2)={3*n}.~n+2~Divide by three before adding two.
+A taxi charges ₹8 plus ₹3 per km. Bill ₹{3*n+8}. Distance?~n~Remove the fixed charge then divide by the per-km price.
+Simultaneous Equations|Two equations constrain the same unknowns. Elimination adds or subtracts equations to cancel one unknown; substitution then recovers the other.|x+y=S and x−y=D imply x=(S+D)/2|S is the sum and D the signed difference of the two unknowns x and y.
+If x+y={2*n} and y={n-1}, find x.~n+1~Substitute the known y into the sum.
+If x+y={2*n+2} and x−y=2, find x.~n+2~Add equations to eliminate y and divide by two.
+There are {2*n} bicycles and tricycles with {5*n} wheels total. How many tricycles?~n~Two wheels per vehicle account for {4*n}; each extra wheel signals a tricycle.
+Quadratic Equations|A quadratic has a nonzero x² coefficient. Factoring works because a product equals zero only if a factor is zero. The discriminant tells how many real roots exist.|For ax²+bx+c=0: x=(−b±√(b²−4ac))/(2a)|a, b and c are the coefficients, with a nonzero. The ± gives the two candidate roots.
+Positive root of x²={n*n}?~n~The two roots are opposite; select the positive one.
+Larger root of (x−{n})(x−{n+3})=0?~n+3~Set each factor to zero and compare.
+Rectangle area {n*(n+2)} m², length exceeds width by 2 m. Width?~n~Set w(w+2) equal to area; reject the negative root.
+Polynomials|A polynomial is a finite sum of powers with nonnegative integer exponents. Its degree is the highest exponent with nonzero coefficient. Evaluating at a division point gives the remainder.|Remainder on division by x−a is P(a)|P is the polynomial and a the number substituted for x to find the remainder.
+Degree of 3x^{n+2}+x+1?~n+2~Read the greatest exponent.
+Remainder of x²+2x+1 divided by x−{n}?~(n+1)**2~Evaluate at x={n}; the divisor term vanishes.
+If x−{n} divides x²+kx−{2*n*n}, find k.~n~Set P({n})=0 and solve the resulting linear equation.
+Exponents and Powers|An exponent counts repeated factors. Division subtracts exponents only for nonzero bases. Negative powers turn a nonzero quantity into a reciprocal.|aᵐ/aᵏ=aᵐ⁻ᵏ; (aᵐ)ᵏ=aᵐᵏ|a is a nonzero common base. m and k are exponents. For a power of a power multiply the exponents.
+Find exponent of 3 in 3^{n} × 3².~n+2~Combine the factors of the same base.
+Find exponent in (2^{n})³.~3*n~Each of three factors contributes {n} twos.
+Solve 2ˣ × 4 = 2^{n+4}.~n+2~Write 4 as 2²; compare exponents x+2 and {n+4}.
+Logarithms|A logarithm asks which exponent gives a target. With positive base other than 1 and positive argument, log reverses exponentiation.|logᵦ(t)=x exactly when bˣ=t|b is a positive base unequal to 1, t a positive input and x the resulting exponent.
+Find log₂({2**n}).~n~Count the factors of two.
+Find log₁₀(10^{n} × 100).~n+2~Replace 100 by 10² and combine powers.
+Solve log₂(x) + 1 = {n+1}.~2**n~Subtract one then raise 2 to the resulting exponent; x must be positive.
+Inequalities|An inequality describes a set of permitted values. Multiplying by a negative reverses order, just as negating points reflects the number line.|−ax < b implies x > −b/a when a>0|x is the unknown and a is positive. Division by −a reverses the inequality sign.
+Smallest integer x satisfying x>{n}?~n+1~The endpoint is excluded.
+Largest integer x satisfying 2x+1 ≤ {2*n+1}?~n~Subtract one and divide by positive two.
+Smallest integer x satisfying −3x < −{3*n}?~n+1~Divide by −3 and reverse the inequality; exclude equality.
+Sequences and Series|A sequence lists terms; a series sums them. Arithmetic sequences add a fixed difference. Pairing first and last terms quickly sums the list.|aₖ=a₁+(k−1)d; Sₖ=k(a₁+aₖ)/2|k is a positive term number, a₁ the first term, d the common difference and Sₖ the first k terms’ sum.
+Next term after {n}, {n+3}, {n+6} in an arithmetic sequence?~n+9~Add the common difference three.
+Term {n} of sequence starting 5 with difference 4?~5+4*(n-1)~Only {n-1} jumps separate first and requested term.
+Sum the first {n} terms of 2,4,6,…~n*(n+1)~Average the endpoints 2 and {2*n}; multiply by the number of terms.

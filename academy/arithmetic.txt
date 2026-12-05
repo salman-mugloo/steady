@@ -1,0 +1,188 @@
+# Number System
+Natural, whole and integers|Counting numbers start at 1. Zero joins them to form whole numbers; negative whole steps extend them to integers. Moving right adds and moving left subtracts.|final = initial + signed change|Use signed changes for movement relative to a starting point.
+A lift rises {2*n} floors from −{n}. Finish floor?~n~Add the rise to the negative starting floor.
+Count integers from −{n} through {n}.~2*n+1~Count negatives, zero and positives separately.
+Start at −{n}, rise {3*n}, then fall {n+2}. Final position?~n-2~First reach {2*n}, then subtract {n+2}.
+Rational and irrational numbers|A rational number is a ratio of integers with nonzero denominator. A positive integer has a rational square root precisely when it is a perfect square.|√(a²) = a for a ≥ 0|a is the magnitude whose principal square root is sought.
+Find √{n*n}.~n~Look for the nonnegative integer whose square is {n*n}.
+How many of √2, √{n*n} and {n}/3 are rational?~2~The integer root and the fraction are rational; √2 is not.
+Smallest positive multiplier making {2*n*n} a perfect square?~2~Separate it into 2 times {n}². Pair the remaining 2.
+Prime and composite numbers|A prime has exactly two positive divisors. A composite has more. One is neither prime nor composite. Factorising into primes lets us count choices of exponents.|Divisors of pᵃqᵇ: (a+1)(b+1), for distinct primes p,q|a and b count copies of the primes p and q in the factorisation.
+How many positive divisors does the prime 7 have?~2~Only 1 and 7 divide it.
+Count positive divisors of 2^{n}.~n+1~Choose zero to {n} copies of 2.
+Count even positive divisors of 2^{n} × 3².~3*n~Choose at least one two in {n} ways and zero to two threes in three ways.
+Even and odd numbers|Even integers split into two equal groups; odd integers leave one unit. Each successive pair of integers contains one of each.|Positive odd term k = 2k−1; even term k = 2k|k is the position in the list, starting at one.
+Find positive even term number {n}.~2*n~Double its position.
+Count odd integers from 1 to {2*n+1} inclusive.~n+1~Count {n} complete pairs and one final odd number.
+Sum the first {n} positive odd integers.~n*n~Their mean is {n} and their count is {n}.
+Factors and multiples|A factor divides without remainder. A multiple is a whole number of equal groups. Counting multiples can be faster than listing them.|Multiples of d from 1 to N: floor(N/d)|N is the upper limit and d is the divisor. Floor means round down to an integer.
+A factor pair of {6*n} contains 6. Find its partner.~n~Divide the product by 6.
+How many positive multiples of 5 do not exceed {5*n+3}?~n~Divide by 5 and discard the remainder.
+How many numbers from 1 to {12*n} are divisible by 4 or 6?~4*n~Add {3*n} and {2*n} then subtract {n} shared multiples of 12.
+HCF and LCM|HCF gives the largest group size dividing both quantities. LCM gives the first positive meeting point of repeated cycles.|HCF(a,b) × LCM(a,b) = ab for positive integers|a and b are the two positive numbers. Their product equals the product of their HCF and LCM.
+Largest packet size dividing {2*n} and {3*n}?~n~Factor out {n}; the remaining 2 and 3 are coprime.
+Bells repeat every {2*n} and {3*n} minutes. First common repeat?~6*n~Multiply common factor {n} by 6.
+HCF is {n}, LCM is {12*n}, one number is {3*n}. Find the other.~4*n~Divide HCF times LCM by the known number.
+Divisibility rules|The last digit tests 2, 5 and 10. Digit sums test 3 and 9; the last two digits test 4. For 11 use alternating digit sums.|Divisibility by 11: alternating digit sum is a multiple of 11|Start with either sign and alternate along the digits. Zero is also a multiple of eleven.
+Remainder of {9*n+2} divided by 9?~2~Remove the multiple {9*n}.
+Smallest digit d such that 2{n}d is divisible by 3?~(3-(2+n)%3)%3~Add the known digits; raise the sum to the next multiple of three if needed.
+In 2d{n}, find digit d giving divisibility by 11.~(2+n)%11~Set 2−d+{n} equal to zero or eleven.
+Remainders|The remainder counts what is left after making as many complete groups as possible. With positive divisor d it lies from zero through d−1.|N = dq+r; q is the quotient and 0 ≤ r < d|N is the dividend, d the positive divisor and r the remainder.
+Find {7*n+3} mod 7.~3~Remove {n} groups of 7.
+Find ({7*n+2})² mod 7.~4~Replace the base by 2 before squaring.
+Find the least nonnegative remainder of −{7*n+3} mod 7.~4~Add {7*(n+1)} to reach the required range.
+Fractions and decimals|A fraction counts equal parts of a whole. Decimals name tenths, hundredths and smaller parts. Convert to matching units before adding.|a/b + c/d = (ad+bc)/(bd)|a and c are numerators, b and d are nonzero denominators.
+How many hundredths equal {n}/10?~10*n~Multiply both numerator and denominator by ten.
+Give {n}/4 + {n}/2 as a decimal.~.75*n~Convert halves to quarters and add.
+A tank of {12*n} L loses half, then one third of the remainder. Litres left?~4*n~Half remains, then two thirds of that half remains.
+# Simplification
+BODMAS and order of operations|Brackets group work. Powers precede products; multiplication and division share priority and run left to right. Addition and subtraction come last.|a + b × c = a + (b × c)|a, b and c stand for numbers. Evaluate the multiplication before the addition.
+Evaluate {n}+3×4.~n+12~Multiply before adding.
+Evaluate ({n}+3)²−{n*n}.~6*n+9~Square the entire bracket; subtract the original square.
+Evaluate {12*n} ÷ 3 × 2 − {n}.~7*n~Divide first to get {4*n}, double, then subtract.
+Fractions and mixed operations|A mixed number combines whole units and a fraction. Convert to one fraction first. Division by a fraction is multiplication by its reciprocal.|a b/c = (ac+b)/c|a is the whole part and b/c the fraction, with c positive.
+How many halves in {n}½?~2*n+1~Each whole has two halves.
+Evaluate ({n}/2) ÷ (1/4).~2*n~Multiply by the reciprocal 4.
+Evaluate ({n}½ − ½) ÷ (2/3).~1.5*n~The bracket equals {n}; multiply it by 3/2.
+Squares and square roots|A square counts cells in a square array. Its principal root recovers the nonnegative side length.|A = s²; s = √A|A is square area and s is side length. Use square units for A.
+Area of a square of side {n}?~n*n~Multiply side by itself.
+A square has area {4*n*n} m². Find its side in metres.~2*n~Take the positive square root.
+Extra tiles needed to enlarge a square of side {n} to side {n+1}?~2*n+1~Subtract the two areas, counting the corner only once.
+Cubes and cube roots|A cube has three equal dimensions. The cube root finds the side from volume. Unlike square roots, cube roots can be negative.|V = s³; s = ∛V|V is cube volume and s is edge length. Use cubic units for V.
+Compute {n}³.~n**3~Multiply three equal factors.
+Find ∛(−{n**3}).~-n~Three negative factors give a negative product.
+How many cubes of side {n} fit a cube of volume {8*n**3}?~8~Its side is {2*n}; two small cubes fit along each axis.
+Surds and indices|A surd retains an exact irrational root. Extract square factors before adding like roots. For powers of the same base, add exponents when multiplying.|√(a²b) = a√b for a ≥ 0|a² is a perfect-square factor and b is the remaining nonnegative factor.
+Coefficient of √2 in √{2*n*n}?~n~Extract the square {n*n}.
+Find k if 2^{n} × 2³ = 2ᵏ.~n+3~Count all the factors of two.
+Coefficient of √2 in √{2*n*n} + √{8*n*n}?~3*n~Extract square factors giving coefficients {n} and {2*n}, then add.
+Approximation|Rounding replaces a quantity by a close value at a chosen precision. Round at the end unless an estimate is explicitly requested.|Nearest multiple of u: compare adjacent multiples of u|u is the rounding unit, such as ten for rounding to tens.
+Round {10*n+3} to the nearest ten.~10*n~The units digit 3 rounds down.
+Estimate {100*n+2} × 19 by rounding to hundreds and tens respectively.~2000*n~Multiply {100*n} by 20.
+Round {10*n+4} to tens before multiplying by 7. How much is lost?~28~Rounding loses 4 in each of seven copies.
+# Percentage
+Basic percentages|Percent means per hundred. Name the reference whole before deciding whether to multiply or divide.|part = whole × percent/100|The whole is the reference quantity. For 10 percent enter 10, then divide by 100.
+Find 10% of ₹{100*n}.~10*n~Divide the whole by ten.
+{3*n} of {12*n} answers are correct. Percentage correct?~25~Divide part by whole and multiply by 100.
+After spending 25%, ₹{75*n} remains. Original budget?~100*n~Divide the remaining amount by 0.75.
+Fraction to percentage conversion|Fractions and percentages can express the same share. Scale the fraction so its denominator is one hundred.|percent = 100 × numerator/denominator|The numerator counts selected equal parts and the denominator counts all equal parts.
+Convert {n}/10 to percent.~10*n~Multiply by 100 then divide by ten.
+{n} of {8*n} seats are occupied. Percentage occupied?~12.5~Cancel {n}; one eighth of 100 is 12.5.
+Two thirds of three quarters of a group pass. Percent of the entire group passing?~50~Multiply the shares first; one half means 50%.
+Percentage increase and decrease|Measure change against the original amount. A rise and its reversal use different bases.|percentage change = 100(new−old)/old|Use the original value as denominator. A negative result represents a decrease.
+Increase ₹{100*n} by 20%.~120*n~Add one fifth of the original.
+A count falls from {20*n} to {15*n}. Percentage decrease?~25~Divide the loss by the original count.
+A new price of ₹{120*n} follows a 20% rise. Original price?~100*n~Undo multiplication by 1.2 using division.
+Successive percentage changes|The second change acts on the new whole. Equal rises and falls do not cancel because they apply to different quantities.|final = original × (1+a/100)(1+b/100), using signed rates|a and b are signed percentage changes. Multiply the two retained fractions.
+₹{100*n} rises by 20% then falls by 20%. Final price?~96*n~First reach ₹{120*n}; keep 80% of that.
+Overall percentage increase after rises of 10% and 20%?~32~Multiply 1.10 by 1.20, subtract 1 and convert to percent.
+What percentage rise reverses a 20% decline?~25~Start with 100. Recovering 20 from 80 requires a quarter of 80.
+Population and growth|Repeated growth multiplies the current population each period. The increase is not constant even if the rate is.|P = P₀(1+r/100)ᵗ, with t equal periods|P₀ is the starting population, r the growth percentage per period, t the number of periods and P the final population.
+A population of {100*n} grows 10%. New size?~110*n~Multiply by 1.10 once.
+A colony of {100*n} grows 10% annually for two years. Final size?~121*n~Multiply by 1.10 twice.
+After two years at 20% annual growth, population is {144*n}. Initial size?~100*n~Divide by the square of 1.20.
+# Ratio and Proportion
+Basic ratios|Compare quantities in the same units. In a ratio 2:3 the whole consists of five equal parts.|first share = total × a/(a+b) for ratio a:b|a and b are counts of equal shares assigned to the first and second recipients.
+Split ₹{5*n} in ratio 2:3. Smaller share?~2*n~Calculate one fifth and take two.
+Red:blue = 3:4. Given {4*n} blue, how many red?~3*n~One part is {n}; take three.
+A:B=2:3 and B:C=3:5. Total {10*n}. Find C.~5*n~Join ratios at B: the parts are 2,3,5.
+Equivalent ratios|Scaling both terms by the same positive factor changes the quantities but keeps their comparison.|a:b = ka:kb for k > 0|k scales every term equally without changing either share.
+2:5 = {2*n}:x. Find x.~5*n~Scale both terms by {n}.
+Reduce {3*n}:{4*n}. What is the second term?~4~Cancel the common factor {n}.
+Drink has syrup:water = 3:7. Total mL using {6*n} mL syrup?~20*n~Three parts equal {6*n}; take ten parts.
+Proportion|Two equal ratios form a proportion. Cross multiplication clears both denominators without changing the equality.|a/b = c/d implies ad = bc|b and d are nonzero. Multiply both sides by bd to clear the denominators.
+Solve x/6 = {n}/3.~2*n~Multiply both sides by 6.
+A map uses 2 cm for 5 km. Kilometres for {2*n} cm?~5*n~Keep the scale of 2.5 km per centimetre.
+Find x in {2*n}/{3*n} = x/{6*n}.~4*n~Multiply the common ratio by {6*n}.
+Direct and inverse proportion|Direct variation holds a quotient constant. Inverse variation holds a product constant. More workers need less time for unchanged work.|direct y=kx; inverse xy=k|x and y are the changing quantities, and k is the constant of proportionality.
+{n} pens cost ₹{7*n}. Cost of {n+2} pens?~7*(n+2)~Find the unit cost before scaling.
+{2*n} workers take 12 days. Days for {3*n} equally fast workers?~8~Keep total worker-days unchanged.
+{n} machines in 6 hours make {12*n} bolts. Hours for {2*n} machines to make {36*n}?~9~Each machine makes 2 per hour; divide target by the new rate.
+Partnership|Account for both the investment amount and its duration. Capital-months measure how much money was at work for how long.|share = profit × own capital-months / total capital-months|Multiply each partner’s investment by the time it was invested before comparing contributions.
+Investments 2:3 run equally long. Smaller share of ₹{500*n}?~200*n~Take two fifths.
+A invests 100 for 12 months; B invests 200 for 3. A’s share of ₹{300*n}?~200*n~Capital-months are 1200:600, hence shares 2:1.
+A invests 300 for 4 months then 100 for 8. B invests 200 for 10. B’s share of ₹{200*n}?~100*n~Each contributes 2000 capital-months; split the profit equally.
+Mixtures and alligation|Mixing conserves the amount of solute. Add solute amounts before dividing by the total volume; percentages alone cannot be added.|concentration = (c₁v₁+c₂v₂)/(v₁+v₂)|c₁ and c₂ are concentrations on the same scale. v₁ and v₂ are the corresponding volumes.
+Solute litres in {10*n} L at 20%?~2*n~Multiply by 0.20.
+Mix equal volumes at 10% and 30%. Final percentage?~20~Equal volumes give equal weights.
+Litres at 40% to add to {2*n} L at 10% to get 20%?~n~Weaker liquid is 10 points below target, stronger 20 above; use half as much strong liquid.
+# Average
+Arithmetic mean|The mean redistributes a total equally. Multiplying the mean by count recovers the total.|mean = sum/count|Count each observation once. The mean keeps its original units.
+Mean of {n}, {n+2}, {n+4}?~n+2~Add and divide by three.
+{n} values average 12. What is their sum?~12*n~Multiply mean by count.
+Adding one score to {n} scores raises mean from 10 to 11. New score?~n+11~Subtract the old sum {10*n} from the new sum {11*(n+1)}.
+Weighted average|Weights count how much each value contributes. Divide the weighted total by total weight, not by the number of distinct values.|weighted mean = Σ(wx)/Σw|x is an observation and w its weight. Σ means add across observations.
+Two copies of {n} and one of {n+3}: mean?~n+1~Total three observations, not two distinct values.
+A grade weights {10*n} at 40% and {10*n+10} at 60%. Final mark?~10*n+6~Multiply each mark by its fraction and add.
+3 kg at ₹{10*n}/kg and 2 kg at ₹{10*n+10}/kg. Mean price per kg?~10*n+4~Pool the bills and divide by five kilograms.
+Combined average|To merge groups, recover each group total first. A larger group should influence the result more strongly.|combined mean = (n₁m₁+n₂m₂)/(n₁+n₂)|n₁ and n₂ count observations in the groups, and m₁ and m₂ are their respective means.
+Equal-size groups average {n} and {n+4}. Combined mean?~n+2~Equal group sizes mean equal weights.
+{2*n} learners average 10; {n} average 16. Combined mean?~12~Divide pooled total {36*n} by {3*n}.
+{n} people average 20. After {2*n} join the mean is 24. Mean of newcomers?~26~Subtract {20*n} from {72*n}; divide by the newcomers’ count.
+Missing observations|A target mean fixes the total. The difference between required and known totals reveals missing values.|missing sum = mean × count − known sum|Multiply the mean by the total count to reconstruct the required total.
+Three numbers average {n+2}. Two are {n} and {n+2}. Third?~n+4~Subtract known numbers from the required total.
+A mean of five was reported as {n+4} after entering 14 instead of 9. Correct mean?~n+3~Total is five too large, so lower its mean by one.
+Six average {n+5}; four sum to {4*(n+5)}. Remaining two differ by 6. Larger value?~n+8~The missing pair averages {n+5}; add half the difference.
+Average speed|Average speed uses total distance over total elapsed time. Equal distances at different speeds need unequal times.|v̄ = Σdistance/Σtime; equal-distance return trip: 2uv/(u+v)|u and v are the speeds on equal-length legs. Use total distance over total time for unequal legs.
+Travel {30*n} km in {n} hours. Speed in km/h?~30~Divide distance by time.
+One hour at {10*n} km/h then two at {20*n}. Mean speed to two decimals?~round(50*n/3,2)~Total distance {50*n} divided by three hours.
+Equal distances at {3*n} and {6*n} km/h. Mean speed?~4*n~Choose distance {6*n} each way: out takes two hours, return takes one.
+# Profit and Loss
+Cost price and selling price|Cost is what the seller spends; selling price is what the buyer pays. Include relevant preparation costs before determining the margin.|profit = selling price − total cost|Selling price is what you receive. Include all stated expenses in total cost.
+Buy for ₹{10*n}, sell for ₹{12*n}. Profit?~2*n~Subtract the original outlay.
+Buy for ₹{10*n}, spend ₹{n} repairing, sell for ₹{14*n}. Net gain?~3*n~Include the repair charge in total cost.
+A batch of {n} items costs ₹{20*n}. One spoils; the rest sell for ₹30 each. Net gain, signed?~10*n-30~Revenue is 30 times the surviving count; subtract full purchase cost.
+Profit and loss percentages|Profit rate conventionally uses cost as its base. The same rupee profit is a different fraction of revenue.|profit % = 100(SP−CP)/CP|SP is selling price, CP is cost price and the denominator is the original investment.
+Buy for ₹{100*n}, sell for ₹{120*n}. Profit percent?~20~Divide gain by cost and scale by 100.
+After a 10% loss an item sells for ₹{90*n}. Find its cost.~100*n~Selling price represents 90% of cost.
+Two items each cost ₹{100*n}; one gains 30%, the other loses 10%. Overall profit percent?~10~Net gain {20*n} is measured against combined cost {200*n}.
+Discount|A discount reduces the marked price, not necessarily the cost price. Work with the retained fraction.|sale price = marked price × (1−d/100)|d is the percent taken off the marked price. Use 20 for a twenty percent discount.
+10% off ₹{100*n}. Price paid?~90*n~Keep nine tenths of list price.
+Discount ₹{20*n} on ₹{80*n}. Discount percent?~25~Divide the reduction by the list price.
+After 25% off, a buyer pays ₹{75*n} plus ₹{5*n} delivery. Original listed price excluding delivery?~100*n~Only the item price represents 75%; divide it by 0.75.
+Marked price|The sticker price can be chosen to leave room for discounts. Work backwards from desired revenue.|marked price = desired sale price/(1−discount fraction)|Divide by the fraction retained after discount to recover the listed price.
+Mark up cost ₹{100*n} by 30%. List price?~130*n~Multiply cost by 1.30.
+A 20% discount gives receipt ₹{80*n}. Marked price?~100*n~Divide receipt by 0.80.
+Cost ₹{80*n}. Want 25% profit after 20% off. What marked price?~125*n~Target revenue is ₹{100*n}; divide it by 0.80.
+Successive discounts|A second discount applies to the reduced price. Multiply retention factors to obtain one equivalent discount.|equivalent discount = 1−(1−d₁)(1−d₂), rates as fractions|d₁ and d₂ are fractional discounts such as 0.2 for twenty percent.
+Two successive 50% discounts on ₹{100*n}. Price?~25*n~Halve twice.
+Equivalent percentage discount for 20% then 10% off?~28~Retain 0.8 × 0.9 = 0.72.
+After discounts of 20% and 25% an item costs ₹{60*n}. List price?~100*n~Final fraction is 0.8 × 0.75 = 0.6; undo the reduction.
+# Time and Work
+Work efficiency|Treat one whole job as one unit. A worker finishing in t days completes 1/t of the job per day.|work = rate × time|Rate measures completed jobs per unit of time. Use the same time unit throughout.
+Make {6*n} parts in {n} hours. Parts per hour?~6~Divide output by time.
+At {2*n} units per hour how long to make {12*n} units?~6~Divide work by hourly rate.
+A worker normally takes {3*n} days. At 150% efficiency how many days?~2*n~Time is inversely proportional to efficiency; divide by 1.5.
+Individual and combined work|Workers operating together add their rates, not their completion times. Assume constant independent rates.|combined time = 1/(1/a+1/b) for one job|a and b are the times each worker needs alone. Their reciprocals are fractions of one job per unit time.
+Two equal workers each take {2*n} days alone. Together?~n~Double the rate and halve the time.
+A takes {3*n} days, B takes {6*n}. Together?~2*n~The rates sum to three parts per {6*n} days.
+Together they need {2*n} days. A alone takes {3*n}. B alone?~6*n~Subtract A’s rate from the combined rate, then invert.
+Work and wages|Divide wages by the amount of work actually contributed. Equal hours need not mean equal output.|wage share = total wages × individual output/total output|Measure output in the same units for every worker before dividing the wages.
+Two workers produce in ratio 2:3. Larger share of ₹{50*n}?~30*n~Take three fifths.
+A works 2 hours at 3 units/hour, B works 3 at 4. A’s share of ₹{90*n}?~30*n~Outputs are 6:12 so A earns one third.
+Three workers contribute 4, 6 and 10 units. Smallest plus largest shares of ₹{100*n}?~70*n~Together they supply 14 of 20 units.
+Alternate-day work|When workers alternate, use a complete cycle first. For the final partial cycle use only the worker actually present.|cycle output = sum of each turn’s output|Measure a complete repeating cycle first, then handle any incomplete final cycle.
+A makes 3 units on odd days; B makes 2 on even days. Output in {2*n} days?~5*n~Each two-day cycle produces five.
+Same rota, A starts. Output in {2*n+1} days?~5*n+3~Finish {n} cycles then add A’s turn.
+A makes 4 units/day, B makes 2; alternating from A. Time for {6*n+2} units, allowing part days?~2*n+.5~Complete {n} cycles; next A needs half a day for two units.
+Pipes and cisterns|Treat inflow as positive and leaks as negative. A tank fills only when net inflow is positive.|net fill rate = sum of inlets − sum of outlets|Use tank fractions per unit time. Take the outlet rate away from the inlet rate.
+Inlet supplies {5*n} L/min, leak removes {2*n}. Net L/min?~3*n~Subtract outflow.
+An inlet fills in {2*n} hours; a leak empties in {4*n}. Hours to fill with both?~4*n~Net rate is one tank per {4*n} hours.
+An inlet fills in {2*n} hours. It runs for {n} hours before an equal-volume outlet emptying in {4*n} hours opens. Total fill time?~3*n~Half the tank remains; at net rate 1/{4*n} this takes {2*n} extra hours.
+# Simple and Compound Interest
+Principal, rate and time|Principal is the starting sum; rate describes interest per unit of time. Express time in the same periods as the quoted rate.|years = months/12 for an annual rate|Match the time unit to the quoted rate before computing interest.
+How many months in {n} years?~12*n~Multiply by twelve.
+At 10% annually, one year’s interest on ₹{100*n}?~10*n~A tenth of the principal accrues in one year.
+Simple interest of ₹{20*n} in 2 years at 10% annually. Principal?~100*n~Two years earn 20% of principal; divide by 0.20.
+Simple interest|With simple interest, every period earns interest only on the original principal. Equal periods add equal rupee amounts.|I = Prt/100 for annual percent r and years t|I is interest, P the starting principal, r the yearly percent and t the time in years.
+Interest on ₹{100*n} for 3 years at 5% simple?~15*n~One year earns ₹{5*n}; multiply by three.
+Amount after 2 years at 8% simple on ₹{100*n}?~116*n~Add 16% interest to the original sum.
+At 6% simple, how many years to earn ₹{18*n} on ₹{100*n}?~3~Divide desired interest by the annual ₹{6*n}.
+Compound interest|Interest is added to the balance, so the next period earns on earlier interest too. Subtract principal from final balance for interest alone.|A = P(1+r/100)ᵗ; interest = A−P|A is the ending balance and P the original principal. r is the percent per period and t the period count.
+One year at 10% on ₹{100*n}. Balance?~110*n~Multiply by 1.10.
+Two years at 10% annually on ₹{100*n}. Interest only?~21*n~Final balance is ₹{121*n}; subtract principal.
+Difference between compound and simple interest over 2 years at 10% on ₹{100*n}?~n~The difference is the second year’s interest on the first year’s interest.
+Annual and half-yearly compounding|A nominal annual rate split into two half-years gives half the rate per period and twice as many periods. State the compounding convention.|A = P(1+r/(100m))^(mt); m compounds per year|A is the ending balance, P principal, r annual percent, t years and m compounding periods per year.
+How many half-year periods in {n} years?~2*n~Count two periods each year.
+₹{100*n} at nominal 20% compounded half-yearly. Balance after one year?~121*n~Apply 10% twice.
+How much more interest than annual compounding at 20% on ₹{100*n} for one year?~n~Compare factors 1.21 and 1.20.
