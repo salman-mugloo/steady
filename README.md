@@ -1,3 +1,17 @@
+# Steady — Download & Install by Device
+
+One codebase, zero cloud lock-in, and passwordless QR Wi-Fi sync across your devices.
+
+| Device | Direct Link / Install | Notes |
+| :--- | :--- | :--- |
+| **Android** (Phones & Tablets) | [Download Steady-Android.apk](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-Android.apk) | Install the APK directly; supports QR sync, Azan/task alarms, and offline PDF export. |
+| **Windows Laptops** | [Download Steady-Windows.zip](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-Windows.zip) | Unzip and double-click `Start-Steady.bat` (requires Node.js 20+). |
+| **Macs (macOS)** | [Download Steady-macOS.zip](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-macOS.zip) | Unzip and open `Start-Steady.command` (requires Node.js 20+). |
+| **iPad & iPhone (iOS / iPadOS)** | [Open Steady Web App (PWA)](https://salman-mugloo.github.io/steady/) | Open in Safari → **Share → Add to Home Screen** for full-screen offline use. |
+| **Developer Clone (All OS)** | `git clone https://github.com/salman-mugloo/steady.git` | Run `npm start` (desktop/server) or `./android/build-apk.sh` (Android APK). |
+
+> **Note for iPad / iPhone Wi-Fi sync**: Browsers block `https://` pages from connecting to local `http://` Wi-Fi servers. To sync an iPad/iPhone with a laptop over Wi-Fi, open the laptop's `http://<ip>:4173/s/<syncId>` link directly in Safari (and **Add to Home Screen**), or use **Encrypted Backup** export/import.
+
 # Run Steady locally
 
 1. Open a terminal in this directory.

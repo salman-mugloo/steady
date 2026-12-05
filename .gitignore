@@ -3,3 +3,5 @@ node_modules/
 *.log
 .openai/
 steady-sync*.json
+android/build/
+release/

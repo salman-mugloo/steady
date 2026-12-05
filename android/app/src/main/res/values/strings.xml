@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Steady</string>
+    <color name="notification_accent">#BAA56A</color>
+</resources>

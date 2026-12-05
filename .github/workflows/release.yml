@@ -1,0 +1,55 @@
+name: Build & Release Platform Packages
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Run test suite
+        run: npm test
+      - name: Install Android SDK 35 build-tools
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Build Android APK
+        run: |
+          node scripts/export-standalone.mjs android/app/src/main/assets/index.html --no-ai
+          chmod +x android/build-apk.sh
+          ./android/build-apk.sh
+          cp android/build/Steady-Android.apk Steady-Android.apk
+      - name: Package Windows & macOS bundles
+        run: |
+          mkdir -p pkg-win pkg-mac
+          for d in pkg-win pkg-mac; do
+            cp -R dist "$d/"
+            cp server.mjs focus-service.mjs focus-store.mjs package.json README.md "$d/"
+          done
+          cp scripts/launchers/Start-Steady.bat pkg-win/
+          cp scripts/launchers/Start-Steady.command pkg-mac/
+          chmod +x pkg-mac/Start-Steady.command
+          (cd pkg-win && zip -rq ../Steady-Windows.zip .)
+          (cd pkg-mac && zip -rq ../Steady-macOS.zip .)
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name == 'main' && 'v1.0.0' || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            Steady-Android.apk
+            Steady-Windows.zip
+            Steady-macOS.zip
