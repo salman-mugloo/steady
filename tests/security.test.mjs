@@ -27,7 +27,7 @@ test('security: sync-pin CSRF/non-JSON rejection, cross-origin sync auth, and br
       const res = await fetch('http://127.0.0.1:4179/api/sync', {
         headers: { 'Origin': 'https://evil.example', 'X-Steady-Pin': 'wrong' }
       });
-      assert.equal(res.status, 401);
+      assert.equal(res.status, 403);
     }
     const blocked = await fetch('http://127.0.0.1:4179/api/sync', {
       headers: { 'Origin': 'https://evil.example', 'X-Steady-Pin': 'TestPin@123' }

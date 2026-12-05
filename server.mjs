@@ -16,8 +16,16 @@ function timingSafeEqualStr(a,b){const ba=crypto.createHash('sha256').update(Str
 const syncFailures=new Map();
 function checkSyncRateLimit(ip){const rec=syncFailures.get(ip);if(!rec)return 0;if(rec.blockedUntil>Date.now())return Math.ceil((rec.blockedUntil-Date.now())/1000);if(Date.now()-rec.firstAt>15*60*1000)syncFailures.delete(ip);return 0;}
 function recordSyncFailure(ip){const now=Date.now(),rec=syncFailures.get(ip)||{count:0,firstAt:now,blockedUntil:0};if(now-rec.firstAt>15*60*1000){rec.count=0;rec.firstAt=now;rec.blockedUntil=0;}rec.count+=1;if(rec.count>=5)rec.blockedUntil=now+5*60*1000;syncFailures.set(ip,rec);}
-async function getSyncPin(){if(process.env.STEADY_SYNC_PIN)return process.env.STEADY_SYNC_PIN;try{const cfg=JSON.parse(await readFile(syncConfigFile,'utf8'));return typeof cfg?.pin==='string'&&cfg.pin.trim()?cfg.pin.trim():'';}catch{return '';}}
-async function setSyncPin(pin){await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify({pin}));}
+async function getSyncConfig(){
+ try{const cfg=JSON.parse(await readFile(syncConfigFile,'utf8'));if(cfg&&typeof cfg==='object'){if(!cfg.syncId){cfg.syncId=crypto.randomBytes(12).toString('base64url');await writeFile(syncConfigFile,JSON.stringify(cfg));}return cfg;}}catch{}
+ const fresh={pin:process.env.STEADY_SYNC_PIN||'',syncId:crypto.randomBytes(12).toString('base64url')};
+ await mkdir(path.dirname(syncConfigFile),{recursive:true});
+ await writeFile(syncConfigFile,JSON.stringify(fresh));
+ return fresh;
+}
+async function getSyncPin(){if(process.env.STEADY_SYNC_PIN)return process.env.STEADY_SYNC_PIN;const cfg=await getSyncConfig();return typeof cfg?.pin==='string'&&cfg.pin.trim()?cfg.pin.trim():'';}
+async function setSyncPin(pin){const cfg=await getSyncConfig();cfg.pin=pin;await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));}
+async function rotateSyncId(){const cfg=await getSyncConfig();cfg.syncId=crypto.randomBytes(12).toString('base64url');await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg.syncId;}
 async function readSync(){try{return JSON.parse(await readFile(syncFile,'utf8'));}catch{return null;}}
 async function writeSync(payload){await mkdir(path.dirname(syncFile),{recursive:true});await writeFile(syncFile,JSON.stringify(payload));}
 function lanAddresses(){const out=[];for(const list of Object.values(os.networkInterfaces()))for(const item of list||[])if(item.family==='IPv4'&&!item.internal)out.push(item.address);return out;}
@@ -47,35 +55,45 @@ export const server=http.createServer(async(req,res)=>{
  }
  if(!loopbackHosts.has(host)&&!lanHosts.has(host)){json(res,403,{error:'Local access only.'});return;}
  const url=new URL(req.url,`http://${host}`);
- if(url.pathname==='/api/sync'||url.pathname==='/api/sync-info'||url.pathname==='/api/sync-pin'){
+ const syncCfg=await getSyncConfig();
+ const syncPrefix='/s/'+syncCfg.syncId;
+ const hasSyncPrefix=url.pathname.startsWith(syncPrefix+'/');
+ const apiPath=hasSyncPrefix?url.pathname.slice(syncPrefix.length):url.pathname;
+ if(apiPath==='/api/sync'||apiPath==='/api/sync-info'||apiPath==='/api/sync-pin'||apiPath==='/api/sync-rotate'){
   const origin=req.headers.origin||'';
   const loopbackOrigins=new Set([`http://127.0.0.1:${port}`,`http://localhost:${port}`]);
   const isLoopbackReq=loopbackHosts.has(host)&&(!origin||loopbackOrigins.has(origin));
   const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Steady-Pin'};
-  if(url.pathname==='/api/sync-pin'){
+  if(apiPath==='/api/sync-pin'){
    if(req.method!=='POST'||!isLoopbackReq){json(res,403,{error:'Set the sync password on the host computer.'});return;}
    if(!(req.headers['content-type']||'').includes('application/json')){json(res,415,{error:'JSON required.'});return;}
    req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>4096)throw Error('Request too large.');}const body=JSON.parse(raw);const pin=String(body?.pin||'').trim();if(pin.length<4||pin.length>80)throw Error('Password must be 4–80 characters.');await setSyncPin(pin);json(res,200,{ok:true,pinConfigured:true});}catch(e){json(res,400,{error:e.message||'Invalid password.'});}return;
   }
+  if(apiPath==='/api/sync-rotate'){
+   if(req.method!=='POST'||!isLoopbackReq){json(res,403,{error:'Rotate link on the host computer.'});return;}
+   const nextId=await rotateSyncId();const ips=lanAddresses();
+   json(res,200,{ok:true,url:ips[0]?`http://${ips[0]}:${port}/s/${nextId}`:null});return;
+  }
   if(req.method==='OPTIONS'){res.writeHead(204,cors);res.end();return;}
   const activePin=await getSyncPin();
-  if(url.pathname==='/api/sync-info'&&req.method==='GET'){const current=await readSync();const ips=lanAddresses();json(res,200,{ip:ips[0]||null,ips,port,url:ips[0]?`http://${ips[0]}:${port}`:null,updatedAt:current?.updatedAt||0,pinConfigured:!!activePin},cors);return;}
+  if(apiPath==='/api/sync-info'&&req.method==='GET'){const current=await readSync();const ips=lanAddresses();json(res,200,{ip:ips[0]||null,ips,port,url:ips[0]?`http://${ips[0]}:${port}${syncPrefix}`:null,updatedAt:current?.updatedAt||0,pinConfigured:!!activePin},cors);return;}
   if(!isLoopbackReq){
    const clientIp=req.socket.remoteAddress||'unknown';
    const retryAfter=checkSyncRateLimit(clientIp);
    if(retryAfter>0){json(res,429,{error:`Too many failed sync attempts. Try again in ${Math.ceil(retryAfter/60)} minute(s).`},cors);return;}
+   if(!hasSyncPrefix){recordSyncFailure(clientIp);json(res,403,{error:'Invalid sync link.'},cors);return;}
    if(!activePin){json(res,403,{error:'Set a sync password on the host computer first.'},cors);return;}
    if(!timingSafeEqualStr(req.headers['x-steady-pin']||'',activePin)){recordSyncFailure(clientIp);json(res,401,{error:'Invalid sync password.'},cors);return;}
    syncFailures.delete(clientIp);
   }
-  if(url.pathname==='/api/sync'&&req.method==='GET'){const current=await readSync();json(res,200,current||{updatedAt:0,state:null},cors);return;}
-  if(url.pathname==='/api/sync'&&req.method==='POST'){
+  if(apiPath==='/api/sync'&&req.method==='GET'){const current=await readSync();json(res,200,current||{updatedAt:0,state:null},cors);return;}
+  if(apiPath==='/api/sync'&&req.method==='POST'){
    if(!(req.headers['content-type']||'').includes('application/json')){json(res,415,{error:'JSON required.'},cors);return;}
    req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>10*1024*1024)throw Error('Sync payload too large.');}const body=JSON.parse(raw);if(!body||typeof body!=='object'||!body.state||typeof body.state!=='object')throw Error('Invalid sync payload.');const cleanState=validateCoreBackup(body.state);const updatedAt=Number.isFinite(body.updatedAt)?body.updatedAt:Date.now();const current=await readSync();if(current&&Number(current.updatedAt)>updatedAt&&!body.force){json(res,200,current,cors);return;}const next={updatedAt,state:cleanState};await writeSync(next);json(res,200,next,cors);}catch(e){json(res,400,{error:e.message||'Invalid sync payload.'},cors);}return;
   }
   json(res,405,{error:'Method not allowed.'},cors);return;
  }
- if(url.pathname.startsWith('/api/')){
+ if(apiPath.startsWith('/api/')){
  const origin=req.headers.origin||'';
  const loopbackOrigins=new Set([`http://127.0.0.1:${port}`,`http://localhost:${port}`]);
  const isLoopbackAI=loopbackHosts.has(host)&&(!origin||loopbackOrigins.has(origin));
@@ -86,19 +104,19 @@ export const server=http.createServer(async(req,res)=>{
   const clientIp=req.socket.remoteAddress||'unknown';
   const retryAfter=checkSyncRateLimit(clientIp);
   if(retryAfter>0){json(res,429,{error:`Too many failed attempts. Try again in ${Math.ceil(retryAfter/60)} minute(s).`},aiCors);return;}
-  if(!activePin||!timingSafeEqualStr(req.headers['x-steady-pin']||'',activePin)){
+  if(!hasSyncPrefix||!activePin||!timingSafeEqualStr(req.headers['x-steady-pin']||'',activePin)){
    if(req.headers['x-steady-pin'])recordSyncFailure(clientIp);
    json(res,403,{error:'Local access only.'},aiCors);return;
   }
   syncFailures.delete(clientIp);
  }
- if(url.pathname==='/api/status'&&req.method==='GET'){try{const r=await fetch(ollama+'/api/tags',{signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();const d=await r.json();json(res,200,{online:true,ready:d.models?.some(m=>m.name===AI_MODEL)||false,downloadPercent:await downloadProgress(),model:AI_MODEL},aiCors);}catch{json(res,200,{online:false,ready:false,model:AI_MODEL},aiCors);}return;}
- if(url.pathname==='/api/ai-prompt'&&req.method==='POST'){
+ if(apiPath==='/api/status'&&req.method==='GET'){try{const r=await fetch(ollama+'/api/tags',{signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();const d=await r.json();json(res,200,{online:true,ready:d.models?.some(m=>m.name===AI_MODEL)||false,downloadPercent:await downloadProgress(),model:AI_MODEL},aiCors);}catch{json(res,200,{online:false,ready:false,model:AI_MODEL},aiCors);}return;}
+ if(apiPath==='/api/ai-prompt'&&req.method==='POST'){
   if(!(req.headers['content-type']||'').includes('application/json')){json(res,415,{error:'JSON required.'},aiCors);return;}
   if(busy){json(res,429,{error:'A generation is already running.'},aiCors);return;}
   req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>20000)throw Error('Request too large.');}const body=JSON.parse(raw);const p=String(body?.prompt||'').trim();const model=typeof body?.model==='string'&&/^[A-Za-z0-9._:/-]{2,80}$/.test(body.model)?body.model:AI_MODEL;if(!p)throw Error('Missing prompt.');busy=true;try{const r=await fetch(ollama+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,keep_alive:0,options:{num_gpu:0,num_ctx:4096,num_predict:1400},messages:[{role:'user',content:p}]}),signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('Ollama request failed.');const d=await r.json();json(res,200,{text:d.message?.content||''},aiCors);}finally{busy=false;}}catch(e){json(res,400,{error:e.message||'AI request failed.'},aiCors);}return;
  }
- if(url.pathname!=='/api/ai'||req.method!=='POST'){json(res,404,{error:'Unknown request.'},aiCors);return;}
+ if(apiPath!=='/api/ai'||req.method!=='POST'){json(res,404,{error:'Unknown request.'},aiCors);return;}
  if(req.headers['content-type']!=='application/json'){json(res,415,{error:'JSON required.'},aiCors);return;}
  if(busy){json(res,429,{error:'A generation is already running. Wait for it to finish.'},aiCors);return;}
  req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>40000)throw Error('Request is too large.');}const {kind,input}=JSON.parse(raw),prompt=promptFor(kind,input);if(busy){json(res,429,{error:'A generation is already running. Wait for it to finish.'},aiCors);return;}busy=true;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);res.on('close',()=>controller.abort());try{
