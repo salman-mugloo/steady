@@ -324,3 +324,43 @@ html.theme-light .rsvp-orp{color:#1f6f54}
 .rsvp-speed-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0}
 .rsvp-speed-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 @media(max-width:540px){.rsvp-word{font-size:32px}.rsvp-word.lg{font-size:40px}.rsvp-word.xl{font-size:48px}}
+
+/* App UI Accent Color Themes */
+:root[data-accent="ocean"] .btn-primary{background:#9bd0ff;color:#14283c;border-color:#b8dfff}
+:root[data-accent="ocean"] .pill{border-color:#9bd0ff59;color:#dff0ff;background:#9bd0ff1a}
+:root[data-accent="ocean"] .progress-fill,:root[data-accent="ocean"] .bar-group .bar{background:#9bd0ff}
+:root[data-accent="ocean"] body{background:radial-gradient(circle at 20% 20%,#243c52,#162431)}
+:root[data-accent="amber"] .btn-primary{background:#f1c67f;color:#33230f;border-color:#f8d8a0}
+:root[data-accent="amber"] .pill{border-color:#f1c67f59;color:#fff1d6;background:#f1c67f1a}
+:root[data-accent="amber"] .progress-fill,:root[data-accent="amber"] .bar-group .bar{background:#f1c67f}
+:root[data-accent="amber"] body{background:radial-gradient(circle at 20% 20%,#3c3022,#231c15)}
+:root[data-accent="violet"] .btn-primary{background:#cbb8ff;color:#241a3d;border-color:#ded2ff}
+:root[data-accent="violet"] .pill{border-color:#cbb8ff59;color:#efe8ff;background:#cbb8ff1a}
+:root[data-accent="violet"] .progress-fill,:root[data-accent="violet"] .bar-group .bar{background:#cbb8ff}
+:root[data-accent="violet"] body{background:radial-gradient(circle at 20% 20%,#2f2847,#1d192b)}
+:root[data-accent="rose"] .btn-primary{background:#f3b8c8;color:#381822;border-color:#fad0dc}
+:root[data-accent="rose"] .pill{border-color:#f3b8c859;color:#ffeaf0;background:#f3b8c81a}
+:root[data-accent="rose"] .progress-fill,:root[data-accent="rose"] .bar-group .bar{background:#f3b8c8}
+:root[data-accent="rose"] body{background:radial-gradient(circle at 20% 20%,#3e2630,#26171d)}
+:root[data-accent="slate"] .btn-primary{background:#cfd9df;color:#1b2429;border-color:#e2eaef}
+:root[data-accent="slate"] .pill{border-color:#cfd9df59;color:#eef4f7;background:#cfd9df1a}
+:root[data-accent="slate"] .progress-fill,:root[data-accent="slate"] .bar-group .bar{background:#cfd9df}
+:root[data-accent="slate"] body{background:radial-gradient(circle at 20% 20%,#2c343a,#1b2024)}
+html.theme-light[data-accent="ocean"] body{background:#e7eff6}
+html.theme-light[data-accent="amber"] body{background:#f4ede2}
+html.theme-light[data-accent="violet"] body{background:#eeeaf6}
+html.theme-light[data-accent="rose"] body{background:#f5eaee}
+html.theme-light[data-accent="slate"] body{background:#eaedf0}
+html.theme-light[data-accent] .pill{color:#1f332c}
+
+/* Visual color blocks and app icon tiles in Administrator */
+.swatch-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.color-block{width:34px;height:34px;border-radius:10px;border:2px solid #ffffff30;cursor:pointer;padding:0;transition:transform .12s ease}
+.color-block[aria-pressed="true"]{border-color:#fff;outline:2px solid #fff;outline-offset:2px;transform:scale(1.06)}
+html.theme-light .color-block[aria-pressed="true"]{border-color:#1c2c26;outline-color:#1c2c26}
+.icon-choice{width:46px;height:46px;border-radius:13px;border:2px solid #ffffff30;display:inline-grid;place-items:center;cursor:pointer;padding:0;transition:transform .12s ease}
+.icon-choice .stones{display:flex;gap:3px;align-items:center}
+.icon-choice .stones i{display:block;width:9px;height:9px;border-radius:50%;background:#e9f7f1}
+.icon-choice .stones i:last-child{width:6px;height:6px;opacity:.8}
+.icon-choice[aria-pressed="true"]{border-color:#fff;outline:2px solid #fff;outline-offset:2px;transform:scale(1.06)}
+html.theme-light .icon-choice[aria-pressed="true"]{border-color:#1c2c26;outline-color:#1c2c26}
