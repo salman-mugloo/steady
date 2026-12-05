@@ -9,7 +9,7 @@ const icon=fs.readFileSync(new URL('../dist/assets/icon.svg',import.meta.url)).t
 const css=read('styles.css').replace("url('assets/rock-landscape.png')",`url('data:image/png;base64,${image}')`);
 const strip=s=>s.replace(/^\s*import .*;\n/gm,'').replaceAll('export ','');
 const core=noAI?strip(read('core.js')).replace("name:'Salman Mugloo'","name:'Steady User',hiddenSections:['journey']"):strip(read('core.js'));
-const ai=strip(read('routine.js'))+'\n'+strip(read('routine-ui.js'))+'\n'+strip(read('snapshots.js'))+'\n'+strip(read('roadmaps.js'))+'\n'+strip(read('ai.js'))+'\n'+strip(read('ai-ui.js'))+'\n'+['academy-content.js','academy-videos.js','academy-core.js','academy-ui.js','pdf.js','notebook.js','backup.js'].map(p=>strip(read(p))).join('\n');
+const ai=strip(read('routine.js'))+'\n'+strip(read('routine-ui.js'))+'\n'+strip(read('snapshots.js'))+'\n'+strip(read('roadmaps.js'))+'\n'+strip(read('ai.js'))+'\n'+strip(read('ai-ui.js'))+'\n'+['academy-content.js','academy-videos.js','academy-core.js','academy-ui.js','pdf.js','notebook.js','backup.js','qr.js'].map(p=>strip(read(p))).join('\n');
 const curriculum=read('curriculum.js').replaceAll('export ','');
 const app=read('app.js').replace(/^\s*import .*;\n/gm,'').replace("if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});",'');
 const appOut=noAI?app.replace("['coach','Coach'],",'').replace('<button class="btn planner-action ai-plan-btn" data-nav="coach">${icon(\'compass\')} Help me plan with local AI</button>','').replace('<button class="btn" data-nav="coach">Local AI coach</button>',''):app;

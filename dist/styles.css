@@ -364,3 +364,6 @@ html.theme-light .color-block[aria-pressed="true"]{border-color:#1c2c26;outline-
 .icon-choice .stones i:last-child{width:6px;height:6px;opacity:.8}
 .icon-choice[aria-pressed="true"]{border-color:#fff;outline:2px solid #fff;outline-offset:2px;transform:scale(1.06)}
 html.theme-light .icon-choice[aria-pressed="true"]{border-color:#1c2c26;outline-color:#1c2c26}
+.qr-box{display:inline-flex;padding:10px;border-radius:14px;background:#fff;box-shadow:0 4px 16px #0003;margin:8px 0}
+.qr-box svg{display:block;border-radius:6px}
+.qr-video{width:100%;max-height:280px;border-radius:14px;background:#0d171c;object-fit:cover;margin:8px 0}
