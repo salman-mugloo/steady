@@ -76,17 +76,36 @@ export const server=http.createServer(async(req,res)=>{
   json(res,405,{error:'Method not allowed.'},cors);return;
  }
  if(url.pathname.startsWith('/api/')){
- if(!loopbackHosts.has(host)){json(res,403,{error:'Local access only.'});return;}
- if(req.headers.origin&&req.headers.origin!==`http://${host}`){json(res,403,{error:'Use the local Steady page.'});return;}
- if(url.pathname==='/api/status'&&req.method==='GET'){try{const r=await fetch(ollama+'/api/tags',{signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();const d=await r.json();json(res,200,{online:true,ready:d.models?.some(m=>m.name===AI_MODEL)||false,downloadPercent:await downloadProgress(),model:AI_MODEL});}catch{json(res,200,{online:false,ready:false,model:AI_MODEL});}return;}
- if(url.pathname!=='/api/ai'||req.method!=='POST'){json(res,404,{error:'Unknown request.'});return;}
- if(req.headers['content-type']!=='application/json'){json(res,415,{error:'JSON required.'});return;}
- if(busy){json(res,429,{error:'A generation is already running. Wait for it to finish.'});return;}
- req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>40000)throw Error('Request is too large.');}const {kind,input}=JSON.parse(raw),prompt=promptFor(kind,input);if(busy){json(res,429,{error:'A generation is already running. Wait for it to finish.'});return;}busy=true;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);res.on('close',()=>controller.abort());try{
+ const origin=req.headers.origin||'';
+ const loopbackOrigins=new Set([`http://127.0.0.1:${port}`,`http://localhost:${port}`]);
+ const isLoopbackAI=loopbackHosts.has(host)&&(!origin||loopbackOrigins.has(origin));
+ const aiCors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Steady-Pin'};
+ if(req.method==='OPTIONS'){res.writeHead(204,aiCors);res.end();return;}
+ if(!isLoopbackAI){
+  const activePin=await getSyncPin();
+  const clientIp=req.socket.remoteAddress||'unknown';
+  const retryAfter=checkSyncRateLimit(clientIp);
+  if(retryAfter>0){json(res,429,{error:`Too many failed attempts. Try again in ${Math.ceil(retryAfter/60)} minute(s).`},aiCors);return;}
+  if(!activePin||!timingSafeEqualStr(req.headers['x-steady-pin']||'',activePin)){
+   if(req.headers['x-steady-pin'])recordSyncFailure(clientIp);
+   json(res,403,{error:'Local access only.'},aiCors);return;
+  }
+  syncFailures.delete(clientIp);
+ }
+ if(url.pathname==='/api/status'&&req.method==='GET'){try{const r=await fetch(ollama+'/api/tags',{signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();const d=await r.json();json(res,200,{online:true,ready:d.models?.some(m=>m.name===AI_MODEL)||false,downloadPercent:await downloadProgress(),model:AI_MODEL},aiCors);}catch{json(res,200,{online:false,ready:false,model:AI_MODEL},aiCors);}return;}
+ if(url.pathname==='/api/ai-prompt'&&req.method==='POST'){
+  if(!(req.headers['content-type']||'').includes('application/json')){json(res,415,{error:'JSON required.'},aiCors);return;}
+  if(busy){json(res,429,{error:'A generation is already running.'},aiCors);return;}
+  req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>20000)throw Error('Request too large.');}const body=JSON.parse(raw);const p=String(body?.prompt||'').trim();const model=typeof body?.model==='string'&&/^[A-Za-z0-9._:/-]{2,80}$/.test(body.model)?body.model:AI_MODEL;if(!p)throw Error('Missing prompt.');busy=true;try{const r=await fetch(ollama+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,stream:false,keep_alive:0,options:{num_gpu:0,num_ctx:4096,num_predict:1400},messages:[{role:'user',content:p}]}),signal:AbortSignal.timeout(120000)});if(!r.ok)throw Error('Ollama request failed.');const d=await r.json();json(res,200,{text:d.message?.content||''},aiCors);}finally{busy=false;}}catch(e){json(res,400,{error:e.message||'AI request failed.'},aiCors);}return;
+ }
+ if(url.pathname!=='/api/ai'||req.method!=='POST'){json(res,404,{error:'Unknown request.'},aiCors);return;}
+ if(req.headers['content-type']!=='application/json'){json(res,415,{error:'JSON required.'},aiCors);return;}
+ if(busy){json(res,429,{error:'A generation is already running. Wait for it to finish.'},aiCors);return;}
+ req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>40000)throw Error('Request is too large.');}const {kind,input}=JSON.parse(raw),prompt=promptFor(kind,input);if(busy){json(res,429,{error:'A generation is already running. Wait for it to finish.'},aiCors);return;}busy=true;const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),180000);res.on('close',()=>controller.abort());try{
  const response=await fetch(ollama+'/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,stream:false,keep_alive:0,format:schemas[kind],options:{num_gpu:0,num_ctx:4096,num_predict:1600,temperature:kind==='passage'?.65:kind==='typingLesson'?.55:.3},messages:[{role:'system',content:'Answer directly with the requested result. Do not narrate your reasoning, repeat instructions, or mention JSON or schemas.'},{role:'user',content:prompt}]}),signal:controller.signal});
- if(!response.ok)throw Error(response.status===404?'Download qwen3:4b-instruct-2507-q4_K_M in Ollama first.':'Ollama could not generate this response.');const data=await response.json();let parsed;try{parsed=JSON.parse(data.message?.content);}catch{throw Error('The local model returned an incomplete answer. Please try again.');}const result=validateAIResult(kind,parsed);if(kind==='plan'&&result.tasks.some(t=>minutes(t.start)<minutes(input.start)||minutes(t.end)>minutes(input.end)))throw Error('Suggested tasks exceeded your available hours. Try again.');json(res,200,result);
+ if(!response.ok)throw Error(response.status===404?'Download qwen3:4b-instruct-2507-q4_K_M in Ollama first.':'Ollama could not generate this response.');const data=await response.json();let parsed;try{parsed=JSON.parse(data.message?.content);}catch{throw Error('The local model returned an incomplete answer. Please try again.');}const result=validateAIResult(kind,parsed);if(kind==='plan'&&result.tasks.some(t=>minutes(t.start)<minutes(input.start)||minutes(t.end)>minutes(input.end)))throw Error('Suggested tasks exceeded your available hours. Try again.');json(res,200,result,aiCors);
  }finally{clearTimeout(timeout);busy=false;}}
- catch(e){if(!res.destroyed)json(res,400,{error:e.name==='AbortError'?'Generation timed out. Try a shorter request.':e.message==='fetch failed'?'Ollama is not running. Start the local model service and try again.':e.message});}return;}
+ catch(e){if(!res.destroyed)json(res,400,{error:e.name==='AbortError'?'Generation timed out. Try a shorter request.':e.message==='fetch failed'?'Ollama is not running. Start the local model service and try again.':e.message},aiCors);}return;}
  if(!['GET','HEAD'].includes(req.method)){res.writeHead(405);res.end();return;}
  try{const relative=decodeURIComponent(url.pathname)==='/'?'index.html':decodeURIComponent(url.pathname).slice(1),file=path.resolve(root,relative);if(!file.startsWith(root)){res.writeHead(403);res.end();return;}const data=await readFile(file),type={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'}[path.extname(file)]||'application/octet-stream';res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-cache'});res.end(req.method==='HEAD'?undefined:data);}catch{res.writeHead(404);res.end('Not found');}
 });
