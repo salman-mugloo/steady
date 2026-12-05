@@ -371,6 +371,6 @@ html.theme-light .icon-choice[aria-pressed="true"]{border-color:#1c2c26;outline-
 .admin-collapse>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .admin-collapse>summary::-webkit-details-marker{display:none}
 .admin-collapse>summary h2{margin:0}
-.admin-collapse>summary::after{content:'+';font-size:20px;line-height:1;opacity:.75;font-weight:400}
-.admin-collapse[open]>summary::after{content:'−'}
+.admin-collapse>summary::after{content:'▼';font-size:12px;line-height:1;opacity:.75;transition:transform .18s ease}
+.admin-collapse[open]>summary::after{transform:rotate(180deg)}
 .admin-collapse[open]>summary{margin-bottom:10px}
