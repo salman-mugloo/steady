@@ -23,6 +23,18 @@ test('security: sync-pin CSRF/non-JSON rejection, cross-origin sync auth, and br
     });
     assert.equal(textRes.status, 415);
 
+    const infoBlocked = await fetch('http://127.0.0.1:4179/api/sync-info', { headers: { 'Origin': 'https://evil.example' } });
+    assert.equal(infoBlocked.status, 403);
+    const infoOk = await fetch('http://127.0.0.1:4179/api/sync-info').then(r => r.json());
+    const syncPath = new URL(infoOk.url || 'http://127.0.0.1:4179/s/x').pathname;
+    const qrToken = new URL(infoOk.qrUrl || 'http://127.0.0.1:4179/s/x?t=bad').searchParams.get('t');
+    if (qrToken) {
+      const qrSync = await fetch(`http://127.0.0.1:4179${syncPath}/api/sync`, {
+        headers: { 'Origin': 'https://evil.example', 'X-Steady-Qr': qrToken }
+      });
+      assert.equal(qrSync.status, 200);
+    }
+
     for (let i = 0; i < 5; i++) {
       const res = await fetch('http://127.0.0.1:4179/api/sync', {
         headers: { 'Origin': 'https://evil.example', 'X-Steady-Pin': 'wrong' }

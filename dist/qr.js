@@ -242,12 +242,12 @@ export function qrSvg(text, px = 180) {
   const bytes = new TextEncoder().encode(String(text || ''));
   const { ver, codewords } = encodeData(bytes);
   const grid = buildMatrix(ver, codewords);
-  const n = grid.length, q = 3, total = n + q * 2;
+  const n = grid.length, q = 4, total = n + q * 2;
   let d = '';
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
       if (grid[r][c]) d += `M${c + q},${r + q}h1v1h-1z`;
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" shape-rendering="crispEdges" role="img" aria-label="Sync QR code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#111111"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" style="display:block;width:${px}px;height:${px}px;max-width:100%" shape-rendering="crispEdges" role="img" aria-label="Sync QR code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#111111"/></svg>`;
 }
