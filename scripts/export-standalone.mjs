@@ -12,12 +12,12 @@ const core=noAI?strip(read('core.js')).replace("name:'Salman Mugloo'","name:'Ste
 const ai=strip(read('routine.js'))+'\n'+strip(read('routine-ui.js'))+'\n'+strip(read('snapshots.js'))+'\n'+strip(read('roadmaps.js'))+'\n'+strip(read('ai.js'))+'\n'+strip(read('ai-ui.js'))+'\n'+['academy-content.js','academy-videos.js','academy-core.js','academy-ui.js','pdf.js','notebook.js','backup.js','qr.js'].map(p=>strip(read(p))).join('\n');
 const curriculum=read('curriculum.js').replaceAll('export ','');
 const app=read('app.js').replace(/^\s*import .*;\n/gm,'').replace("if('serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});",'');
-const appOut=noAI?app.replace("['coach','Coach'],",'').replace('<button class="btn planner-action ai-plan-btn" data-nav="coach">${icon(\'compass\')} Help me plan with local AI</button>','').replace('<button class="btn" data-nav="coach">Local AI coach</button>',''):app;
+const appOut=app;
 const script=strip(read('reminders.js'))+'\n'+strip(read('focus-sync.js'))+'\n'+core+'\n'+ai+'\n'+curriculum+'\n'+appOut;
 new Function(script);
-const extraCss=noAI?'[data-nav="coach"],.ai-plan-btn,[data-action="ai-typing-lesson"]{display:none!important}':'';
+const extraCss='';
 let html=read('index.html').replace('<link rel="stylesheet" href="styles.css">',()=>`<style>${css}${extraCss}</style>`).replace('<link rel="manifest" href="manifest.webmanifest">','').replaceAll('assets/icon.svg',()=>`data:image/svg+xml;base64,${icon}`).replace('<script type="module" src="app.js"></script>',()=>`<script>${script.replaceAll('</script','<\\/script')}</script>`);
-if(noAI)html=html.replace('<button data-nav="coach"><svg><use href="#sun"/></svg><span>Coach</span></button>','').replace('>SM<','>SU<').replace('Salman Mugloo','Steady User');
+if(noAI)html=html.replace('>SM<','>SU<').replace('Salman Mugloo','Steady User');
 fs.mkdirSync(path.dirname(destination),{recursive:true});
 fs.writeFileSync(destination,html);
 console.log(destination);

@@ -249,5 +249,5 @@ export function qrSvg(text, px = 180) {
       if (grid[r][c]) d += `M${c + q},${r + q}h1v1h-1z`;
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" style="display:block;width:${px}px;height:${px}px;max-width:100%" shape-rendering="crispEdges" role="img" aria-label="Sync QR code"><rect width="${total}" height="${total}" fill="#ffffff"/><path d="${d}" fill="#111111"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${px}" height="${px}" style="display:block;width:${px}px;height:${px}px;max-width:100%;stroke:none;stroke-width:0;fill:none" shape-rendering="crispEdges" role="img" aria-label="Sync QR code"><rect width="${total}" height="${total}" fill="#ffffff" stroke="none"/><path d="${d}" fill="#111111" stroke="none"/></svg>`;
 }
