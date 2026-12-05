@@ -368,3 +368,9 @@ html.theme-light .icon-choice[aria-pressed="true"]{border-color:#1c2c26;outline-
 .qr-box svg{display:block;border-radius:6px;stroke:none;stroke-width:0;fill:none}
 .qr-video{width:100%;max-height:280px;border-radius:14px;background:#0d171c;object-fit:cover;margin:8px 0}
 .icon-action-btn{display:inline-flex;align-items:center;gap:6px}
+.admin-collapse>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.admin-collapse>summary::-webkit-details-marker{display:none}
+.admin-collapse>summary h2{margin:0}
+.admin-collapse>summary::after{content:'+';font-size:20px;line-height:1;opacity:.75;font-weight:400}
+.admin-collapse[open]>summary::after{content:'−'}
+.admin-collapse[open]>summary{margin-bottom:10px}
