@@ -2875,6 +2875,7 @@ function decodeHtmlEntities(str) {
 function extractJsonBlock(raw) {
   let s = decodeHtmlEntities(String(raw || ''))
     .replace(/\\\r?\n/g, '\n')
+    .replace(/\\([\[\]{}])/g, '$1')
     .replace(/[\u200B-\u200D\uFEFF]/g, '')
     .replace(/\u00A0/g, ' ')
     .trim();
