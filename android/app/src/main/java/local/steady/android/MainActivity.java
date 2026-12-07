@@ -196,7 +196,7 @@ public final class MainActivity extends android.app.Activity {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == NOTIFICATIONS_REQUEST && webView != null) {
             boolean granted = grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;
-            webView.evaluateJavascript("window.steadySalahPermission?.(" + granted + ")", null);
+            webView.evaluateJavascript("window.steadySalahPermission?.(" + granted + ");window.steadyNotificationStatus?.(" + granted + ");", null);
         } else if (requestCode == CAMERA_REQUEST && pendingPermissionRequest != null) {
             PermissionRequest req = pendingPermissionRequest;
             pendingPermissionRequest = null;
@@ -233,7 +233,8 @@ public final class MainActivity extends android.app.Activity {
     private final class AndroidBridge {
         @JavascriptInterface public void requestNotifications() {
             runOnUiThread(() -> {
-                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                boolean needPerm = Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED;
+                if (needPerm) {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATIONS_REQUEST);
                 }
                 if (Build.VERSION.SDK_INT >= 31) {
@@ -241,6 +242,9 @@ public final class MainActivity extends android.app.Activity {
                     if (alarms != null && !alarms.canScheduleExactAlarms()) {
                         startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + getPackageName())));
                     }
+                }
+                if (!needPerm && webView != null) {
+                    webView.evaluateJavascript("window.steadyNotificationStatus?.(true)", null);
                 }
             });
         }

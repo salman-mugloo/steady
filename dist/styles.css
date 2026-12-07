@@ -268,6 +268,8 @@ html.theme-light .note-card-kind{color:var(--mint)}
 .note-tab[aria-pressed=true]{background:var(--mint);color:var(--ink);border-color:var(--mint);font-weight:600}
 .note-tab svg{width:15px;height:15px}
 .note-tab-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.planner-tasks-heading{margin:18px 0 8px;font-size:16px}
+.planner-last-btn{flex-shrink:0}
 .note-sheet{margin-top:10px}
 .note-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
 .note-sheet-main{min-width:0;flex:1;display:grid;gap:6px}
