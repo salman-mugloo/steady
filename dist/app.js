@@ -1003,7 +1003,7 @@ const actions = {
   'new-project': () => projectModal(), 'edit-project': b => projectModal(b.dataset.id), 'edit-book': b => bookModal(b.dataset.id), 'delete-book': b => { const book = (state.books || []).find(x => x.id === b.dataset.id); if (!book || !confirm(`Remove “${book.title}” from your completed books?`)) return; state.books = state.books.filter(x => x.id !== b.dataset.id); if (save()) { renderBooks(); notify('Book removed.'); } },
   'save-settings': () => { const name = $('#setting-name').value.trim(); if (!name) { notify('Enter your name.'); return; } state.settings.name = name; state.settings.solid = $('#setting-solid').checked; save(); close(); render(); notify('Preferences saved.'); },
   'export': () => requireUnlock(() => download(`steady-backup-${dayKey()}.json`, JSON.stringify(state, null, 2), 'application/json')), 'export-encrypted': () => requireUnlock(() => modal('Export encrypted backup', `<p class="tiny muted">Your backup will be encrypted locally using AES-GCM. Keep this password safe — it cannot be recovered.</p><form id="encrypt-backup-form"><label class="field">Backup password<input class="input" type="password" name="password" minlength="4" maxlength="120" required placeholder="At least 4 characters"></label><div class="dialog-actions"><button class="btn btn-primary">Encrypt & download</button></div></form>`)), 'lock-now': () => { unlockedThisSession = false; if (view === 'journal') view = 'today'; render(); notify('Private sections locked.'); }, 'remove-lock': () => requireUnlock(() => { delete state.settings.lockHash; unlockedThisSession = false; if (save()) { render(); notify('Privacy lock removed.'); } }), 'export-original': () => download('steady-original-data.json', localStorage.getItem(KEY) || '{}', 'application/json'), 'import': () => requireUnlock(() => $('#restore-file').click()),
-  'rotate-sync-link': () => { fetch('/api/sync-rotate', { method: 'POST' }).then(r => r.json()).then(d => { if (d.ok) { const el = $('#mac-sync-url'); if (el && d.url) el.textContent = d.url; hostQrUrl = d.qrUrl || d.url || ''; notify('Generated new unique sync URL.'); } }).catch(() => notify('Could not rotate sync URL.')); }, 'show-sync-qr': async () => { if (isWebHost) { if (!hostQrUrl) { try { const d = await fetch('/api/sync-info').then(r => r.json()); hostQrUrl = d.qrUrl || d.url || ''; } catch { } } showSyncQr(hostQrUrl || $('#mac-sync-url')?.textContent); return; } const rawUrl = $('#sync-url-form [name="syncUrl"]')?.value || localStorage.getItem('steady.syncUrl') || ''; const { base, qrToken } = parseSyncInput(rawUrl); const tok = qrToken || localStorage.getItem('steady.syncQrToken') || ''; showSyncQr(base && tok ? `${base}?t=${encodeURIComponent(tok)}` : base); }, 'scan-sync-qr': () => openQrScanner(), 'sync-now': () => pullSync(false), 'reset-all-data': () => requireUnlock(() => { modal('Reset all app data?', `<p class="tiny muted">This permanently clears all tasks, plans, completed books, journal entries, learning progress, notebook pages, settings, timers, and scheduled reminders on this device.</p><div class="dialog-actions">${button('Cancel', 'close')}<button class="btn danger-btn" data-action="confirm-reset-all-data">Reset everything</button></div>`); }), 'confirm-reset-all-data': () => { localStorage.removeItem(KEY); localStorage.removeItem('steady.snapshots'); for (const key of Object.keys(localStorage)) if (key.startsWith('steady.draft.')) localStorage.removeItem(key); state = emptyState(); lastStored = null; blocked = false; storageError = false; typing = null; typingAI = { busy: false, error: '', preview: null, controller: null }; draft = []; activeCourse = null; activeRoadmap = null; selectedDate = currentDate = dayKey(); view = 'today'; onboardDraft = { step: 1, name: '', gender: '', religion: '', dob: '', phone: '', bio: '' }; close(); if (save()) { pushSync(true); render(); showOnboardingModal(); notify('All Steady tasks and data have been reset.'); } },
+  'rotate-sync-link': () => { fetch('/api/sync-rotate', { method: 'POST' }).then(r => r.json()).then(d => { if (d.ok) { const el = $('#mac-sync-url'); if (el && d.url) el.textContent = d.url; hostQrUrl = d.qrUrl || d.url || ''; notify('Generated new unique sync URL.'); } }).catch(() => notify('Could not rotate sync URL.')); }, 'show-sync-qr': async () => { if (isWebHost) { if (!hostQrUrl) { try { const d = await fetch('/api/sync-info').then(r => r.json()); hostQrUrl = d.qrUrl || d.url || ''; } catch { } } showSyncQr(hostQrUrl || $('#mac-sync-url')?.textContent); return; } const rawUrl = $('#sync-url-form [name="syncUrl"]')?.value || localStorage.getItem('steady.syncUrl') || ''; const { base, qrToken } = parseSyncInput(rawUrl); const tok = qrToken || localStorage.getItem('steady.syncQrToken') || ''; showSyncQr(base && tok ? `${base}?t=${encodeURIComponent(tok)}` : base); }, 'scan-sync-qr': () => openQrScanner(), 'sync-now': () => pullSync(false), 'reset-all-data': () => requireUnlock(() => { modal('Reset all app data?', `<p class="tiny muted">This permanently clears all tasks, plans, completed books, journal entries, learning progress, notebook pages, settings, timers, and scheduled reminders on this device.</p><div class="dialog-actions">${button('Cancel', 'close')}<button class="btn danger-btn" data-action="confirm-reset-all-data">Reset everything</button></div>`); }), 'confirm-reset-all-data': () => { localStorage.removeItem(KEY); localStorage.removeItem('steady.snapshots'); localStorage.removeItem('steady.session'); for (const key of Object.keys(localStorage)) if (key.startsWith('steady.draft.')) localStorage.removeItem(key); state = emptyState(); lastStored = null; blocked = false; storageError = false; typing = null; typingAI = { busy: false, error: '', preview: null, controller: null }; draft = []; activeCourse = null; activeRoadmap = null; selectedDate = currentDate = dayKey(); view = 'today'; onboardDraft = { step: 1, name: '', gender: '', religion: '', dob: '', phone: '', bio: '' }; close(); if (save()) { pushSync(true); render(); showOnboardingModal(); notify('All Steady tasks and data have been reset.'); } },
   'confirm-import': () => { if (!pendingImport) return; automaticBackup(lastStored, true); state = pendingImport; pendingImport = null; blocked = false; lastStored = localStorage.getItem(KEY); if (save()) { close(); selectedDate = dayKey(); view = 'today'; editing = false; draft = []; render(); notify('Backup restored.'); } },
   'resume': () => { const skills = demonstrated(), projects = state.projects.filter(p => p.status === 'Done'); const text = `${state.settings.name}\n${state.settings.bio ? state.settings.bio + '\n' : ''}\nRESUME DRAFT — REVIEW BEFORE SHARING\n\nPRACTISED SKILLS\n${skills.map(s => '- ' + s.skill + ' (practice check, ' + s.date + ')').join('\n') || 'No completed practice checks yet.'}\n\nCOMPLETED PROJECTS\n${projects.map(p => p.title + '\n' + p.note).join('\n\n') || 'Add completed project evidence before sharing.'}\n\nThis draft contains self-recorded learning evidence, not verified professional qualifications.\n`; download('steady-resume-draft.txt', text, 'text/plain'); notify('Resume draft downloaded. Review every claim before sharing.'); },
   'linkedin': () => { const skills = demonstrated(), s = skills.at(-1); modal('A post you can make your own', `<p class="tiny muted">Based only on your recorded learning. Nothing is published automatically.</p><textarea class="input journal-area" id="post-draft">${esc(s ? `Today I practised ${s.skill.toLowerCase()}.\n\n${s.evidence}\n\nMy next step is to apply this in a small project and check what I can do independently.` : 'Today I’m setting a clearer learning routine: choose a small commitment, practise it, and reflect on what I understand.\n\nNext, I’ll share a concrete example from my work.')}</textarea>${button('Download draft', 'download-post', true)}`); }, 'download-post': () => download('learning-post-draft.txt', $('#post-draft').value, 'text/plain'),
@@ -1272,9 +1272,80 @@ async function finishOnboarding(passcode) {
     setTimeout(checkBirthdayWish, 600);
   }
 }
+function flushAllPendingState() {
+  try {
+    if ($('#task-rows') && view === 'today' && (!day().planned || editing)) {
+      readPlannerRows();
+      saveDraft();
+    }
+    if (!state.settings.onboarded && $('#onboarding-form')) {
+      const f = $('#onboarding-form');
+      if (onboardDraft.step === 1) {
+        onboardDraft.name = String(f.elements.name?.value ?? onboardDraft.name);
+        onboardDraft.gender = String(f.elements.gender?.value ?? onboardDraft.gender);
+        onboardDraft.religion = String(f.elements.religion?.value ?? onboardDraft.religion);
+        const parsedDob = parseDobInput(f.elements.dob?.value || '');
+        if (parsedDob) onboardDraft.dob = parsedDob;
+        onboardDraft.phone = String(f.elements.phone?.value ?? onboardDraft.phone);
+        onboardDraft.bio = String(f.elements.bio?.value ?? onboardDraft.bio);
+      }
+    }
+    if (!blocked && lastStored !== null) {
+      const cur = JSON.stringify(state);
+      if (cur !== lastStored) save();
+    }
+    let openModal = null;
+    if (dialog?.open && $('#chatgpt-plan-form')) {
+      openModal = {
+        type: 'chatgpt-plan',
+        start: $('#cgpt-start')?.value || '09:00',
+        end: $('#cgpt-end')?.value || '21:00',
+        priorities: $('#cgpt-priorities')?.value || '',
+        reply: $('#chatgpt-plan-form [name="reply"]')?.value || ''
+      };
+    }
+    localStorage.setItem('steady.session', JSON.stringify({
+      view,
+      selectedDate,
+      editing,
+      onboardDraft: state.settings.onboarded ? null : onboardDraft,
+      modal: openModal
+    }));
+  } catch { }
+}
+window.steadyFlushBeforeBackground = flushAllPendingState;
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushAllPendingState(); });
+window.addEventListener('pagehide', flushAllPendingState);
+window.addEventListener('beforeunload', flushAllPendingState);
+window.addEventListener('blur', flushAllPendingState);
+
+let restoredModal = null;
+try {
+  const sess = JSON.parse(localStorage.getItem('steady.session') || 'null');
+  if (sess && typeof sess === 'object') {
+    if (typeof sess.selectedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(sess.selectedDate)) selectedDate = sess.selectedDate;
+    if (typeof sess.editing === 'boolean') editing = sess.editing;
+    if (typeof sess.view === 'string' && sess.view !== 'journal') view = sess.view;
+    if (!state.settings.onboarded && sess.onboardDraft && typeof sess.onboardDraft === 'object') {
+      Object.assign(onboardDraft, sess.onboardDraft);
+    }
+    if (sess.modal?.type === 'chatgpt-plan') restoredModal = sess.modal;
+  }
+} catch { }
+
 if (previewView) { document.getElementById('app-splash')?.remove(); view = previewView; render(); }
 else if (!state.settings.onboarded && (!lastStored || !state.settings.name?.trim()) && !blocked) { showOnboardingModal(); }
-else { setTimeout(checkBirthdayWish, 1300); }
+else {
+  render();
+  if (restoredModal?.type === 'chatgpt-plan') {
+    openChatGPTPlanModal();
+    if ($('#cgpt-start')) $('#cgpt-start').value = restoredModal.start || '09:00';
+    if ($('#cgpt-end')) $('#cgpt-end').value = restoredModal.end || '21:00';
+    if ($('#cgpt-priorities')) $('#cgpt-priorities').value = restoredModal.priorities || '';
+    if ($('#chatgpt-plan-form [name="reply"]')) $('#chatgpt-plan-form [name="reply"]').value = restoredModal.reply || '';
+  }
+  setTimeout(checkBirthdayWish, 1300);
+}
 window.steadyNotificationStatus = ok => notify(ok ? 'Notifications enabled!' : 'Please allow notifications in phone settings.');
 window.webkit?.messageHandlers?.pageReady?.postMessage({});
 

@@ -185,6 +185,16 @@ public final class MainActivity extends android.app.Activity {
         pendingReminder = null;
     }
 
+    @Override public void onPause() {
+        if (webView != null) webView.evaluateJavascript("window.steadyFlushBeforeBackground?.()", null);
+        super.onPause();
+    }
+
+    @Override public void onStop() {
+        if (webView != null) webView.evaluateJavascript("window.steadyFlushBeforeBackground?.()", null);
+        super.onStop();
+    }
+
     @Override public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
