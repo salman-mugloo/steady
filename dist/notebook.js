@@ -300,11 +300,12 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   dialog.onclose=()=>dialog.remove();
   dialog.querySelectorAll('[data-note-dialog-cancel]').forEach(btn=>{btn.onclick=()=>dialog.close();});
   const input=dialog.querySelector('#note-unlock-input'),errEl=dialog.querySelector('[data-note-error]');
+  input.oninput=()=>{input.classList.remove('is-invalid');errEl.textContent='';};
   dialog.querySelector('form').onsubmit=async e=>{
    e.preventDefault();
-   const code=input.value;if(!code)return;
+   const code=input.value;if(!code){input.classList.add('is-invalid');errEl.textContent='Please enter the password.';input.focus();return;}
    const h=await hashNotePassword(target.id,code);
-   if(h!==target.lockHash){errEl.textContent='Incorrect password.';input.select();return;}
+   if(h!==target.lockHash){input.classList.add('is-invalid');errEl.textContent='Incorrect password. Please try again.';input.select();return;}
    unlockedNotes.add(target.id);
    dialog.close();
    select(target.id,isTextNote(target));
@@ -322,6 +323,7 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   dialog.onclose=()=>dialog.remove();
   dialog.querySelectorAll('[data-note-dialog-cancel]').forEach(btn=>{btn.onclick=()=>dialog.close();});
   const input=dialog.querySelector('#note-lock-input'),errEl=dialog.querySelector('[data-note-error]');
+  input.oninput=()=>{input.classList.remove('is-invalid');errEl.textContent='';};
   if(hasLock){
    dialog.querySelector('[data-note-lock-remove]').onclick=()=>{
     const prev=p.lockHash;delete p.lockHash;
@@ -333,7 +335,7 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   dialog.querySelector('form').onsubmit=async e=>{
    e.preventDefault();
    const code=input.value.trim();
-   if(!code){errEl.textContent='Enter a password.';input.focus();return;}
+   if(!code){input.classList.add('is-invalid');errEl.textContent='Please enter a password.';input.focus();return;}
    const prev=p.lockHash;
    p.lockHash=await hashNotePassword(p.id,code);
    if(!stored()){if(prev)p.lockHash=prev;else delete p.lockHash;return;}
