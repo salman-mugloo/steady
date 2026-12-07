@@ -3,15 +3,24 @@ const inkWidth=1000, inkHeight=1280;
 const inkColors=['#202b31','#235b9e','#266650','#a84439','#f1bc38'];
 const validInkColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
 const paperStyles=['Blank','Ruled','Grid'];
+const noteKinds=['text','handwritten'];
+const isTextNote=page=>page?.kind==='text';
 
 export function validateNotebook(pages=[]){
  const ids=new Set();
- const fail=()=>{throw Error('Invalid handwritten notebook in backup.');};
+ const fail=()=>{throw Error('Invalid notebook in backup.');};
  if(!Array.isArray(pages))fail();
  for(const page of pages){
   if(!page||typeof page.id!=='string'||!/^[\w-]{1,100}$/.test(page.id)||ids.has(page.id)||
-    typeof page.title!=='string'||!page.title.trim()||page.title.length>100||!paperStyles.includes(page.paper)||!Array.isArray(page.strokes))fail();
+    typeof page.title!=='string'||!page.title.trim()||page.title.length>100)fail();
   ids.add(page.id);
+  if(page.kind!==undefined&&!noteKinds.includes(page.kind))fail();
+  if(page.updatedAt!==undefined&&(typeof page.updatedAt!=='string'||page.updatedAt.length>40))fail();
+  if(isTextNote(page)){
+   if(typeof page.body!=='string'||page.body.length>200000)fail();
+   continue;
+  }
+  if(!paperStyles.includes(page.paper)||!Array.isArray(page.strokes))fail();
   if(page.background!==undefined&&!validInkColor(page.background))fail();
   if(page.textBlocks!==undefined){
    if(!Array.isArray(page.textBlocks))fail();
@@ -47,11 +56,16 @@ export function inkHit(stroke,x,y){
 }
 
 export function createNotebook({main,state,save,esc,heading,notify}){
- let selected='',tool='Pen',size=4,color=inkColors[0],undo=[],redo=[],active=null;
+ let selected='',filter='all',tool='Pen',size=4,color=inkColors[0],undo=[],redo=[],active=null;
  const pages=()=>state().notebook??=[];
- const page=()=>pages().find(item=>item.id===selected);
- function select(id){selected=id;undo=[];redo=[];active=null;render();}
- function stored(){if(save())return true;notify('Could not save the page. Check the storage message.');return false;}
+ const kindOf=item=>isTextNote(item)?'text':'handwritten';
+ const visiblePages=()=>filter==='all'?pages():pages().filter(item=>kindOf(item)===filter);
+ const page=()=>selected?visiblePages().find(item=>item.id===selected)||null:null;
+ function select(id,focusBody=false){
+  selected=id;undo=[];redo=[];active=null;render();
+  if(focusBody)main.querySelector('#note-body-input')?.focus();
+ }
+ function stored(){if(save())return true;notify('Could not save the note. Check the storage message.');return false;}
  function history(){
   for(const [name,stack] of [['Undo',undo],['Redo',redo]]){
    const b=main.querySelector('[data-ink="'+name+'"]');if(b)b.disabled=!stack.length;
@@ -84,6 +98,7 @@ export function createNotebook({main,state,save,esc,heading,notify}){
  }
  function editor(p){
   const canvas=main.querySelector('canvas'),overlay=main.querySelector('.ink-overlay');
+  if(!canvas||!overlay)return;
   const redraw=()=>{paint(canvas,p.strokes);paint(overlay,[]);};
   const position=e=>{
    const box=overlay.getBoundingClientRect();
@@ -139,37 +154,190 @@ export function createNotebook({main,state,save,esc,heading,notify}){
  function fitText(input){
   input.style.height='auto';input.style.height=input.scrollHeight+2+'px';
  }
+ function fullTextOf(p){
+  if(!p)return '';
+  if(p.body)return `${p.title==='Untitled note'?'':p.title}\n${p.body}`;
+  return p.title==='Untitled note'?'':p.title;
+ }
+ function splitNoteText(raw){
+  const text=String(raw||'');
+  const nl=text.indexOf('\n');
+  const firstLine=nl===-1?text:text.slice(0,nl);
+  const rest=nl===-1?'':text.slice(nl+1);
+  const title=firstLine.trim().slice(0,100)||'Untitled note';
+  return {title,body:rest.slice(0,200000)};
+ }
+ function statsText(raw){
+  const text=String(raw||'');
+  const words=text.trim()?text.trim().split(/\s+/).length:0;
+  return `${words} ${words===1?'word':'words'} · ${text.length} ${text.length===1?'char':'chars'}`;
+ }
+ function formatUpdated(iso){
+  if(!iso)return '';
+  const dt=new Date(iso);
+  if(Number.isNaN(dt.getTime()))return '';
+  return dt.toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ }
+ function metaText(p){
+  const updated=formatUpdated(p.updatedAt);
+  return statsText(fullTextOf(p))+(updated?' · '+updated:'');
+ }
+ function createNote(kind){
+  const inkCount=pages().filter(n=>kindOf(n)==='handwritten').length;
+  const n=kind==='text'
+   ?{id:crypto.randomUUID(),kind:'text',title:'Untitled note',body:'',updatedAt:new Date().toISOString()}
+   :{id:crypto.randomUUID(),kind:'handwritten',title:'Page '+(inkCount+1),paper:'Blank',strokes:[]};
+  pages().unshift(n);
+  if(!stored()){pages().shift();return;}
+  if(filter!=='all'&&filter!==kind)filter='all';
+  select(n.id,kind==='text');
+ }
  function render(){
   active=null;
-  if(!page()&&pages().length){selected=pages()[0].id;undo=[];redo=[];}
-  const p=page();
+  const all=pages(),shown=visiblePages(),p=page();
+  const textCount=all.filter(n=>kindOf(n)==='text').length;
+  const inkCount=all.length-textCount;
   const button=label=>`<button type="button" class="btn" data-ink="${label}" ${['Pen','Highlighter','Eraser','Text'].includes(label)?'aria-pressed="'+(label===tool)+'"':''}>${label}</button>`;
-  main.innerHTML=heading('Learning','Handwritten notes',p?'':'Create a page to write or sketch with your pen.',button('New page'))+
-   (p?`<div class="ink-tools"><label>Page <select class="input" data-ink-field="page">${pages().map(n=>`<option value="${esc(n.id)}" ${p.id===n.id?'selected':''}>${esc(n.title)}</option>`).join('')}</select></label>${button('Rename')}${button('Delete page')}${button('Download PDF')}</div>
-    <div class="ink-tools">${['Pen','Highlighter','Eraser','Text','Undo','Redo'].map(button).join('')}
+  const undoIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
+  const redoIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>';
+  const trashIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>';
+  const createActions=`<div class="note-create-actions"><button type="button" class="btn btn-primary" data-ink="New note"><svg aria-hidden="true"><use href="#plus"/></svg> Note</button><button type="button" class="btn" data-ink="New handwritten"><svg aria-hidden="true"><use href="#pen"/></svg> Handwritten</button></div>`;
+  const doneAction=`<button type="button" class="btn btn-primary icon-only-btn note-done-btn" data-ink="Done" aria-label="Save and close note" title="Save note"><svg aria-hidden="true"><use href="#check"/></svg></button>`;
+  const renameAction=`<button type="button" class="icon-btn note-rename-btn" data-ink="Rename" aria-label="Rename page" title="Rename"><svg aria-hidden="true"><use href="#pen"/></svg></button>`;
+  const deleteAction=label=>`<button type="button" class="btn icon-only-btn" data-ink="Delete page" aria-label="${label}" title="${label}">${trashIcon}</button>`;
+  let bodyHtml='';
+  if(!all.length){
+   bodyHtml=`<section class="panel empty"><h2>Your notes space is ready.</h2><p>Tap <b>Note</b> for a quick typed note (first line is the title) or <b>Handwritten</b> for a blank page.</p></section>`;
+  }else if(!p){
+   const filters=`<div class="note-filters" role="toolbar" aria-label="Filter notes by type"><button type="button" class="chip" data-note-filter="all" aria-pressed="${filter==='all'}">All (${all.length})</button><button type="button" class="chip" data-note-filter="text" aria-pressed="${filter==='text'}">Notes (${textCount})</button><button type="button" class="chip" data-note-filter="handwritten" aria-pressed="${filter==='handwritten'}">Handwritten (${inkCount})</button></div>`;
+   if(!shown.length){
+    const label=filter==='text'?'normal':'handwritten';
+    bodyHtml=`${filters}<section class="panel empty"><h2>No ${label} notes yet.</h2><p>Tap ${filter==='text'?'<b>Note</b>':'<b>Handwritten</b>'} above to create one, or switch to All.</p></section>`;
+   }else{
+    bodyHtml=`${filters}<div class="note-grid" role="list" aria-label="Notes">${shown.map(n=>{
+     const isText=isTextNote(n);
+     const preview=isText?(n.body||'').trim():`${n.paper} · ${n.strokes.length} ${n.strokes.length===1?'stroke':'strokes'}`;
+     const sub=isText?(formatUpdated(n.updatedAt)||'Typed note'):'Handwritten page';
+     return `<button type="button" class="panel note-card" data-note-select="${esc(n.id)}" role="listitem"><div class="note-card-top"><span class="note-card-kind"><svg aria-hidden="true"><use href="#${isText?'journal':'pen'}"/></svg>${isText?'Note':'Handwritten'}</span></div><strong class="note-card-title">${esc(n.title)}</strong><p class="note-card-preview">${esc(preview||(isText?'Empty note':''))}</p><small class="note-card-meta">${esc(sub)}</small></button>`;
+    }).join('')}</div>`;
+   }
+  }else if(isTextNote(p)){
+   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Note actions"><button type="button" class="btn" data-ink="Copy text">Copy</button><button type="button" class="btn" data-ink="Download TXT">.txt</button>${button('Download PDF')}${deleteAction('Delete note')}</div>
+    <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Note</span><h2 id="note-live-title">${esc(p.title)}</h2>${renameAction}</div><small class="muted" id="note-meta">${esc(metaText(p))}</small></div>${doneAction}</div><label class="visually-hidden" for="note-body-input">Note content (first line is the title)</label><textarea id="note-body-input" class="input note-body-input" data-note-body maxlength="200000" placeholder="Title on first line&#10;Start writing your note…">${esc(fullTextOf(p))}</textarea></section>`;
+  }else{
+   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Page actions">${button('Download PDF')}${deleteAction('Delete page')}</div>
+    <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Handwritten</span><h2>${esc(p.title)}</h2>${renameAction}</div><small class="muted">${esc(p.paper)} · ${p.strokes.length} ${p.strokes.length===1?'stroke':'strokes'}</small></div>${doneAction}</div>
+    <div class="ink-tools" role="toolbar" aria-label="Handwriting tools">${['Pen','Highlighter','Eraser','Text'].map(button).join('')}
     <div class="ink-palette" role="group" aria-label="Ink colours">${inkColors.map((v,i)=>`<button type="button" class="ink-swatch" data-swatch="${v}" aria-label="${['Ink','Blue','Green','Red','Gold'][i]}" aria-pressed="${v===color}" style="background:${v}"></button>`).join('')}<label title="Custom ink colour"><input type="color" aria-label="Custom ink colour" data-ink-field="color" value="${color}"></label></div>
     <label>Width <input type="range" aria-label="Stroke width" data-ink-field="size" min="0" max="20" step="1" value="${size}"><output id="ink-width">${size}</output></label>
     <label>Page colour <input type="color" data-ink-field="background" value="${p.background||'#fffdf6'}"></label>
-    <label>Paper <select class="input" data-ink-field="paper">${paperStyles.map(v=>`<option ${v===p.paper?'selected':''}>${v}</option>`).join('')}</select></label></div>
-    ${tool==='Text'?'<p>Click the page to type, or <button class="text-btn" data-ink="Add text">add text at the top</button>.</p>':''}
-    <div class="ink-paper" style="background-color:${p.background||'#fffdf6'}" data-paper="${p.paper}"><canvas aria-hidden="true" width="1500" height="1920"></canvas><canvas aria-label="Handwriting surface" class="ink-overlay" width="1500" height="1920"></canvas>${(p.textBlocks||[]).map((b,i)=>`<textarea aria-label="Page text ${i+1}" maxlength="20000" data-ink-text="${i}" ${tool==='Text'?'':'readonly tabindex="-1"'} style="left:${b.x/10}%;top:${b.y/12.8}%;width:${Math.min(65,100-b.x/10)}%;color:${b.color};max-height:${100-b.y/12.8}%">${esc(b.text)}</textarea>`).join('')}</div>`:'');
-  if(p){editor(p);main.querySelectorAll('[data-ink-text]').forEach(fitText);}
+    <label>Paper <select class="input" data-ink-field="paper">${paperStyles.map(v=>`<option ${v===p.paper?'selected':''}>${v}</option>`).join('')}</select></label>
+    <button type="button" class="btn icon-only-btn" data-ink="Undo" aria-label="Undo" title="Undo">${undoIcon}</button>
+    <button type="button" class="btn icon-only-btn" data-ink="Redo" aria-label="Redo" title="Redo">${redoIcon}</button></div>
+    ${tool==='Text'?'<p>Click the page to type, or <button type="button" class="text-btn" data-ink="Add text">add text at the top</button>.</p>':''}
+    <div class="ink-paper" style="background-color:${p.background||'#fffdf6'}" data-paper="${p.paper}"><canvas aria-hidden="true" width="1500" height="1920"></canvas><canvas aria-label="Handwriting surface" class="ink-overlay" width="1500" height="1920"></canvas>${(p.textBlocks||[]).map((b,i)=>`<textarea aria-label="Page text ${i+1}" maxlength="20000" data-ink-text="${i}" ${tool==='Text'?'':'readonly tabindex="-1"'} style="left:${b.x/10}%;top:${b.y/12.8}%;width:${Math.min(65,100-b.x/10)}%;color:${b.color};max-height:${100-b.y/12.8}%">${esc(b.text)}</textarea>`).join('')}</div></section>`;
+  }
+  main.innerHTML=heading('Learning','Notes',p?'':'Tap Note for a quick typed note or Handwritten for a blank page.',p?'':createActions)+bodyHtml;
+  if(p&&!isTextNote(p)){editor(p);main.querySelectorAll('[data-ink-text]').forEach(fitText);}
  }
- function titleDialog(rename){
-  const old=page(),suggested=rename?old.title:'Page '+(pages().length+1);
-  const dialog=document.createElement('dialog');dialog.className='panel';
-  dialog.innerHTML=`<form method="dialog"><label class="field">Page title<input class="input" name="title" maxlength="100" required value="${esc(suggested)}"></label><div class="routine-toolbar"><button type="button" class="btn">Cancel</button><button class="btn btn-primary">Save page</button></div></form>`;
-  document.body.append(dialog);dialog.onclose=()=>dialog.remove();
-  dialog.querySelector('button').onclick=()=>dialog.close();
+ function renameDialog(){
+  const old=page();if(!old)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='panel';
+  dialog.setAttribute('aria-labelledby','note-dialog-title');
+  dialog.innerHTML=`<div class="dialog-head"><h2 id="note-dialog-title">Rename page</h2><button type="button" class="icon-btn" data-note-dialog-cancel aria-label="Close dialog"><svg aria-hidden="true"><use href="#x"/></svg></button></div><form method="dialog"><label class="field" for="note-title-input">Title<input id="note-title-input" class="input" name="title" maxlength="100" required autofocus value="${esc(old.title)}"></label><div class="dialog-actions"><button type="button" class="btn" data-note-dialog-cancel>Cancel</button><button type="submit" class="btn btn-primary">Save</button></div></form>`;
+  document.body.append(dialog);
+  dialog.onclose=()=>dialog.remove();
+  dialog.querySelectorAll('[data-note-dialog-cancel]').forEach(btn=>{btn.onclick=()=>dialog.close();});
+  const titleInput=dialog.querySelector('#note-title-input');
   dialog.querySelector('form').onsubmit=e=>{
-   e.preventDefault();const title=dialog.querySelector('input').value.trim();if(!title)return;
-   if(rename){const previous=old.title;old.title=title;if(!stored()){old.title=previous;return;}render();}
-   else{const n={id:crypto.randomUUID(),title,paper:'Ruled',strokes:[]};pages().push(n);if(!stored()){pages().pop();return;}select(n.id);}
-   dialog.close();
+   e.preventDefault();
+   const title=titleInput.value.trim();if(!title)return;
+   const previous=old.title;old.title=title;
+   if(!stored()){old.title=previous;return;}
+   render();dialog.close();
   };
-  dialog.showModal();dialog.querySelector('input').select();
+  dialog.showModal();titleInput.select();
+ }
+ function deleteDialog(p){
+  if(!p)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='panel';
+  dialog.setAttribute('aria-labelledby','note-delete-title');
+  const title=isTextNote(p)?'Delete note?':'Delete handwritten page?';
+  const desc=isTextNote(p)
+   ?`Are you sure you want to delete <b>${esc(p.title)}</b>? This cannot be undone.`
+   :`Are you sure you want to delete <b>${esc(p.title)}</b> and its handwriting? This cannot be undone.`;
+  dialog.innerHTML=`<div class="dialog-head"><h2 id="note-delete-title">${title}</h2><button type="button" class="icon-btn" data-note-dialog-cancel aria-label="Close dialog"><svg aria-hidden="true"><use href="#x"/></svg></button></div><p class="tiny muted">${desc}</p><div class="dialog-actions"><button type="button" class="btn" data-note-dialog-cancel>Cancel</button><button type="button" class="btn danger-btn" data-note-dialog-confirm>${isTextNote(p)?'Delete note':'Delete page'}</button></div>`;
+  document.body.append(dialog);
+  dialog.onclose=()=>dialog.remove();
+  dialog.querySelectorAll('[data-note-dialog-cancel]').forEach(btn=>{btn.onclick=()=>dialog.close();});
+  dialog.querySelector('[data-note-dialog-confirm]').onclick=()=>{
+   const previous=pages();state().notebook=previous.filter(n=>n!==p);
+   if(!stored()){state().notebook=previous;return;}
+   dialog.close();
+   select('');
+   notify(isTextNote(p)?'Note deleted.':'Page deleted.');
+  };
+  dialog.showModal();
+ }
+ function safeFilename(title){
+  return String(title||'note').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'')||'note';
+ }
+ function exportTextPdf(p){
+  const W=1240,H=1754,M=96,maxW=W-M*2,canvases=[];
+  const newPage=()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');ctx.fillStyle='#fffdf8';ctx.fillRect(0,0,W,H);canvases.push(c);return ctx;};
+  let ctx=newPage(),y=110;
+  ctx.fillStyle='#20312b';ctx.font='600 36px -apple-system, system-ui, sans-serif';
+  ctx.fillText(p.title||'Note',M,y,maxW);y+=34;
+  const meta=metaText(p);
+  if(meta){ctx.fillStyle='#5c6e68';ctx.font='18px -apple-system, system-ui, sans-serif';ctx.fillText(meta,M,y,maxW);y+=24;}
+  ctx.strokeStyle='#c8d6d0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(M,y);ctx.lineTo(W-M,y);ctx.stroke();y+=48;
+  ctx.fillStyle='#222c30';ctx.font='22px -apple-system, system-ui, sans-serif';
+  const body=String(p.body||'').trim();
+  const pushLine=line=>{
+   if(y>H-100){ctx=newPage();y=110;ctx.fillStyle='#222c30';ctx.font='22px -apple-system, system-ui, sans-serif';}
+   ctx.fillText(line,M,y);y+=34;
+  };
+  if(!body){pushLine('(Empty note)');}
+  else{
+   for(const para of body.split('\n')){
+    if(!para){y+=18;continue;}
+    let line='';
+    for(const word of para.split(/(\s+)/)){
+     const test=line+word;
+     if(ctx.measureText(test).width>maxW&&line){
+      pushLine(line.trimEnd());
+      line=word.trimStart();
+     }else{
+      line=test;
+     }
+     while(ctx.measureText(line).width>maxW&&line.length>1){
+      let cut=line.length-1;
+      while(cut>1&&ctx.measureText(line.slice(0,cut)).width>maxW)cut--;
+      pushLine(line.slice(0,cut));
+      line=line.slice(cut);
+     }
+    }
+    if(line)pushLine(line.trimEnd());
+   }
+  }
+  savePdfCanvases(`steady-note-${safeFilename(p.title)}.pdf`,canvases,notify);
+ }
+ function exportNoteTxt(p){
+  const filename=`steady-note-${safeFilename(p.title)}.txt`;
+  const content=fullTextOf(p);
+  if(window.webkit?.messageHandlers?.saveFile){
+   window.webkit.messageHandlers.saveFile.postMessage({name:filename,content});
+   return;
+  }
+  const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download=filename;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
+  notify(`Downloaded ${filename}`);
  }
  function exportNotePdf(p){
+  if(isTextNote(p)){exportTextPdf(p);return;}
   const out=document.createElement('canvas');out.width=1500;out.height=1920;
   const c=out.getContext('2d');
   c.fillStyle=p.background||'#fffdf6';c.fillRect(0,0,out.width,out.height);
@@ -187,22 +355,33 @@ export function createNotebook({main,state,save,esc,heading,notify}){
    for(const line of String(b.text).split('\n')){c.fillText(line,b.x,ty,Math.max(150,inkWidth-b.x-20));ty+=28;}
   }
   c.restore();
-  const safe=String(p.title||'note').replace(/[^A-Za-z0-9_-]+/g,'-').replace(/^-|-$/g,'')||'note';
-  savePdfCanvases(`steady-note-${safe}.pdf`,[out],notify);
+  savePdfCanvases(`steady-note-${safeFilename(p.title)}.pdf`,[out],notify);
  }
- main.addEventListener('click',e=>{
+ main.addEventListener('click',async e=>{
+  const filterBtn=e.target.closest('[data-note-filter]');
+  if(filterBtn){filter=filterBtn.dataset.noteFilter;selected='';render();return;}
+  const selectBtn=e.target.closest('[data-note-select]');
+  if(selectBtn){select(selectBtn.dataset.noteSelect,isTextNote(pages().find(n=>n.id===selectBtn.dataset.noteSelect)));return;}
   const swatch=e.target.closest('[data-swatch]');
   if(swatch){color=swatch.dataset.swatch;render();return;}
   const action=e.target.closest('[data-ink]')?.dataset.ink;if(!action)return;
-  if(action==='New page'||action==='Rename'){titleDialog(action==='Rename');return;}
+  if(action==='Done'){stored();select('');return;}
+  if(action==='New note'){createNote('text');return;}
+  if(action==='New handwritten'||action==='New page'){createNote('handwritten');return;}
+  if(action==='Rename'){renameDialog();return;}
   const p=page();if(!p)return;
+  if(action==='Copy text'){
+   try{
+    if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(fullTextOf(p));
+    notify('Note copied to clipboard.');
+   }catch{notify('Could not copy note on this device.');}
+   return;
+  }
+  if(action==='Download TXT'){exportNoteTxt(p);return;}
   if(action==='Download PDF'){exportNotePdf(p);return;}
   if(action==='Add text'){addText(30,30);return;}
-  if(action==='Delete page'){
-   if(!confirm('Delete “'+p.title+'” and its handwriting?'))return;
-   const previous=pages();state().notebook=previous.filter(n=>n!==p);
-   if(!stored()){state().notebook=previous;return;}select('');return;
-  }
+  if(action==='Delete page'){deleteDialog(p);return;}
   if(action==='Undo'||action==='Redo'){
    const from=action==='Undo'?undo:redo,to=action==='Undo'?redo:undo;if(!from.length)return;
    const before=p.strokes;p.strokes=from.at(-1);if(!stored()){p.strokes=before;return;}
@@ -216,6 +395,15 @@ export function createNotebook({main,state,save,esc,heading,notify}){
  });
  main.addEventListener('input',e=>{
   const input=e.target;
+  if(input.dataset.noteBody!==undefined){
+   const p=page();if(!p||!isTextNote(p))return;
+   const {title,body}=splitNoteText(input.value);
+   p.title=title;p.body=body;p.updatedAt=new Date().toISOString();
+   const titleEl=main.querySelector('#note-live-title');if(titleEl)titleEl.textContent=title;
+   const meta=main.querySelector('#note-meta');if(meta)meta.textContent=metaText(p);
+   stored();
+   return;
+  }
   if(input.dataset.inkField==='size'){size=Number(input.value);main.querySelector('#ink-width').textContent=size;}
   if(input.dataset.inkText!==undefined){
    page().textBlocks[Number(input.dataset.inkText)].text=input.value;fitText(input);stored();

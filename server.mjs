@@ -1,6 +1,6 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, rename, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import os from 'node:os';
@@ -26,9 +26,14 @@ async function getSyncConfig(){
 async function getSyncPin(){if(process.env.STEADY_SYNC_PIN)return process.env.STEADY_SYNC_PIN;const cfg=await getSyncConfig();return typeof cfg?.pin==='string'&&cfg.pin.trim()?cfg.pin.trim():'';}
 async function setSyncPin(pin){const cfg=await getSyncConfig();cfg.pin=pin;await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));}
 async function rotateSyncId(){const cfg=await getSyncConfig();cfg.syncId=crypto.randomBytes(12).toString('base64url');cfg.qrToken=crypto.randomBytes(12).toString('base64url');await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg;}
+let syncWriteChain=Promise.resolve();
 async function readSync(){try{return JSON.parse(await readFile(syncFile,'utf8'));}catch{return null;}}
-async function writeSync(payload){await mkdir(path.dirname(syncFile),{recursive:true});await writeFile(syncFile,JSON.stringify(payload));}
-function lanAddresses(){const out=[];for(const list of Object.values(os.networkInterfaces()))for(const item of list||[])if(item.family==='IPv4'&&!item.internal)out.push(item.address);return out;}
+function writeSync(payload){
+ const run=async()=>{await mkdir(path.dirname(syncFile),{recursive:true});const tmp=syncFile+'.tmp-'+process.pid+'-'+Date.now();await writeFile(tmp,JSON.stringify(payload));await rename(tmp,syncFile);};
+ syncWriteChain=syncWriteChain.then(run,run);
+ return syncWriteChain;
+}
+function lanAddresses(){const out=[];const entries=Object.entries(os.networkInterfaces()).sort(([a],[b])=>(/^(en|eth|wlan)/.test(a)?0:1)-(/^(en|eth|wlan)/.test(b)?0:1));for(const [,list] of entries)for(const item of list||[])if(item.family==='IPv4'&&!item.internal)out.push(item.address);return out;}
 const json=(res,status,data,extra={})=>{res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store',...extra});res.end(JSON.stringify(data));};
 export function promptFor(kind,input){
  if(!input||typeof input!=='object')throw Error('Missing request details.');
@@ -51,7 +56,7 @@ export const server=http.createServer(async(req,res)=>{
  const loopbackHosts=new Set([`127.0.0.1:${port}`,`localhost:${port}`]);
  const lanHosts=new Set();
  if(process.env.STEADY_HOST==='0.0.0.0'){
-  for(const list of Object.values(os.networkInterfaces()))for(const item of list||[])if(item.family==='IPv4'&&!item.internal)lanHosts.add(`${item.address}:${port}`);
+  for(const ip of lanAddresses())lanHosts.add(`${ip}:${port}`);
  }
  if(!loopbackHosts.has(host)&&!lanHosts.has(host)){json(res,403,{error:'Local access only.'});return;}
  const url=new URL(req.url,`http://${host}`);
@@ -63,7 +68,7 @@ export const server=http.createServer(async(req,res)=>{
   const origin=req.headers.origin||'';
   const loopbackOrigins=new Set([`http://127.0.0.1:${port}`,`http://localhost:${port}`]);
   const isLoopbackReq=loopbackHosts.has(host)&&(!origin||loopbackOrigins.has(origin));
-  const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Steady-Pin, X-Steady-Qr'};
+  const cors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Steady-Pin, X-Steady-Qr','Access-Control-Allow-Private-Network':'true'};
   if(apiPath==='/api/sync-pin'){
    if(req.method!=='POST'||!isLoopbackReq){json(res,403,{error:'Set the sync password on the host computer.'});return;}
    if(!(req.headers['content-type']||'').includes('application/json')){json(res,415,{error:'JSON required.'});return;}
@@ -101,7 +106,7 @@ export const server=http.createServer(async(req,res)=>{
  const origin=req.headers.origin||'';
  const loopbackOrigins=new Set([`http://127.0.0.1:${port}`,`http://localhost:${port}`]);
  const isLoopbackAI=loopbackHosts.has(host)&&(!origin||loopbackOrigins.has(origin));
- const aiCors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Steady-Pin, X-Steady-Qr'};
+ const aiCors={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type, X-Steady-Pin, X-Steady-Qr','Access-Control-Allow-Private-Network':'true'};
  if(req.method==='OPTIONS'){res.writeHead(204,aiCors);res.end();return;}
  if(!isLoopbackAI){
   const activePin=await getSyncPin();

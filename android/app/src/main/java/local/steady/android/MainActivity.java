@@ -56,9 +56,8 @@ public final class MainActivity extends android.app.Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        ReminderReceiver.stopAzan();
+        handleNotificationIntent(getIntent());
         createNotificationChannels();
-        pendingReminder = getIntent().getStringExtra(ReminderReceiver.EXTRA_REMINDER);
         setupWebView();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATIONS_REQUEST);
@@ -74,6 +73,7 @@ public final class MainActivity extends android.app.Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         webView.addJavascriptInterface(new AndroidBridge(), "SteadyAndroid");
         webView.setWebChromeClient(new WebChromeClient() {
             @Override public boolean onConsoleMessage(ConsoleMessage msg) {
@@ -159,8 +159,27 @@ public final class MainActivity extends android.app.Activity {
         webView.evaluateJavascript(script, null);
     }
 
+    private void handleNotificationIntent(Intent intent) {
+        ReminderReceiver.stopAzan();
+        if (intent == null) return;
+        int notifyId = intent.getIntExtra(ReminderReceiver.EXTRA_NOTIFY_ID, 0);
+        if (notifyId != 0) {
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) manager.cancel(notifyId);
+        }
+        String reminder = intent.getStringExtra(ReminderReceiver.EXTRA_REMINDER);
+        if ((reminder == null || reminder.isEmpty()) && intent.getData() != null) {
+            Uri data = intent.getData();
+            if ("steady".equals(data.getScheme()) && "reminder".equals(data.getHost())) {
+                String path = data.getPath();
+                if (path != null && path.startsWith("/")) reminder = path.substring(1);
+            }
+        }
+        if (reminder != null && !reminder.isEmpty()) pendingReminder = reminder;
+    }
+
     private void openPendingReminder() {
-        if (pendingReminder == null || pendingReminder.isEmpty()) return;
+        if (pendingReminder == null || pendingReminder.isEmpty() || webView == null) return;
         String id = JSONObject.quote(pendingReminder);
         webView.evaluateJavascript("window.steadyOpenReminder?.(" + id + ")", null);
         pendingReminder = null;
@@ -168,9 +187,8 @@ public final class MainActivity extends android.app.Activity {
 
     @Override public void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
-        ReminderReceiver.stopAzan();
         setIntent(intent);
-        pendingReminder = intent.getStringExtra(ReminderReceiver.EXTRA_REMINDER);
+        handleNotificationIntent(intent);
         openPendingReminder();
     }
 
@@ -342,14 +360,19 @@ public final class MainActivity extends android.app.Activity {
                 long at = item.optLong("at");
                 String id = item.optString("id");
                 if (at <= now || id.isEmpty()) continue;
+                String fullId = ("salah".equals(type) ? "salah/" : "") + id;
                 Intent intent = new Intent(this, ReminderReceiver.class)
-                        .putExtra(ReminderReceiver.EXTRA_REMINDER, ("salah".equals(type) ? "salah/" : "") + id)
+                        .putExtra(ReminderReceiver.EXTRA_REMINDER, fullId)
                         .putExtra(ReminderReceiver.EXTRA_TITLE, item.optString("title"))
                         .putExtra(ReminderReceiver.EXTRA_TIME, item.optString("time"))
                         .putExtra(ReminderReceiver.EXTRA_SALAH, "salah".equals(type))
                         .putExtra(ReminderReceiver.EXTRA_AZAN_SOUND, "salah".equals(type) && !"silent".equals(item.optString("sound")));
                 PendingIntent pending = PendingIntent.getBroadcast(this, (type + id).hashCode(), intent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-                PendingIntent showIntent = PendingIntent.getActivity(this, ("show" + type + id).hashCode(), new Intent(this, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                Intent showActivity = new Intent(this, MainActivity.class)
+                        .setData(Uri.parse("steady://reminder/" + Uri.encode(fullId)))
+                        .putExtra(ReminderReceiver.EXTRA_REMINDER, fullId)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                PendingIntent showIntent = PendingIntent.getActivity(this, ("show" + type + id).hashCode(), showActivity, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
                 if (Build.VERSION.SDK_INT >= 31 && !alarms.canScheduleExactAlarms()) {
                     alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending);
                 } else if (Build.VERSION.SDK_INT >= 21) {

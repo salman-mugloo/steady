@@ -27,3 +27,10 @@ test('Salah reminders use India time, saved prayer times and independent sound s
 test('missing and invalid prayer times do not produce reminders',()=>{
  assert.deepEqual(salahReminders({settings:{},days:{'2026-11-18':{prayerTimes:{Fajr:'99:99'}}}},0),[]);
 });
+test('Salah reminders support custom city and non-India local times',()=>{
+ const state={settings:{salahCity:'London',salahCountry:'United Kingdom',salahSound:true},days:{'2026-11-18':{planned:false,prayerTimes:{Fajr:'05:45'}}}};
+ const rows=salahReminders(state,new Date('2026-11-18T00:00:00').getTime());
+ assert.equal(rows.length,1);
+ assert.equal(rows[0].city,'London');
+ assert.equal(rows[0].at,new Date('2026-11-18T05:45:00').getTime());
+});

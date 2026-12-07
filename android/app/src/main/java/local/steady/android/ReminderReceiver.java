@@ -41,12 +41,16 @@ public final class ReminderReceiver extends BroadcastReceiver {
         String title = intent.getStringExtra(EXTRA_TITLE);
         String time = intent.getStringExtra(EXTRA_TIME);
         int notifyId = ("notify" + reminderId).hashCode();
-        Intent open = new Intent(context, MainActivity.class).putExtra(EXTRA_REMINDER, reminderId).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        Intent open = new Intent(context, MainActivity.class)
+                .setData(Uri.parse("steady://reminder/" + Uri.encode(reminderId != null ? reminderId : "")))
+                .putExtra(EXTRA_REMINDER, reminderId)
+                .putExtra(EXTRA_NOTIFY_ID, notifyId)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent target = PendingIntent.getActivity(context, ("open" + reminderId).hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         Intent stopIntent = new Intent(context, ReminderReceiver.class).setAction(ACTION_STOP_AZAN).putExtra(EXTRA_NOTIFY_ID, notifyId);
         PendingIntent stopPending = PendingIntent.getBroadcast(context, ("stop" + reminderId).hashCode(), stopIntent, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (salah && azanSound) playAzan(context);
-        String message = salah ? "It is time for " + title + ". Tap to stop Azan." : "Your planned session starts now.";
+        String message = salah ? "It is time for " + title + ". Tap to open Salah & update status." : "Your planned session starts now.";
         Notification.Builder notification = (Build.VERSION.SDK_INT >= 26
                 ? new Notification.Builder(context, salah ? SALAH_CHANNEL : TASK_CHANNEL)
                 : new Notification.Builder(context))
@@ -60,8 +64,11 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 .setDeleteIntent(stopPending)
                 .setFullScreenIntent(target, true)
                 .setAutoCancel(true);
-        if (salah && azanSound) {
-            notification.addAction(new Notification.Action.Builder(null, "Stop Azan", stopPending).build());
+        if (salah) {
+            notification.addAction(new Notification.Action.Builder(null, "Open Salah", target).build());
+            if (azanSound) {
+                notification.addAction(new Notification.Action.Builder(null, "Stop Azan", stopPending).build());
+            }
         }
         if (!salah && Build.VERSION.SDK_INT < 26) {
             notification.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), AudioAttributes.USAGE_ALARM);

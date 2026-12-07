@@ -6,10 +6,14 @@ export function syncTaskReminders(state,force=false){syncSalahReminders(state,fo
 
 
 export function salahReminders(state,now=Date.now()){
+ if(state.settings?.religion&&state.settings.religion!=='Muslim')return [];
  const names=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+ const country=(state.settings?.salahCountry||'India').trim().toLowerCase();
+ const city=(state.settings?.salahCity||'Vadodara').trim()||'Vadodara';
+ const tz=country==='india'?'+05:30':'';
  return Object.entries(state.days).flatMap(([date,day])=>names.filter(name=>/^\d{2}:\d{2}$/.test(day.prayerTimes?.[name]||'')).map(name=>({
-  id:date+'/'+name,title:name,time:day.prayerTimes[name],
-  at:new Date(date+'T'+day.prayerTimes[name]+':00+05:30').getTime(),
+  id:date+'/'+name,title:name,time:day.prayerTimes[name],city,
+  at:new Date(date+'T'+day.prayerTimes[name]+':00'+tz).getTime(),
   sound:state.settings.salahSound===false?'silent':'azan'
  }))).filter(item=>Number.isFinite(item.at)&&item.at>now).sort((a,b)=>a.at-b.at).slice(0,25);
 }

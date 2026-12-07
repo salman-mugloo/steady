@@ -143,6 +143,7 @@ import UniformTypeIdentifiers
   let action=response.actionIdentifier
   Task{@MainActor in
    if action != UNNotificationDismissActionIdentifier {
+    if taskID?.hasPrefix("salah/") == true { self.azanPreview?.stop() }
     self.window?.makeKeyAndOrderFront(nil);NSApp.activate(ignoringOtherApps:true)
     if let taskID {self.pendingReminder=taskID;self.deliverReminder()}
    }

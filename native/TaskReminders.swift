@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 
 struct PlannedReminder: Decodable {
- let id:String; let title:String; let at:Double; let time:String; let sound:String?
+ let id:String; let title:String; let at:Double; let time:String; let sound:String?; let city:String?
 }
 @MainActor final class TaskReminders {
  private let prayer:Bool
@@ -17,7 +17,8 @@ struct PlannedReminder: Decodable {
   self.prayer=prayer
   let open=UNNotificationAction(identifier:"steady.open-task",title:"View task",options:[.foreground])
   let category=UNNotificationCategory(identifier:"steady.task",actions:[open],intentIdentifiers:[],hiddenPreviewsBodyPlaceholder:"A scheduled task is ready to start.",options:[])
-  let salah=UNNotificationCategory(identifier:"steady.salah",actions:[],intentIdentifiers:[],hiddenPreviewsBodyPlaceholder:"It is time for Salah.",options:[])
+  let openSalah=UNNotificationAction(identifier:"steady.open-salah",title:"Update prayer status",options:[.foreground])
+  let salah=UNNotificationCategory(identifier:"steady.salah",actions:[openSalah],intentIdentifiers:[],hiddenPreviewsBodyPlaceholder:"It is time for Salah.",options:[])
   center.setNotificationCategories([category,salah])
  }
  var enabled:Bool { UserDefaults.standard.bool(forKey:preferenceKey) }
@@ -47,7 +48,7 @@ struct PlannedReminder: Decodable {
      let content=UNMutableNotificationContent();content.title=task.title+" is scheduled to start";content.subtitle=task.time;content.body="Your planned session starts now. Open this notification to view the task.";content.categoryIdentifier="steady.task";content.threadIdentifier="steady.tasks";content.sound = .default;content.userInfo=["taskID":task.id]
      if prayer {
       content.title="Time for "+task.title
-      content.subtitle=task.time+" · Vadodara"
+      content.subtitle=task.time+" · "+(task.city ?? "Vadodara")
       content.body="It is time for "+task.title+". Open to view Salah and record your prayer."
       content.categoryIdentifier="steady.salah";content.threadIdentifier="steady.salah"
       content.userInfo=["prayerID":task.id]
