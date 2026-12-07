@@ -25,11 +25,11 @@ jobs:
           java-version: '17'
       - name: Run test suite
         run: npm test
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
       - name: Install Android SDK 35 build-tools
         run: |
-          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" >/dev/null
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKM="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
+          yes | "$SDKM" "platforms;android-35" "build-tools;35.0.0" >/dev/null
       - name: Build Android APK
         run: |
           node scripts/export-standalone.mjs android/app/src/main/assets/index.html --no-ai
