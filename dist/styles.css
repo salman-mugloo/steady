@@ -278,6 +278,8 @@ html.theme-light .note-card-kind{color:var(--mint)}
 .note-rename-btn{padding:6px}
 .steady-select{position:relative;display:inline-flex;align-items:center;max-width:100%}
 .steady-select-block{display:flex;width:100%}
+.view-tools .steady-select-block,.prayer-line .steady-select-block,.project-actions .steady-select-block{width:auto;min-width:120px}
+.view-tools .steady-select-trigger{width:auto}
 .steady-select-native{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important}
 .steady-select-trigger{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;cursor:pointer;min-height:42px}
 .steady-select-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

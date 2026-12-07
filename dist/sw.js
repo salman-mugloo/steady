@@ -1,4 +1,4 @@
-const CACHE='steady-shell-v65';
+const CACHE='steady-shell-v66';
 const FILES=['./','./index.html','./styles.css','./app.js','./notebook.js','./academy-content.js','./academy-videos.js','./academy-core.js','./academy-ui.js','./routine.js','./routine-ui.js','./snapshots.js','./focus-sync.js','./core.js','./reminders.js','./roadmaps.js','./ai.js','./backup.js','./ai-ui.js','./curriculum.js','./typing-curriculum.js','./assets/rock-landscape.png','./assets/icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));self.skipWaiting();});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('steady-shell-')&&k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim();});
