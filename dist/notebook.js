@@ -16,6 +16,7 @@ export function validateNotebook(pages=[]){
   ids.add(page.id);
   if(page.kind!==undefined&&!noteKinds.includes(page.kind))fail();
   if(page.updatedAt!==undefined&&(typeof page.updatedAt!=='string'||page.updatedAt.length>40))fail();
+  if(page.lockHash!==undefined&&page.lockHash!==''&&!/^[0-9a-f]{64}$/.test(page.lockHash))fail();
   if(isTextNote(page)){
    if(typeof page.body!=='string'||page.body.length>200000)fail();
    continue;
@@ -57,6 +58,11 @@ export function inkHit(stroke,x,y){
 
 export function createNotebook({main,state,save,esc,heading,notify}){
  let selected='',filter='all',tool='Pen',size=4,color=inkColors[0],undo=[],redo=[],active=null;
+ const unlockedNotes=new Set();
+ async function hashNotePassword(id,code){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('steady.note.lock:'+id+':'+code));
+  return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+ }
  const pages=()=>state().notebook??=[];
  const kindOf=item=>isTextNote(item)?'text':'handwritten';
  const visiblePages=()=>filter==='all'?pages():pages().filter(item=>kindOf(item)===filter);
@@ -201,9 +207,12 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   const undoIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
   const redoIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>';
   const trashIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>';
+  const lockIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  const unlockIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
   const createActions=`<div class="note-create-actions"><button type="button" class="btn btn-primary" data-ink="New note"><svg aria-hidden="true"><use href="#plus"/></svg> Note</button><button type="button" class="btn" data-ink="New handwritten"><svg aria-hidden="true"><use href="#pen"/></svg> Handwritten</button></div>`;
   const doneAction=`<button type="button" class="btn btn-primary icon-only-btn note-done-btn" data-ink="Done" aria-label="Save and close note" title="Save note"><svg aria-hidden="true"><use href="#check"/></svg></button>`;
   const renameAction=`<button type="button" class="icon-btn note-rename-btn" data-ink="Rename" aria-label="Rename page" title="Rename"><svg aria-hidden="true"><use href="#pen"/></svg></button>`;
+  const lockAction=locked=>`<button type="button" class="btn icon-only-btn" data-ink="Lock note" aria-label="${locked?'Manage note lock':'Lock note'}" title="${locked?'Note locked (manage)':'Lock note'}">${locked?lockIcon:unlockIcon}</button>`;
   const deleteAction=label=>`<button type="button" class="btn icon-only-btn" data-ink="Delete page" aria-label="${label}" title="${label}">${trashIcon}</button>`;
   let bodyHtml='';
   if(!all.length){
@@ -215,17 +224,17 @@ export function createNotebook({main,state,save,esc,heading,notify}){
     bodyHtml=`${filters}<section class="panel empty"><h2>No ${label} notes yet.</h2><p>Tap ${filter==='text'?'<b>Note</b>':'<b>Handwritten</b>'} above to create one, or switch to All.</p></section>`;
    }else{
     bodyHtml=`${filters}<div class="note-grid" role="list" aria-label="Notes">${shown.map(n=>{
-     const isText=isTextNote(n);
-     const preview=isText?(n.body||'').trim():`${n.paper} · ${n.strokes.length} ${n.strokes.length===1?'stroke':'strokes'}`;
+     const isText=isTextNote(n),locked=Boolean(n.lockHash)&&!unlockedNotes.has(n.id);
+     const preview=locked?'Protected with password':(isText?(n.body||'').trim():`${n.paper} · ${n.strokes.length} ${n.strokes.length===1?'stroke':'strokes'}`);
      const sub=isText?(formatUpdated(n.updatedAt)||'Typed note'):'Handwritten page';
-     return `<button type="button" class="panel note-card" data-note-select="${esc(n.id)}" role="listitem"><div class="note-card-top"><span class="note-card-kind"><svg aria-hidden="true"><use href="#${isText?'journal':'pen'}"/></svg>${isText?'Note':'Handwritten'}</span></div><strong class="note-card-title">${esc(n.title)}</strong><p class="note-card-preview">${esc(preview||(isText?'Empty note':''))}</p><small class="note-card-meta">${esc(sub)}</small></button>`;
+     return `<button type="button" class="panel note-card" data-note-select="${esc(n.id)}" role="listitem"><div class="note-card-top"><span class="note-card-kind"><svg aria-hidden="true"><use href="#${isText?'journal':'pen'}"/></svg>${isText?'Note':'Handwritten'}</span>${n.lockHash?`<span class="note-lock-badge" title="Locked note">${lockIcon}</span>`:''}</div><strong class="note-card-title">${esc(n.title)}</strong><p class="note-card-preview">${esc(preview||(isText?'Empty note':''))}</p><small class="note-card-meta">${esc(sub)}</small></button>`;
     }).join('')}</div>`;
    }
   }else if(isTextNote(p)){
-   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Note actions"><button type="button" class="btn" data-ink="Copy text">Copy</button><button type="button" class="btn" data-ink="Download TXT">.txt</button>${button('Download PDF')}${deleteAction('Delete note')}</div>
+   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Note actions"><button type="button" class="btn" data-ink="Copy text">Copy</button><button type="button" class="btn" data-ink="Download TXT">.txt</button>${button('Download PDF')}${lockAction(Boolean(p.lockHash))}${deleteAction('Delete note')}</div>
     <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Note</span><h2 id="note-live-title">${esc(p.title)}</h2>${renameAction}</div><small class="muted" id="note-meta">${esc(metaText(p))}</small></div>${doneAction}</div><label class="visually-hidden" for="note-body-input">Note content (first line is the title)</label><textarea id="note-body-input" class="input note-body-input" data-note-body maxlength="200000" placeholder="Title on first line&#10;Start writing your note…">${esc(fullTextOf(p))}</textarea></section>`;
   }else{
-   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Page actions">${button('Download PDF')}${deleteAction('Delete page')}</div>
+   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Page actions">${button('Download PDF')}${lockAction(Boolean(p.lockHash))}${deleteAction('Delete page')}</div>
     <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Handwritten</span><h2>${esc(p.title)}</h2>${renameAction}</div><small class="muted">${esc(p.paper)} · ${p.strokes.length} ${p.strokes.length===1?'stroke':'strokes'}</small></div>${doneAction}</div>
     <div class="ink-tools" role="toolbar" aria-label="Handwriting tools">${['Pen','Highlighter','Eraser','Text'].map(button).join('')}
     <div class="ink-palette" role="group" aria-label="Ink colours">${inkColors.map((v,i)=>`<button type="button" class="ink-swatch" data-swatch="${v}" aria-label="${['Ink','Blue','Green','Red','Gold'][i]}" aria-pressed="${v===color}" style="background:${v}"></button>`).join('')}<label title="Custom ink colour"><input type="color" aria-label="Custom ink colour" data-ink-field="color" value="${color}"></label></div>
@@ -278,6 +287,58 @@ export function createNotebook({main,state,save,esc,heading,notify}){
    dialog.close();
    select('');
    notify(isTextNote(p)?'Note deleted.':'Page deleted.');
+  };
+  dialog.showModal();
+ }
+ function unlockNoteDialog(target){
+  if(!target)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='panel';
+  dialog.setAttribute('aria-labelledby','note-unlock-title');
+  dialog.innerHTML=`<div class="dialog-head"><h2 id="note-unlock-title">Requires password</h2><button type="button" class="icon-btn" data-note-dialog-cancel aria-label="Close dialog"><svg aria-hidden="true"><use href="#x"/></svg></button></div><p class="tiny muted">Enter the password for <b>${esc(target.title)}</b>.</p><form method="dialog"><label class="field" for="note-unlock-input">Password<input id="note-unlock-input" class="input" type="password" name="password" required autofocus placeholder="Enter password"></label><div class="error" data-note-error role="alert"></div><div class="dialog-actions"><button type="button" class="btn" data-note-dialog-cancel>Cancel</button><button type="submit" class="btn btn-primary">Unlock</button></div></form>`;
+  document.body.append(dialog);
+  dialog.onclose=()=>dialog.remove();
+  dialog.querySelectorAll('[data-note-dialog-cancel]').forEach(btn=>{btn.onclick=()=>dialog.close();});
+  const input=dialog.querySelector('#note-unlock-input'),errEl=dialog.querySelector('[data-note-error]');
+  dialog.querySelector('form').onsubmit=async e=>{
+   e.preventDefault();
+   const code=input.value;if(!code)return;
+   const h=await hashNotePassword(target.id,code);
+   if(h!==target.lockHash){errEl.textContent='Incorrect password.';input.select();return;}
+   unlockedNotes.add(target.id);
+   dialog.close();
+   select(target.id,isTextNote(target));
+  };
+  dialog.showModal();
+ }
+ function lockSettingsDialog(p){
+  if(!p)return;
+  const dialog=document.createElement('dialog');
+  dialog.className='panel';
+  dialog.setAttribute('aria-labelledby','note-lock-title');
+  const hasLock=Boolean(p.lockHash);
+  dialog.innerHTML=`<div class="dialog-head"><h2 id="note-lock-title">${hasLock?'Note lock':'Lock note'}</h2><button type="button" class="icon-btn" data-note-dialog-cancel aria-label="Close dialog"><svg aria-hidden="true"><use href="#x"/></svg></button></div><p class="tiny muted">${hasLock?`Update or remove the password for <b>${esc(p.title)}</b>.`:`Set a separate password for <b>${esc(p.title)}</b>.`}</p><form method="dialog"><label class="field" for="note-lock-input">${hasLock?'New password':'Password'}<input id="note-lock-input" class="input" type="password" name="password" maxlength="80" required autofocus placeholder="Enter password"></label><div class="error" data-note-error role="alert"></div><div class="dialog-actions"><button type="button" class="btn" data-note-dialog-cancel>Cancel</button>${hasLock?'<button type="button" class="btn danger-btn" data-note-lock-remove>Remove lock</button>':''}<button type="submit" class="btn btn-primary">${hasLock?'Update password':'Lock note'}</button></div></form>`;
+  document.body.append(dialog);
+  dialog.onclose=()=>dialog.remove();
+  dialog.querySelectorAll('[data-note-dialog-cancel]').forEach(btn=>{btn.onclick=()=>dialog.close();});
+  const input=dialog.querySelector('#note-lock-input'),errEl=dialog.querySelector('[data-note-error]');
+  if(hasLock){
+   dialog.querySelector('[data-note-lock-remove]').onclick=()=>{
+    const prev=p.lockHash;delete p.lockHash;
+    if(!stored()){p.lockHash=prev;return;}
+    unlockedNotes.delete(p.id);
+    dialog.close();render();notify('Note lock removed.');
+   };
+  }
+  dialog.querySelector('form').onsubmit=async e=>{
+   e.preventDefault();
+   const code=input.value.trim();
+   if(!code){errEl.textContent='Enter a password.';input.focus();return;}
+   const prev=p.lockHash;
+   p.lockHash=await hashNotePassword(p.id,code);
+   if(!stored()){if(prev)p.lockHash=prev;else delete p.lockHash;return;}
+   unlockedNotes.add(p.id);
+   dialog.close();render();notify(hasLock?'Note password updated.':'Note locked. It will require this password after you close it.');
   };
   dialog.showModal();
  }
@@ -361,15 +422,21 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   const filterBtn=e.target.closest('[data-note-filter]');
   if(filterBtn){filter=filterBtn.dataset.noteFilter;selected='';render();return;}
   const selectBtn=e.target.closest('[data-note-select]');
-  if(selectBtn){select(selectBtn.dataset.noteSelect,isTextNote(pages().find(n=>n.id===selectBtn.dataset.noteSelect)));return;}
+  if(selectBtn){
+   const target=pages().find(n=>n.id===selectBtn.dataset.noteSelect);
+   if(!target)return;
+   if(target.lockHash&&!unlockedNotes.has(target.id)){unlockNoteDialog(target);return;}
+   select(target.id,isTextNote(target));return;
+  }
   const swatch=e.target.closest('[data-swatch]');
   if(swatch){color=swatch.dataset.swatch;render();return;}
   const action=e.target.closest('[data-ink]')?.dataset.ink;if(!action)return;
-  if(action==='Done'){stored();select('');return;}
+  if(action==='Done'){const cur=page();if(cur?.lockHash)unlockedNotes.delete(cur.id);stored();select('');return;}
   if(action==='New note'){createNote('text');return;}
   if(action==='New handwritten'||action==='New page'){createNote('handwritten');return;}
   if(action==='Rename'){renameDialog();return;}
   const p=page();if(!p)return;
+  if(action==='Lock note'){lockSettingsDialog(p);return;}
   if(action==='Copy text'){
    try{
     if(!navigator.clipboard?.writeText)throw Error('Clipboard unavailable');

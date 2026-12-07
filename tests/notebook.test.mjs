@@ -27,7 +27,8 @@ test('normal notes and handwritten notes survive backup validation and legacy pa
       kind: 'text',
       title: 'IELTS vocabulary',
       body: 'curriculum: subjects in a course\nevaluate: assess using evidence',
-      updatedAt: '2026-12-07T08:00:00.000Z'
+      updatedAt: '2026-12-07T08:00:00.000Z',
+      lockHash: 'a'.repeat(64)
     }
   ];
 
@@ -37,6 +38,7 @@ test('normal notes and handwritten notes survive backup validation and legacy pa
   assert.equal(restored.notebook[1].kind, 'handwritten');
   assert.equal(restored.notebook[2].kind, 'text');
   assert.equal(restored.notebook[2].body, 'curriculum: subjects in a course\nevaluate: assess using evidence');
+  assert.equal(restored.notebook[2].lockHash, 'a'.repeat(64));
 });
 
 test('validateNotebook rejects malformed normal and handwritten notes', () => {
@@ -46,6 +48,7 @@ test('validateNotebook rejects malformed normal and handwritten notes', () => {
   assert.throws(() => validateNotebook([{ id: 'n1', kind: 'text', title: 'No body' }]));
   assert.throws(() => validateNotebook([{ id: 'n1', kind: 'text', title: 'Too long', body: 'x'.repeat(200001) }]));
   assert.throws(() => validateNotebook([{ id: 'n1', kind: 'text', title: 'Bad date', body: 'ok', updatedAt: 'x'.repeat(41) }]));
+  assert.throws(() => validateNotebook([{ id: 'n1', kind: 'text', title: 'Bad lock', body: 'ok', lockHash: 'not-hex' }]));
   assert.throws(() => validateNotebook([
     { id: 'dup', kind: 'text', title: 'One', body: '' },
     { id: 'dup', kind: 'handwritten', title: 'Two', paper: 'Ruled', strokes: [] }
