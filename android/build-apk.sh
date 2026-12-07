@@ -17,7 +17,7 @@ trap 'rm -rf "$temporary_dir"' EXIT
 
 mkdir -p "$temporary_dir/gen" "$temporary_dir/classes" "$output_dir"
 "$build_tools/aapt2" compile --dir "$project_dir/app/src/main/res" -o "$temporary_dir/resources.zip"
-"$build_tools/aapt2" link -I "$android_jar" --min-sdk-version 26 --target-sdk-version 35 --version-code 2 --version-name 0.2 --manifest "$project_dir/app/src/main/AndroidManifest.xml" --java "$temporary_dir/gen" -o "$temporary_dir/base.apk" "$temporary_dir/resources.zip"
+"$build_tools/aapt2" link -I "$android_jar" --min-sdk-version 26 --target-sdk-version 35 --version-code 3 --version-name 0.3 --manifest "$project_dir/app/src/main/AndroidManifest.xml" --java "$temporary_dir/gen" -o "$temporary_dir/base.apk" "$temporary_dir/resources.zip"
 javac -source 8 -target 8 -bootclasspath "$android_jar:$build_tools/core-lambda-stubs.jar" -d "$temporary_dir/classes" "$project_dir"/app/src/main/java/local/steady/android/*.java "$temporary_dir"/gen/local/steady/android/R.java
 jar cf "$temporary_dir/code.jar" -C "$temporary_dir/classes" .
 "$build_tools/d8" --min-api 26 --lib "$android_jar" --output "$temporary_dir" "$temporary_dir/code.jar"

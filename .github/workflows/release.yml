@@ -31,7 +31,13 @@ jobs:
           SDKM="$(find "$SDK_ROOT/cmdline-tools" -name sdkmanager -type f 2>/dev/null | head -n 1)"
           yes | "$SDKM" "platforms;android-35" "build-tools;35.0.0" >/dev/null
       - name: Build Android APK
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
         run: |
+          mkdir -p android/build
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/build/steady-android.keystore
+          fi
           node scripts/export-standalone.mjs android/app/src/main/assets/index.html --no-ai
           chmod +x android/build-apk.sh
           ./android/build-apk.sh
