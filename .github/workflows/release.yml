@@ -2,6 +2,8 @@ name: Build & Release Platform Packages
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:
@@ -23,9 +25,11 @@ jobs:
           java-version: '17'
       - name: Run test suite
         run: npm test
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
       - name: Install Android SDK 35 build-tools
         run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager "platforms;android-35" "build-tools;35.0.0" >/dev/null
       - name: Build Android APK
         run: |
           node scripts/export-standalone.mjs android/app/src/main/assets/index.html --no-ai
@@ -47,7 +51,7 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name == 'main' && 'v1.0.0' || github.ref_name }}
+          tag_name: ${{ github.ref_name == 'main' && 'v1.0.1' || github.ref_name }}
           generate_release_notes: true
           files: |
             Steady-Android.apk
