@@ -1454,9 +1454,122 @@ document.addEventListener('keydown', e => {
   }
 });
 window.addEventListener('resize', closeSteadySelectMenu);
-new MutationObserver(() => { enhanceSelects(document); enhanceDateInputs(document); document.querySelectorAll('form:not([novalidate])').forEach(f => { f.noValidate = true; }); }).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(() => { enhanceSelects(document); enhanceDateInputs(document); enhanceTimeInputs(document); document.querySelectorAll('form:not([novalidate])').forEach(f => { f.noValidate = true; }); }).observe(document.body, { childList: true, subtree: true });
 enhanceSelects(document);
+enhanceTimeInputs(document);
 document.querySelectorAll('form:not([novalidate])').forEach(f => { f.noValidate = true; });
+
+function parse12hTime(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return { hm: '', ampm: 'AM' };
+  const m = s.match(/^(\d{1,2})(?::([0-5]\d))?\s*(am|pm)?$/i);
+  if (!m) return { hm: s, ampm: /pm/i.test(s) ? 'PM' : 'AM' };
+  let h = Number(m[1]);
+  const min = m[2] ?? '00';
+  let ampm = m[3] ? m[3].toUpperCase() : '';
+  if (!ampm) {
+    if (h >= 12) { ampm = 'PM'; if (h > 12) h -= 12; }
+    else { ampm = 'AM'; if (h === 0) h = 12; }
+  } else if (h === 0) {
+    h = 12;
+  } else if (h > 12) {
+    h -= 12;
+    ampm = 'PM';
+  }
+  return { hm: `${String(h).padStart(2, '0')}:${min}`, ampm };
+}
+function to24hTime(hm, ampm) {
+  const m = String(hm || '').trim().match(/^(\d{1,2}):([0-5]\d)$/);
+  if (!m) return '';
+  let h = Number(m[1]);
+  const min = m[2];
+  if (h < 1 || h > 12) return '';
+  if (ampm === 'AM' && h === 12) h = 0;
+  else if (ampm === 'PM' && h < 12) h += 12;
+  return `${String(h).padStart(2, '0')}:${min}`;
+}
+function enhanceTimeInputs(root = document) {
+  root.querySelectorAll('input[type="time"]:not([data-steady-time])').forEach(input => {
+    input.dataset.steadyTime = '1';
+    if (input.required) input.required = false;
+    const wrap = document.createElement('div');
+    wrap.className = 'steady-time-wrap';
+    const textIn = document.createElement('input');
+    textIn.type = 'text';
+    textIn.inputMode = 'numeric';
+    textIn.maxLength = 5;
+    textIn.placeholder = 'hh:mm';
+    textIn.className = `${input.className || 'input'} steady-time-text`;
+    textIn.setAttribute('aria-label', input.getAttribute('aria-label') || 'Time');
+    const ampmBtn = document.createElement('button');
+    ampmBtn.type = 'button';
+    ampmBtn.className = 'btn steady-ampm-btn';
+    const init = parse12hTime(input.value);
+    textIn.value = init.hm;
+    ampmBtn.textContent = init.ampm;
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(input, textIn, ampmBtn);
+    input.classList.add('steady-select-native');
+    input.tabIndex = -1;
+    input.setAttribute('aria-hidden', 'true');
+    const syncNative = () => {
+      const v24 = to24hTime(textIn.value, ampmBtn.textContent);
+      if (input.value !== v24) {
+        input.value = v24;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    };
+    textIn.addEventListener('input', e => {
+      clearFieldError(input);
+      const digits = textIn.value.replace(/\D/g, '').slice(0, 4);
+      if (e.inputType && !e.inputType.startsWith('delete')) {
+        textIn.value = digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits;
+      }
+      const m24 = textIn.value.match(/^(\d{2}):([0-5]\d)$/);
+      if (m24 && Number(m24[1]) >= 13 && Number(m24[1]) <= 23) {
+        const conv = parse12hTime(textIn.value);
+        textIn.value = conv.hm;
+        ampmBtn.textContent = conv.ampm;
+      }
+      syncNative();
+    });
+    ampmBtn.addEventListener('click', () => {
+      ampmBtn.textContent = ampmBtn.textContent === 'AM' ? 'PM' : 'AM';
+      syncNative();
+    });
+    input.addEventListener('change', () => {
+      const cur = parse12hTime(input.value);
+      if (cur.hm && textIn.value !== cur.hm) textIn.value = cur.hm;
+      if (input.value) ampmBtn.textContent = cur.ampm;
+    });
+  });
+  root.querySelectorAll('input[data-field="start"]:not([data-steady-time]), input[data-field="end"]:not([data-steady-time])').forEach(input => {
+    input.dataset.steadyTime = '1';
+    const wrap = document.createElement('div');
+    wrap.className = 'steady-time-wrap';
+    const ampmBtn = document.createElement('button');
+    ampmBtn.type = 'button';
+    ampmBtn.className = 'btn steady-ampm-btn';
+    const syncBtnFromVal = () => {
+      const p = parse12hTime(input.value);
+      ampmBtn.textContent = p.ampm;
+    };
+    syncBtnFromVal();
+    input.parentNode.insertBefore(wrap, input);
+    wrap.append(input, ampmBtn);
+    input.addEventListener('input', syncBtnFromVal);
+    ampmBtn.addEventListener('click', () => {
+      const next = ampmBtn.textContent === 'AM' ? 'PM' : 'AM';
+      ampmBtn.textContent = next;
+      const p = parse12hTime(input.value);
+      if (p.hm && /^\d{1,2}:[0-5]\d$/.test(p.hm)) {
+        input.value = `${p.hm} ${next}`;
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+    });
+  });
+}
 
 let activeDateMenu = null;
 function closeSteadyDateMenu() {
