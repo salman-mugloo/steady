@@ -1505,58 +1505,257 @@ function parse12hTime(raw) {
   return { hm: `${String(h).padStart(2, '0')}:${min}`, ampm };
 }
 function to24hTime(hm, ampm) {
-  const m = String(hm || '').trim().match(/^(\d{1,2}):([0-5]\d)$/);
+  const m = String(hm || '').trim().match(/^(\d{1,2})(?::([0-5]\d))?$/);
   if (!m) return '';
   let h = Number(m[1]);
-  const min = m[2];
+  const min = m[2] ?? '00';
   if (h < 1 || h > 12) return '';
   if (ampm === 'AM' && h === 12) h = 0;
   else if (ampm === 'PM' && h < 12) h += 12;
   return `${String(h).padStart(2, '0')}:${min}`;
 }
+let activeClockMenu = null;
+function closeSteadyClockMenu() {
+  if (!activeClockMenu) return;
+  activeClockMenu.menu.remove();
+  activeClockMenu.trigger.setAttribute('aria-expanded', 'false');
+  activeClockMenu = null;
+}
+function openSteadyClockMenu(input, trigger, { allowClear = false, onSync } = {}) {
+  if (activeClockMenu?.input === input) { closeSteadyClockMenu(); return; }
+  closeSteadySelectMenu();
+  closeSteadyDateMenu();
+  closeSteadyClockMenu();
+  const host = input.closest('dialog') || document.body;
+  const menu = document.createElement('div');
+  menu.className = 'panel steady-clock-menu';
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-label', 'Choose time');
+  const parsed = parse12hTime(input.value);
+  const hmParts = (parsed.hm || '12:00').split(':');
+  let selH = Math.min(12, Math.max(1, Number(hmParts[0]) || 12));
+  let selM = Math.min(59, Math.max(0, Number(hmParts[1]) || 0));
+  let selAmpm = parsed.ampm || 'AM';
+  let mode = 'hours';
+  function positionMenu() {
+    const rect = trigger.getBoundingClientRect();
+    const width = 272;
+    menu.style.width = `${width}px`;
+    menu.style.left = '0px';
+    menu.style.top = '0px';
+    const origin = menu.getBoundingClientRect();
+    const targetLeft = Math.max(8, Math.min(rect.right - width, window.innerWidth - width - 8));
+    const spaceBelow = window.innerHeight - rect.bottom - 12;
+    const spaceAbove = rect.top - 12;
+    const targetTop = (spaceBelow >= 310 || spaceBelow >= spaceAbove)
+      ? rect.bottom + 6
+      : Math.max(8, rect.top - 6 - menu.offsetHeight);
+    menu.style.left = `${targetLeft - origin.left}px`;
+    menu.style.top = `${targetTop - origin.top}px`;
+  }
+  function commitTime() {
+    const v24 = to24hTime(`${String(selH).padStart(2, '0')}:${String(selM).padStart(2, '0')}`, selAmpm);
+    if (input.value !== v24) {
+      input.value = v24;
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    onSync?.();
+  }
+  function drawMenu() {
+    const hStr = String(selH).padStart(2, '0');
+    const mStr = String(selM).padStart(2, '0');
+    const head = `<div class="steady-clock-head"><div class="steady-clock-readout"><button type="button" class="steady-clock-part ${mode === 'hours' ? 'active' : ''}" data-clock-mode="hours">${hStr}</button><span>:</span><button type="button" class="steady-clock-part ${mode === 'minutes' ? 'active' : ''}" data-clock-mode="minutes">${mStr}</button></div><div class="steady-clock-ampm"><button type="button" class="${selAmpm === 'AM' ? 'active' : ''}" data-clock-ampm="AM">AM</button><button type="button" class="${selAmpm === 'PM' ? 'active' : ''}" data-clock-ampm="PM">PM</button></div></div>`;
+    const deg = mode === 'hours' ? (selH % 12) * 30 : selM * 6;
+    const items = mode === 'hours'
+      ? [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n, i) => ({ val: n, label: String(n), idx: i, active: selH === n }))
+      : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55].map((n, i) => ({ val: n, label: String(n).padStart(2, '0'), idx: i, active: selM === n }));
+    const r = 80, cx = 102, cy = 102;
+    const dialNums = items.map(it => {
+      const ang = (it.idx * 30 - 90) * Math.PI / 180;
+      const x = cx + r * Math.cos(ang), y = cy + r * Math.sin(ang);
+      return `<button type="button" class="steady-clock-num ${it.active ? 'active' : ''}" data-clock-val="${it.val}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px">${it.label}</button>`;
+    }).join('');
+    const dial = `<div class="steady-clock-dial"><div class="steady-clock-hand" style="transform:translate(-50%,-100%) rotate(${deg}deg)"></div><div class="steady-clock-center"></div>${dialNums}</div>`;
+    const fine = mode === 'minutes' ? `<div class="steady-clock-fine"><button type="button" data-clock-step="-1">-1 min</button><span>:${mStr}</span><button type="button" data-clock-step="1">+1 min</button></div>` : '';
+    const foot = `<div class="steady-date-foot">${allowClear ? '<button type="button" class="text-btn" data-clock-clear>Clear</button>' : '<span></span>'}<button type="button" class="text-btn" data-clock-done>Done</button></div>`;
+    menu.innerHTML = head + dial + fine + foot;
+  }
+  host.append(menu);
+  drawMenu();
+  positionMenu();
+  trigger.setAttribute('aria-expanded', 'true');
+  activeClockMenu = { input, trigger, menu };
+  menu.addEventListener('click', e => {
+    e.stopPropagation();
+    const modeBtn = e.target.closest('[data-clock-mode]');
+    if (modeBtn) { mode = modeBtn.dataset.clockMode; drawMenu(); return; }
+    const ampmBtn = e.target.closest('[data-clock-ampm]');
+    if (ampmBtn) { selAmpm = ampmBtn.dataset.clockAmpm; commitTime(); drawMenu(); return; }
+    const valBtn = e.target.closest('[data-clock-val]');
+    if (valBtn) {
+      const v = Number(valBtn.dataset.clockVal);
+      if (mode === 'hours') { selH = v; commitTime(); mode = 'minutes'; drawMenu(); }
+      else { selM = v; commitTime(); drawMenu(); }
+      return;
+    }
+    const stepBtn = e.target.closest('[data-clock-step]');
+    if (stepBtn) { selM = (selM + Number(stepBtn.dataset.clockStep) + 60) % 60; commitTime(); drawMenu(); return; }
+    if (e.target.closest('[data-clock-clear]')) {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+      onSync?.();
+      closeSteadyClockMenu();
+      return;
+    }
+    if (e.target.closest('[data-clock-done]')) { commitTime(); closeSteadyClockMenu(); trigger.focus(); }
+  });
+}
 function enhanceTimeInputs(root = document) {
-  root.querySelectorAll('input[type="time"]:not([data-steady-time])').forEach(input => {
+  root.querySelectorAll('input[type="time"]:not([data-steady-time]), input[data-field="start"]:not([data-steady-time]), input[data-field="end"]:not([data-steady-time])').forEach(input => {
+    const isNativeTime = input.type === 'time';
+    const isOptional = isNativeTime ? !input.required : true;
     input.dataset.steadyTime = '1';
     if (input.required) input.required = false;
     const wrap = document.createElement('div');
     wrap.className = 'steady-time-wrap';
-    const textIn = document.createElement('input');
-    textIn.type = 'text';
-    textIn.inputMode = 'numeric';
-    textIn.maxLength = 5;
-    textIn.placeholder = 'hh:mm';
-    textIn.className = `${input.className || 'input'} steady-time-text`;
-    textIn.setAttribute('aria-label', input.getAttribute('aria-label') || 'Time');
+    const box = document.createElement('div');
+    box.className = `${input.className || 'input'} steady-time-box`;
+    const hhIn = document.createElement('input');
+    hhIn.type = 'text';
+    hhIn.inputMode = 'numeric';
+    hhIn.pattern = '[0-9]*';
+    hhIn.maxLength = 2;
+    hhIn.placeholder = 'hh';
+    hhIn.className = 'steady-time-seg';
+    hhIn.setAttribute('aria-label', `${input.getAttribute('aria-label') || 'Time'} hour`);
+    const colon = document.createElement('span');
+    colon.className = 'steady-time-colon';
+    colon.textContent = ':';
+    const mmIn = document.createElement('input');
+    mmIn.type = 'text';
+    mmIn.inputMode = 'numeric';
+    mmIn.pattern = '[0-9]*';
+    mmIn.maxLength = 2;
+    mmIn.placeholder = 'mm';
+    mmIn.className = 'steady-time-seg';
+    mmIn.setAttribute('aria-label', `${input.getAttribute('aria-label') || 'Time'} minute`);
+    const clockBtn = document.createElement('button');
+    clockBtn.type = 'button';
+    clockBtn.className = 'steady-clock-btn';
+    clockBtn.setAttribute('aria-label', 'Open clock picker');
+    clockBtn.setAttribute('aria-haspopup', 'dialog');
+    clockBtn.setAttribute('aria-expanded', 'false');
+    clockBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#clock"/></svg>';
     const ampmBtn = document.createElement('button');
     ampmBtn.type = 'button';
     ampmBtn.className = 'btn steady-ampm-btn';
-    const init = parse12hTime(input.value);
-    textIn.value = init.hm;
-    ampmBtn.textContent = init.ampm;
+    const syncFromInput = () => {
+      const p = parse12hTime(input.value);
+      if (p.hm && /^\d{1,2}:[0-5]\d$/.test(p.hm)) {
+        const [h, m] = p.hm.split(':');
+        hhIn.value = h.padStart(2, '0');
+        mmIn.value = m;
+        ampmBtn.textContent = p.ampm;
+      } else {
+        hhIn.value = '';
+        mmIn.value = '';
+        ampmBtn.textContent = p.ampm || 'AM';
+      }
+    };
+    syncFromInput();
+    box.append(hhIn, colon, mmIn, clockBtn);
     input.parentNode.insertBefore(wrap, input);
-    wrap.append(input, textIn, ampmBtn);
+    wrap.append(input, box, ampmBtn);
     input.classList.add('steady-select-native');
     input.tabIndex = -1;
     input.setAttribute('aria-hidden', 'true');
     const syncNative = () => {
-      const v24 = to24hTime(textIn.value, ampmBtn.textContent);
+      const hRaw = hhIn.value.replace(/\D/g, '');
+      const mRaw = mmIn.value.replace(/\D/g, '');
+      if (!hRaw) {
+        if (input.value !== '') {
+          input.value = '';
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          input.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        return;
+      }
+      let hNum = Number(hRaw);
+      if (hNum === 0) { hNum = 12; ampmBtn.textContent = 'AM'; }
+      else if (hNum > 12 && hNum <= 23) { hNum -= 12; ampmBtn.textContent = 'PM'; }
+      else if (hNum > 12) hNum = 12;
+      let mNum = mRaw ? Number(mRaw) : 0;
+      if (mNum > 59) mNum = 59;
+      const v24 = to24hTime(`${String(hNum).padStart(2, '0')}:${String(mNum).padStart(2, '0')}`, ampmBtn.textContent);
       if (input.value !== v24) {
         input.value = v24;
         input.dispatchEvent(new Event('input', { bubbles: true }));
         input.dispatchEvent(new Event('change', { bubbles: true }));
       }
     };
-    textIn.addEventListener('input', e => {
+    [hhIn, mmIn].forEach(seg => {
+      seg.addEventListener('focus', () => seg.select());
+    });
+    hhIn.addEventListener('input', () => {
       clearFieldError(input);
-      const digits = textIn.value.replace(/\D/g, '').slice(0, 4);
-      if (e.inputType && !e.inputType.startsWith('delete')) {
-        textIn.value = digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits;
+      let d = hhIn.value.replace(/\D/g, '').slice(0, 2);
+      if (d.length === 2) {
+        let n = Number(d);
+        if (n === 0) { n = 12; ampmBtn.textContent = 'AM'; }
+        else if (n >= 13 && n <= 23) { n -= 12; ampmBtn.textContent = 'PM'; }
+        else if (n > 12) n = 12;
+        d = String(n).padStart(2, '0');
+        hhIn.value = d;
+        if (!mmIn.value) mmIn.value = '00';
+        syncNative();
+        mmIn.focus();
+        mmIn.select();
+        return;
       }
-      const m24 = textIn.value.match(/^(\d{2}):([0-5]\d)$/);
-      if (m24 && Number(m24[1]) >= 13 && Number(m24[1]) <= 23) {
-        const conv = parse12hTime(textIn.value);
-        textIn.value = conv.hm;
-        ampmBtn.textContent = conv.ampm;
+      hhIn.value = d;
+      if (d.length === 1 && Number(d) >= 2) {
+        hhIn.value = '0' + d;
+        if (!mmIn.value) mmIn.value = '00';
+        syncNative();
+        mmIn.focus();
+        mmIn.select();
+        return;
+      }
+      if (d && !mmIn.value) mmIn.value = '00';
+      syncNative();
+    });
+    hhIn.addEventListener('keydown', e => {
+      if (e.key === ':' || e.key === 'ArrowRight') { e.preventDefault(); mmIn.focus(); mmIn.select(); }
+    });
+    hhIn.addEventListener('blur', () => {
+      if (!hhIn.value && mmIn.value) hhIn.value = '12';
+      else if (hhIn.value.length === 1) {
+        const n = Number(hhIn.value);
+        hhIn.value = n === 0 ? '12' : String(n).padStart(2, '0');
+      }
+      if (hhIn.value && !mmIn.value) mmIn.value = '00';
+      syncNative();
+    });
+    mmIn.addEventListener('input', () => {
+      clearFieldError(input);
+      let d = mmIn.value.replace(/\D/g, '').slice(0, 2);
+      if (d.length === 2) {
+        const n = Math.min(59, Number(d));
+        d = String(n).padStart(2, '0');
+      }
+      mmIn.value = d;
+      if (d && !hhIn.value) hhIn.value = '12';
+      syncNative();
+    });
+    mmIn.addEventListener('keydown', e => {
+      if ((e.key === 'Backspace' && !mmIn.value) || e.key === 'ArrowLeft') { e.preventDefault(); hhIn.focus(); hhIn.select(); }
+    });
+    mmIn.addEventListener('blur', () => {
+      if (hhIn.value) {
+        if (!mmIn.value) mmIn.value = '00';
+        else if (mmIn.value.length === 1) mmIn.value = String(Math.min(59, Number(mmIn.value))).padStart(2, '0');
       }
       syncNative();
     });
@@ -1564,36 +1763,15 @@ function enhanceTimeInputs(root = document) {
       ampmBtn.textContent = ampmBtn.textContent === 'AM' ? 'PM' : 'AM';
       syncNative();
     });
-    input.addEventListener('change', () => {
-      const cur = parse12hTime(input.value);
-      if (cur.hm && textIn.value !== cur.hm) textIn.value = cur.hm;
-      if (input.value) ampmBtn.textContent = cur.ampm;
+    clockBtn.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      openSteadyClockMenu(input, clockBtn, { allowClear: isOptional, onSync: syncFromInput });
     });
-  });
-  root.querySelectorAll('input[data-field="start"]:not([data-steady-time]), input[data-field="end"]:not([data-steady-time])').forEach(input => {
-    input.dataset.steadyTime = '1';
-    const wrap = document.createElement('div');
-    wrap.className = 'steady-time-wrap';
-    const ampmBtn = document.createElement('button');
-    ampmBtn.type = 'button';
-    ampmBtn.className = 'btn steady-ampm-btn';
-    const syncBtnFromVal = () => {
-      const p = parse12hTime(input.value);
-      ampmBtn.textContent = p.ampm;
-    };
-    syncBtnFromVal();
-    input.parentNode.insertBefore(wrap, input);
-    wrap.append(input, ampmBtn);
-    input.addEventListener('input', syncBtnFromVal);
-    ampmBtn.addEventListener('click', () => {
-      const next = ampmBtn.textContent === 'AM' ? 'PM' : 'AM';
-      ampmBtn.textContent = next;
-      const p = parse12hTime(input.value);
-      if (p.hm && /^\d{1,2}:[0-5]\d$/.test(p.hm)) {
-        input.value = `${p.hm} ${next}`;
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-      }
+    box.addEventListener('click', e => {
+      if (e.target === box || e.target === colon) { hhIn.focus(); hhIn.select(); }
     });
+    input.addEventListener('change', syncFromInput);
   });
 }
 
@@ -1620,6 +1798,7 @@ function openSteadyDateMenu(input, trigger) {
   if (activeDateMenu?.input === input) { closeSteadyDateMenu(); return; }
   closeSteadySelectMenu();
   closeSteadyDateMenu();
+  closeSteadyClockMenu();
   const host = input.closest('dialog') || document.body;
   const menu = document.createElement('div');
   menu.className = 'panel steady-date-menu';
@@ -1742,6 +1921,7 @@ function enhanceDateInputs(root = document) {
 }
 document.addEventListener('click', e => {
   if (activeDateMenu && !activeDateMenu.menu.contains(e.target) && !activeDateMenu.trigger.contains(e.target)) closeSteadyDateMenu();
+  if (activeClockMenu && !activeClockMenu.menu.contains(e.target) && !activeClockMenu.trigger.contains(e.target)) closeSteadyClockMenu();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && activeDateMenu) {
@@ -1750,6 +1930,12 @@ document.addEventListener('keydown', e => {
     closeSteadyDateMenu();
     t.focus();
   }
+  if (e.key === 'Escape' && activeClockMenu) {
+    e.stopPropagation();
+    const t = activeClockMenu.trigger;
+    closeSteadyClockMenu();
+    t.focus();
+  }
 });
-window.addEventListener('resize', closeSteadyDateMenu);
+window.addEventListener('resize', () => { closeSteadyDateMenu(); closeSteadyClockMenu(); });
 enhanceDateInputs(document);

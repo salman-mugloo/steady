@@ -587,3 +587,38 @@ html.theme-light .app-tile-copy strong{color:#0f1f1b}
 .btn.ink-labeled-btn .ink-btn-label{display:block;font-size:8px;line-height:1;letter-spacing:-0.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;opacity:.92}
 /* desktop defaults handled above */
 .pw-wrap{position:relative;display:flex;align-items:center}.pw-wrap .input{padding-right:42px}.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:0}.pw-toggle:hover{color:#fff;background:#ffffff14}html.theme-light .pw-toggle{color:#2c423d}html.theme-light .pw-toggle:hover{color:#0f1f1b;background:#0f1f1b12}
+.steady-time-box{display:flex;align-items:center;gap:2px;flex:1;min-width:0;padding:0 6px 0 10px;min-height:42px}
+.steady-time-seg{width:24px;border:0;background:transparent;color:inherit;text-align:center;font:inherit;font-variant-numeric:tabular-nums;padding:6px 0;outline:none;min-width:0}
+.steady-time-seg::placeholder{color:var(--muted);opacity:.7}
+.steady-time-colon{opacity:.75;font-weight:600;user-select:none;padding:0 1px}
+.steady-clock-btn{margin-left:auto;width:30px;height:30px;border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:0;flex-shrink:0}
+.steady-clock-btn:hover{color:#fff;background:#ffffff14}
+html.theme-light .steady-clock-btn{color:#2c423d}
+html.theme-light .steady-clock-btn:hover{color:#0f1f1b;background:#0f1f1b12}
+.steady-clock-menu{position:fixed;z-index:126;padding:14px;border-radius:18px;width:272px;background:rgba(44,56,66,.96);border:1px solid rgba(255,255,255,.28);box-shadow:0 16px 40px rgba(8,16,24,.45)}
+html.theme-light .steady-clock-menu{background:radial-gradient(140% 100% at 12% 0%,rgba(255,255,255,.95),rgba(242,249,248,.90));border-color:rgba(255,255,255,.92);color:#0f1f1b;box-shadow:inset 0 1.5px 1.5px #fff,0 16px 40px rgba(18,38,40,.18)}
+.steady-clock-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.steady-clock-readout{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;font-size:20px;font-weight:600}
+.steady-clock-part{border:1px solid transparent;background:#ffffff10;color:inherit;border-radius:10px;padding:4px 9px;font-size:20px;font-weight:600;line-height:1.1}
+.steady-clock-part.active{background:linear-gradient(135deg,#e1f8f0,#bce7df);color:var(--ink)}
+html.theme-light .steady-clock-part{background:rgba(20,42,46,.08)}
+html.theme-light .steady-clock-part.active{background:radial-gradient(120% 90% at 20% 0%,rgba(140,218,188,.86),rgba(41,110,89,.88));color:#f9f8f3}
+.steady-clock-ampm{display:flex;gap:4px}
+.steady-clock-ampm button{border:1px solid #ffffff26;background:transparent;color:inherit;border-radius:9px;padding:5px 8px;font-size:11px;font-weight:600}
+.steady-clock-ampm button.active{background:linear-gradient(135deg,#e1f8f0,#bce7df);color:var(--ink);border-color:transparent}
+html.theme-light .steady-clock-ampm button{border-color:rgba(20,42,46,.16)}
+html.theme-light .steady-clock-ampm button.active{background:radial-gradient(120% 90% at 20% 0%,rgba(140,218,188,.86),rgba(41,110,89,.88));color:#f9f8f3}
+.steady-clock-dial{position:relative;width:204px;height:204px;margin:0 auto;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff1c}
+html.theme-light .steady-clock-dial{background:rgba(20,42,46,.05);border-color:rgba(20,42,46,.12)}
+.steady-clock-hand{position:absolute;left:50%;top:50%;width:2px;height:72px;background:var(--mint);transform-origin:bottom center;border-radius:2px;pointer-events:none}
+html.theme-light .steady-clock-hand{background:#246954}
+.steady-clock-center{position:absolute;left:50%;top:50%;width:8px;height:8px;border-radius:50%;background:var(--mint);transform:translate(-50%,-50%);pointer-events:none}
+html.theme-light .steady-clock-center{background:#246954}
+.steady-clock-num{position:absolute;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:12px;font-weight:550;display:grid;place-items:center}
+.steady-clock-num:hover{background:#ffffff1a}
+.steady-clock-num.active{background:linear-gradient(135deg,#e1f8f0,#bce7df);color:var(--ink);font-weight:700}
+html.theme-light .steady-clock-num:hover{background:rgba(20,42,46,.1)}
+html.theme-light .steady-clock-num.active{background:radial-gradient(120% 90% at 20% 0%,rgba(140,218,188,.86),rgba(41,110,89,.88));color:#f9f8f3}
+.steady-clock-fine{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;font-size:12px}
+.steady-clock-fine button{border:1px solid #ffffff24;background:#ffffff0e;color:inherit;border-radius:8px;padding:3px 10px;font-size:12px}
+html.theme-light .steady-clock-fine button{border-color:rgba(20,42,46,.16);background:rgba(20,42,46,.05)}
