@@ -17,8 +17,9 @@ const syncFailures=new Map();
 function checkSyncRateLimit(ip){const rec=syncFailures.get(ip);if(!rec)return 0;if(rec.blockedUntil>Date.now())return Math.ceil((rec.blockedUntil-Date.now())/1000);if(Date.now()-rec.firstAt>15*60*1000)syncFailures.delete(ip);return 0;}
 function recordSyncFailure(ip){const now=Date.now(),rec=syncFailures.get(ip)||{count:0,firstAt:now,blockedUntil:0};if(now-rec.firstAt>15*60*1000){rec.count=0;rec.firstAt=now;rec.blockedUntil=0;}rec.count+=1;if(rec.count>=5)rec.blockedUntil=now+5*60*1000;syncFailures.set(ip,rec);}
 async function getSyncConfig(){
- try{const cfg=JSON.parse(await readFile(syncConfigFile,'utf8'));if(cfg&&typeof cfg==='object'){let dirty=false;if(!cfg.syncId){cfg.syncId=crypto.randomBytes(12).toString('base64url');dirty=true;}if(!cfg.qrToken){cfg.qrToken=crypto.randomBytes(12).toString('base64url');dirty=true;}if(dirty)await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg;}}catch{}
- const fresh={pin:process.env.STEADY_SYNC_PIN||'',syncId:crypto.randomBytes(12).toString('base64url'),qrToken:crypto.randomBytes(12).toString('base64url')};
+ const genPin=()=>String(crypto.randomInt(100000,1000000));
+ try{const cfg=JSON.parse(await readFile(syncConfigFile,'utf8'));if(cfg&&typeof cfg==='object'){let dirty=false;if(!cfg.syncId){cfg.syncId=crypto.randomBytes(12).toString('base64url');dirty=true;}if(!cfg.qrToken){cfg.qrToken=crypto.randomBytes(12).toString('base64url');dirty=true;}if(!cfg.pin&&!process.env.STEADY_SYNC_PIN){cfg.pin=genPin();dirty=true;}if(dirty)await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg;}}catch{}
+ const fresh={pin:process.env.STEADY_SYNC_PIN||genPin(),syncId:crypto.randomBytes(12).toString('base64url'),qrToken:crypto.randomBytes(12).toString('base64url')};
  await mkdir(path.dirname(syncConfigFile),{recursive:true});
  await writeFile(syncConfigFile,JSON.stringify(fresh));
  return fresh;
@@ -81,7 +82,7 @@ export const server=http.createServer(async(req,res)=>{
   }
   if(req.method==='OPTIONS'){res.writeHead(204,cors);res.end();return;}
   const activePin=await getSyncPin();
-  if(apiPath==='/api/sync-info'&&req.method==='GET'){if(!isLoopbackReq){json(res,403,{error:'Local access only.'});return;}const current=await readSync();const ips=lanAddresses();json(res,200,{ip:ips[0]||null,ips,port,url:ips[0]?`http://${ips[0]}:${port}${syncPrefix}`:null,qrUrl:ips[0]?`http://${ips[0]}:${port}${syncPrefix}?t=${syncCfg.qrToken}`:null,updatedAt:current?.updatedAt||0,pinConfigured:!!activePin},cors);return;}
+  if(apiPath==='/api/sync-info'&&req.method==='GET'){if(!isLoopbackReq){json(res,403,{error:'Local access only.'});return;}const current=await readSync();const ips=lanAddresses();json(res,200,{ip:ips[0]||null,ips,port,url:ips[0]?`http://${ips[0]}:${port}${syncPrefix}`:null,qrUrl:ips[0]?`http://${ips[0]}:${port}${syncPrefix}?t=${syncCfg.qrToken}`:null,updatedAt:current?.updatedAt||0,pinConfigured:!!activePin,pin:activePin},cors);return;}
   if(!isLoopbackReq){
    const clientIp=req.socket.remoteAddress||'unknown';
    const retryAfter=checkSyncRateLimit(clientIp);

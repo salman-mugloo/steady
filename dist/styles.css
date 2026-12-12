@@ -586,3 +586,4 @@ html.theme-light .app-tile-copy strong{color:#0f1f1b}
 .btn.ink-labeled-btn svg{width:16px;height:16px;flex-shrink:0}
 .btn.ink-labeled-btn .ink-btn-label{display:block;font-size:8px;line-height:1;letter-spacing:-0.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;opacity:.92}
 /* desktop defaults handled above */
+.pw-wrap{position:relative;display:flex;align-items:center}.pw-wrap .input{padding-right:42px}.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;border-radius:8px;padding:0}.pw-toggle:hover{color:#fff;background:#ffffff14}html.theme-light .pw-toggle{color:#2c423d}html.theme-light .pw-toggle:hover{color:#0f1f1b;background:#0f1f1b12}
