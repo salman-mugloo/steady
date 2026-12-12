@@ -651,3 +651,4 @@ html.theme-light[data-accent] input[type="checkbox"],html.theme-light[data-accen
 html.theme-light[data-accent] .solid .glass,html.theme-light[data-accent] .solid .panel{background:rgb(244,247,248)}
 .panel+.panel{margin-top:20px}
 .admin-grid .panel,.split .panel,.course-grid .panel,.stack .panel{margin-top:0}
+@media(max-width:760px),(orientation:portrait) and (max-width:1024px){.admin-grid{grid-template-columns:1fr}.admin-col{display:contents}.admin-reset-card{order:99}}
