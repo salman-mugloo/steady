@@ -25,4 +25,8 @@ final class LocalBackups {
   guard let url=try files().first(where:{$0.lastPathComponent==name}) else {throw CocoaError(.fileNoSuchFile)}
   return try String(contentsOf:url,encoding:.utf8)
  }
+ func delete(_ name:String) throws {
+  guard let url=try files().first(where:{$0.lastPathComponent==name}) else {throw CocoaError(.fileNoSuchFile)}
+  try FileManager.default.removeItem(at:url)
+ }
 }

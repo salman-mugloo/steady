@@ -177,7 +177,7 @@ import UniformTypeIdentifiers
   if message.name=="taskClock"{updateTaskClock(message.body);return}
   if message.name=="notificationStatus"{notificationStatus();return}
   if message.name=="automaticBackup"{if let body=message.body as? [String:Any],let content=body["content"] as? String {do{try backups.save(content,force:body["force"] as? Bool ?? false)}catch{sendToPage("steadyBackupError","Automatic backup failed. Export a backup from Administrator.")}};return}
-  if message.name=="backupControl"{if let body=message.body as? [String:String]{do{if body["action"]=="restore",let name=body["name"]{sendToPage("steadyRestoreText",try backups.read(name))}else{sendToPage("steadyBackupList",["items":try backups.list()])}}catch{sendToPage("steadyBackupList",["error":"Could not read local backups.","items":[]] as [String:Any])}};return}
+  if message.name=="backupControl"{if let body=message.body as? [String:String]{do{if body["action"]=="restore",let name=body["name"]{sendToPage("steadyRestoreText",try backups.read(name))}else if body["action"]=="delete",let name=body["name"]{try backups.delete(name);sendToPage("steadyBackupList",["items":try backups.list()])}else{sendToPage("steadyBackupList",["items":try backups.list()])}}catch{sendToPage("steadyBackupList",["error":"Could not read local backups.","items":[]] as [String:Any])}};return}
   if message.name=="disableReminders"{disableReminders();return}
   if message.name=="testReminders"{testReminders();return}
   if message.name=="enableReminders"{enableReminders();return}

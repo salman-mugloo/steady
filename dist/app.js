@@ -503,7 +503,12 @@ function baserenderDashboard() {
 }
 function baserenderJournal() { const d = day(); main.innerHTML = heading('Your evening check-in', 'Leave a little lighter.', 'A place for honest thoughts. No perfect answers needed.') + `<div class="view-tools">${dateControl()}${button('Download PDF', 'journal-pdf')}<small>Private on this browser · saved as you write</small></div><section class="panel"><h2>What did today teach you?</h2><div class="two-fields"><label class="field">Something I learned<textarea class="input" rows="3" data-journal="learned" placeholder="A concept, a useful mistake, a small discovery…">${esc(d.learned)}</textarea></label><label class="field">What I missed, and why<textarea class="input" rows="3" data-journal="missed" placeholder="What got in the way? What could help tomorrow?">${esc(d.missed)}</textarea></label></div><label class="field">Anything on your mind?<textarea class="input journal-area" data-journal="journal" placeholder="You don’t have to solve everything here. Just give your thoughts somewhere to land.">${esc(d.journal)}</textarea></label><small>Your journal is excluded from your profile and resume.</small></section>`; }
 function exportJournalPdf() {
-  const d = day(), W = 1240, H = 1754, M = 96, maxW = W - M * 2, pages = [];
+  const d = day();
+  if (!String(d.learned || '').trim() && !String(d.missed || '').trim() && !String(d.journal || '').trim()) {
+    notify('Write something in your journal before downloading.');
+    return;
+  }
+  const W = 1240, H = 1754, M = 96, maxW = W - M * 2, pages = [];
   const newPage = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const ctx = c.getContext('2d'); ctx.fillStyle = '#fffdf8'; ctx.fillRect(0, 0, W, H); pages.push({ c, ctx }); return ctx; };
   let ctx = newPage(), y = 110;
   ctx.fillStyle = '#20312b'; ctx.font = '600 40px -apple-system, system-ui, sans-serif';

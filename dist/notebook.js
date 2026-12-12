@@ -1293,9 +1293,15 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   }
   savePdfCanvases(`steady-note-${safeFilename(p.title)}.pdf`,canvases,notify);
  }
+ function hasNoteContent(p){
+  if(!p)return false;
+  if(isTextNote(p))return Boolean(String(p.body||'').trim());
+  return notePages(p).some(sh=>(sh.strokes?.length||0)>0||(sh.shapes?.length||0)>0||(sh.textBlocks||[]).some(b=>String(b.text||'').trim()));
+ }
  function exportNoteTxt(p){
-  const filename=`steady-note-${safeFilename(p.title)}.txt`;
   const content=fullTextOf(p);
+  if(!String(content||'').trim()){notify('Write something in this note before downloading.');return;}
+  const filename=`steady-note-${safeFilename(p.title)}.txt`;
   if(window.webkit?.messageHandlers?.saveFile){
    window.webkit.messageHandlers.saveFile.postMessage({name:filename,content});
    return;
@@ -1306,6 +1312,7 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   notify(`Downloaded ${filename}`);
  }
  function exportNotePdf(p){
+  if(!hasNoteContent(p)){notify('Add content to this note before downloading.');return;}
   if(isTextNote(p)){exportTextPdf(p);return;}
   const canvases=notePages(p).map(sh=>{
    const shH=sheetHeight(sh);
