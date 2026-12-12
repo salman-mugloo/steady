@@ -16,8 +16,8 @@ function timingSafeEqualStr(a,b){const ba=crypto.createHash('sha256').update(Str
 const syncFailures=new Map();
 function checkSyncRateLimit(ip){const rec=syncFailures.get(ip);if(!rec)return 0;if(rec.blockedUntil>Date.now())return Math.ceil((rec.blockedUntil-Date.now())/1000);if(Date.now()-rec.firstAt>15*60*1000)syncFailures.delete(ip);return 0;}
 function recordSyncFailure(ip){const now=Date.now(),rec=syncFailures.get(ip)||{count:0,firstAt:now,blockedUntil:0};if(now-rec.firstAt>15*60*1000){rec.count=0;rec.firstAt=now;rec.blockedUntil=0;}rec.count+=1;if(rec.count>=5)rec.blockedUntil=now+5*60*1000;syncFailures.set(ip,rec);}
+const genPin=()=>String(crypto.randomInt(100000,1000000));
 async function getSyncConfig(){
- const genPin=()=>String(crypto.randomInt(100000,1000000));
  try{const cfg=JSON.parse(await readFile(syncConfigFile,'utf8'));if(cfg&&typeof cfg==='object'){let dirty=false;if(!cfg.syncId){cfg.syncId=crypto.randomBytes(12).toString('base64url');dirty=true;}if(!cfg.qrToken){cfg.qrToken=crypto.randomBytes(12).toString('base64url');dirty=true;}if(!cfg.pin&&!process.env.STEADY_SYNC_PIN){cfg.pin=genPin();dirty=true;}if(dirty)await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg;}}catch{}
  const fresh={pin:process.env.STEADY_SYNC_PIN||genPin(),syncId:crypto.randomBytes(12).toString('base64url'),qrToken:crypto.randomBytes(12).toString('base64url')};
  await mkdir(path.dirname(syncConfigFile),{recursive:true});
@@ -26,7 +26,7 @@ async function getSyncConfig(){
 }
 async function getSyncPin(){if(process.env.STEADY_SYNC_PIN)return process.env.STEADY_SYNC_PIN;const cfg=await getSyncConfig();return typeof cfg?.pin==='string'&&cfg.pin.trim()?cfg.pin.trim():'';}
 async function setSyncPin(pin){const cfg=await getSyncConfig();cfg.pin=pin;await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));}
-async function rotateSyncId(){const cfg=await getSyncConfig();cfg.syncId=crypto.randomBytes(12).toString('base64url');cfg.qrToken=crypto.randomBytes(12).toString('base64url');await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg;}
+async function rotateSyncId(){const cfg=await getSyncConfig();cfg.syncId=crypto.randomBytes(12).toString('base64url');cfg.qrToken=crypto.randomBytes(12).toString('base64url');cfg.pin=genPin();await mkdir(path.dirname(syncConfigFile),{recursive:true});await writeFile(syncConfigFile,JSON.stringify(cfg));return cfg;}
 let syncWriteChain=Promise.resolve();
 async function readSync(){try{return JSON.parse(await readFile(syncFile,'utf8'));}catch{return null;}}
 function writeSync(payload){
@@ -73,12 +73,12 @@ export const server=http.createServer(async(req,res)=>{
   if(apiPath==='/api/sync-pin'){
    if(req.method!=='POST'||!isLoopbackReq){json(res,403,{error:'Set the sync password on the host computer.'});return;}
    if(!(req.headers['content-type']||'').includes('application/json')){json(res,415,{error:'JSON required.'});return;}
-   req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>4096)throw Error('Request too large.');}const body=JSON.parse(raw);const pin=String(body?.pin||'').trim();if(pin.length<4||pin.length>80)throw Error('Password must be 4–80 characters.');await setSyncPin(pin);json(res,200,{ok:true,pinConfigured:true});}catch(e){json(res,400,{error:e.message||'Invalid password.'});}return;
+   req.setEncoding('utf8');let raw='';try{for await(const chunk of req){raw+=chunk;if(raw.length>4096)throw Error('Request too large.');}const body=JSON.parse(raw);const pin=body?.generate?genPin():String(body?.pin||'').trim();if(pin.length<4||pin.length>80)throw Error('Password must be 4–80 characters.');await setSyncPin(pin);json(res,200,{ok:true,pinConfigured:true,pin});}catch(e){json(res,400,{error:e.message||'Invalid password.'});}return;
   }
   if(apiPath==='/api/sync-rotate'){
    if(req.method!=='POST'||!isLoopbackReq){json(res,403,{error:'Rotate link on the host computer.'});return;}
    const nextCfg=await rotateSyncId();const ips=lanAddresses();
-   json(res,200,{ok:true,url:ips[0]?`http://${ips[0]}:${port}/s/${nextCfg.syncId}`:null,qrUrl:ips[0]?`http://${ips[0]}:${port}/s/${nextCfg.syncId}?t=${nextCfg.qrToken}`:null});return;
+   json(res,200,{ok:true,pin:nextCfg.pin,url:ips[0]?`http://${ips[0]}:${port}/s/${nextCfg.syncId}`:null,qrUrl:ips[0]?`http://${ips[0]}:${port}/s/${nextCfg.syncId}?t=${nextCfg.qrToken}`:null});return;
   }
   if(req.method==='OPTIONS'){res.writeHead(204,cors);res.end();return;}
   const activePin=await getSyncPin();
