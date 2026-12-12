@@ -62,7 +62,6 @@ public final class ReminderReceiver extends BroadcastReceiver {
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setContentIntent(target)
                 .setDeleteIntent(stopPending)
-                .setFullScreenIntent(target, true)
                 .setAutoCancel(true);
         if (salah) {
             notification.addAction(new Notification.Action.Builder(null, "Open Salah", target).build());

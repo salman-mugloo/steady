@@ -235,17 +235,35 @@ form[data-mf]{display:grid;gap:12px}form[data-mf] .btn{justify-self:start}.math-
 .math-unit-video span{font-weight:600}
 
 .ink-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
-.ink-tools label{display:flex;align-items:center;gap:5px}.ink-tools select{width:auto;max-width:18rem}
-.ink-tools [aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.ink-tools label,.ink-subtools label{display:flex;align-items:center;gap:5px}.ink-tools select,.ink-subtools select{width:auto;max-width:18rem}
+.ink-tools [aria-pressed=true],.ink-subtools [aria-pressed=true]{background:var(--mint);color:var(--ink)}
+.ink-subtools{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 12px;padding:8px 10px;border-radius:12px;background:#ffffff0d;border:1px solid #ffffff1c}
+.ink-fmt-btn{min-width:34px;padding:6px 10px}
+.ink-pages-stack{display:grid;gap:18px}
+.ink-page-wrap{display:grid;gap:6px}
+.ink-page-bar{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.ink-add-page-wrap{display:flex;justify-content:center;margin-top:16px}
+.ink-add-page-btn{width:44px;height:44px;border-radius:50%;padding:0;border:1px dashed var(--mint)}
+.ink-add-page-btn svg{width:20px;height:20px}
 .ink-paper{position:relative;width:100%;aspect-ratio:1000/1280;background-color:#fffdf6;border-radius:8px;overflow:hidden;box-shadow:0 3px 15px #0003}
-.ink-paper[data-paper=Ruled]{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#c7d5da 1px);background-size:100% 2.5%}
-.ink-paper[data-paper=Grid]{background-image:linear-gradient(to right,#ced8d8 1px,transparent 1px),linear-gradient(to bottom,#ced8d8 1px,transparent 1px);background-size:3.2% 2.5%}
+.ink-paper[data-paper=Ruled]{background-image:linear-gradient(to bottom,transparent calc(100% - 1px),#c7d5da 1px);background-size:100% 3.2cqw}
+.ink-paper[data-paper=Grid]{background-image:linear-gradient(to right,#ced8d8 1px,transparent 1px),linear-gradient(to bottom,#ced8d8 1px,transparent 1px);background-size:3.2cqw 3.2cqw}
+.ink-page-resize{display:block;width:64px;height:10px;margin:2px auto 0;padding:0;border:0;border-radius:999px;background:#ffffff24;cursor:ns-resize;touch-action:none;transition:background .15s}
+.ink-page-resize:hover,.ink-page-resize:active{background:var(--mint)}
+html.theme-light .ink-page-resize{background:#0000001f}
+.ink-shapes-window{margin:6px 0 12px;padding:10px;max-height:198px;overflow-y:auto;border-radius:14px;background:rgba(28,36,42,.82);border:1px solid #ffffff28;box-shadow:0 10px 28px #0004;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html.theme-light .ink-shapes-window{background:rgba(248,252,251,.92);border-color:rgba(20,40,36,.16)}
+.ink-shapes-grid{display:grid;grid-template-columns:repeat(auto-fill,42px);gap:6px;justify-content:start}
+.ink-shapes-grid [aria-pressed=true]{background:var(--mint);color:var(--ink)}
+html[data-accent] .ink-shapes-grid [aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-border)}
 .ink-paper canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ink-overlay{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 
 .ink-palette{display:flex;align-items:center;gap:6px}.ink-swatch{width:25px;height:25px;border-radius:50%;border:1px solid #879594}
 .ink-swatch[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px}
-.ink-tools input[type=color]{width:32px;height:30px;padding:2px;cursor:pointer}
+.ink-color-wheel{position:relative;display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:conic-gradient(#ef4444,#f59e0b,#eab308,#22c55e,#06b6d4,#3b82f6,#8b5cf6,#ec4899,#ef4444);border:1px solid #879594;cursor:pointer;flex-shrink:0}
+.ink-color-wheel .ink-color-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #ffffff;box-shadow:0 0 0 1px #0004;pointer-events:none}
+.ink-color-wheel input[type=color]{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
 .ink-tools input[type=range]{width:105px;accent-color:var(--mint)}.ink-tools output{min-width:2ch;font-variant-numeric:tabular-nums}
 .ink-paper{container-type:inline-size}
 .ink-paper textarea{position:absolute;background:transparent;border:1px dashed transparent;padding:0;resize:none;border-radius:0;line-height:1.35;font:2cqw/1.35 system-ui;width: min(65%,calc(100% - 2px));field-sizing:content}
@@ -442,7 +460,7 @@ html[data-accent] .btn-primary:hover,html.theme-light[data-accent] .btn-primary:
 html[data-accent] .pill{border-color:var(--accent-border);color:var(--accent);background:var(--accent-soft)}
 html.theme-light[data-accent] .pill{border-color:var(--accent-border);color:var(--accent-ink);background:var(--accent-soft)}
 html[data-accent] .progress-fill,html[data-accent] .bar-group .bar,html[data-accent] .onboard-dots i.active,html[data-accent] .status-dot,html[data-accent] .cal-dot{background:var(--accent)}
-html[data-accent] .chip[aria-pressed=true],html[data-accent] .ink-tools [aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-border)}
+html[data-accent] .chip[aria-pressed=true],html[data-accent] .ink-tools [aria-pressed=true],html[data-accent] .ink-subtools [aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent-border)}
 html[data-accent] nav button.active,html[data-accent] .bottom-dock button.active{border-color:var(--accent-border);background:linear-gradient(120deg,var(--accent-soft),rgba(255,255,255,.08))}
 html.theme-light[data-accent] nav button.active,html.theme-light[data-accent] .bottom-dock button.active{border-color:var(--accent-border);background:radial-gradient(120% 90% at 15% 0%,rgba(255,255,255,.82),var(--accent-soft) 65%,rgba(255,255,255,.45))}
 :root[data-accent="ocean"] body{background:radial-gradient(circle at 20% 20%,#243c52,#162431)}
@@ -564,6 +582,9 @@ html.theme-light .bottom-dock button{color:#1f342e}
 html.theme-light .bottom-dock button.active{color:#0c1b17;background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.80),rgba(170,224,205,.36) 60%,rgba(255,255,255,.46));border:1px solid rgba(255,255,255,.88);box-shadow:inset 0 1.5px 1.5px #fff,inset 0 -1.5px 3px rgba(255,255,255,.52),0 4px 12px rgba(20,46,42,.12)}
 html.theme-light .app-tile{background:radial-gradient(130% 90% at 15% 0%,rgba(255,255,255,.68),rgba(255,255,255,.18) 55%,rgba(255,255,255,.34));border-color:rgba(255,255,255,.84);box-shadow:inset 0 1.5px 1.5px rgba(255,255,255,.96),0 6px 18px rgba(18,38,42,.08)}
 html.theme-light .app-tile-copy strong{color:#0f1f1b}
+.btn.ink-labeled-btn{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:42px;height:42px;min-width:42px;min-height:42px;padding:4px 2px;overflow:hidden}
+.btn.ink-labeled-btn svg{width:16px;height:16px;flex-shrink:0}
+.btn.ink-labeled-btn .ink-btn-label{display:block;font-size:8px;line-height:1;letter-spacing:-0.02em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;opacity:.92}
 /* desktop defaults handled above */
 </style></head><body><div id="app-splash" aria-hidden="true"><div class="splash-card"><img class="splash-icon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTciIGZpbGw9IiMzNTQxNDkiLz48ZWxsaXBzZSBjeD0iMzEiIGN5PSI0MiIgcng9IjE5IiByeT0iMTEiIHRyYW5zZm9ybT0icm90YXRlKC0xMiAzMSA0MikiIGZpbGw9IiNkOGU3ZTciLz48ZWxsaXBzZSBjeD0iMzQiIGN5PSIyNCIgcng9IjEzIiByeT0iOSIgdHJhbnNmb3JtPSJyb3RhdGUoLTIzIDM0IDI0KSIgZmlsbD0iI2YwZjdmNCIvPjwvc3ZnPgo=" alt="" width="72" height="72"><strong>Steady</strong><small id="splash-greeting">Small steps. Kept promises.</small></div></div><div class="landscape" aria-hidden="true"></div><div id="storage-warning" role="alert" hidden></div><div class="app-window"><header class="windowbar"><a class="brand top-brand" href="#today" aria-label="Steady home"><span class="stones"><i></i><i></i></span>steady</a><span class="window-title">steady <span>/</span> your space to grow</span><div class="top-actions"><button class="top-avatar-btn" data-nav="profile" aria-label="Profile"><span class="avatar">SU</span></button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg aria-hidden="true"><use href="#sun"/></svg><span id="theme-toggle-label">Light</span></button></div></header><div class="app-layout"><aside class="sidebar glass"><a class="brand" href="#today" aria-label="Steady home"><span class="stones"><i></i><i></i></span>steady</a><nav aria-label="Main navigation"><button data-nav="today"><svg><use href="#home"/></svg><span>Today</span></button><button data-nav="calendar"><svg><use href="#calendar"/></svg><span>Calendar</span></button><button data-nav="coach"><svg><use href="#sparkle"/></svg><span>Coach</span></button><button data-nav="learn"><svg><use href="#book"/></svg><span>Learning</span></button><button data-nav="speed"><svg><use href="#play"/></svg><span>Speed read</span></button><button data-nav="progress"><svg><use href="#chart"/></svg><span>Progress</span></button><button data-nav="salah"><svg><use href="#moon"/></svg><span>Salah</span></button><button data-nav="journal"><svg><use href="#journal"/></svg><span>Journal</span></button><button data-nav="notebook"><svg><use href="#pen"/></svg><span>Notes</span></button><div class="nav-divider"></div><button data-nav="projects"><svg><use href="#folder"/></svg><span>Projects</span></button><button data-nav="books"><svg><use href="#book"/></svg><span>Books</span></button><button data-nav="journey"><svg><use href="#compass"/></svg><span>Germany</span></button><div class="nav-divider"></div><button data-nav="admin" aria-label="Administrator" title="Administrator"><svg class="admin-icon-desktop"><use href="#settings"/></svg><svg class="admin-icon-mobile"><use href="#gear"/></svg><span>Administrator</span></button></nav><div class="sidebar-bottom"><p>Small steps.<br>Kept promises.</p><button class="profile-link" data-nav="profile"><span class="avatar">SU</span><span id="profile-name">Your profile<small>Your personal space</small></span></button></div></aside><main id="main" tabindex="-1"></main></div><footer class="window-footer"><span><i class="status-dot"></i><span id="save-state">Saved on this device</span></span><button data-action="settings">Backup & settings</button></footer></div><nav class="bottom-dock" aria-label="Primary tabs"><button data-nav="today"><svg><use href="#home"/></svg><span>Today</span></button><button data-nav="calendar"><svg><use href="#calendar"/></svg><span>Calendar</span></button><button data-nav="coach"><svg><use href="#sparkle"/></svg><span>Coach</span></button><button data-nav="learn"><svg><use href="#book"/></svg><span>Learning</span></button><button data-nav="speed"><svg><use href="#play"/></svg><span>Speed</span></button><button data-nav="progress"><svg><use href="#chart"/></svg><span>Progress</span></button><button data-nav="salah"><svg><use href="#moon"/></svg><span>Salah</span></button><button data-nav="journal"><svg><use href="#journal"/></svg><span>Journal</span></button><button data-nav="notebook"><svg><use href="#pen"/></svg><span>Notes</span></button><button data-nav="projects"><svg><use href="#folder"/></svg><span>Projects</span></button><button data-nav="books"><svg><use href="#book"/></svg><span>Books</span></button><button data-nav="journey"><svg><use href="#compass"/></svg><span>Germany</span></button><button data-nav="admin"><svg><use href="#gear"/></svg><span>Settings</span></button></nav><div class="focus-dock glass" id="focus-dock" hidden><span class="focus-dot"></span><button id="dock-open" data-action="open-focus"><span id="dock-title">Focus session</span><strong id="dock-time">25:00</strong></button><button class="icon-btn" data-action="pause-focus" aria-label="Pause or resume focus"><svg><use href="#pause"/></svg></button></div><dialog id="dialog" class="glass"><div id="dialog-body"></div></dialog><div id="toast" role="status" aria-live="polite"></div><input type="file" id="restore-file" accept="application/json,.json" hidden><svg class="icon-defs" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol><symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol><symbol id="sparkle" viewBox="0 0 24 24"><path d="m12 3 2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></symbol><symbol id="pen" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L20 8l-4-4Z M14 6l4 4"/></symbol><symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 5v16M3 4c4-1 6 0 9 2 3-2 5-3 9-2v15c-4-1-6 0-9 2-3-2-5-3-9-2z"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V13m5 7V9m6 11V5m5 15V2"/></symbol><symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12z"/></symbol><symbol id="journal" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M2 7h6m-6 5h6m-6 5h6m4-10h5m-5 5h5"/></symbol><symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2 6-6 2 2-6z"/></symbol><symbol id="settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="18" r="2"/></symbol><symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol><symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol><symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol></defs></svg><script>function plannedReminders(state,now=Date.now()){
  return Object.entries(state.days).filter(([,day])=>day.planned).flatMap(([date,day])=>day.tasks.filter(t=>!t.done&&!t.skipped).map(t=>({id:date+'/'+t.id,title:t.title,at:new Date(date+'T'+t.start+':00').getTime(),time:t.start+' – '+t.end}))).filter(t=>Number.isFinite(t.at)&&t.at>now).sort((a,b)=>a.at-b.at).slice(0,60);
@@ -625,7 +646,7 @@ function dateLabel(key,options={weekday:'long',day:'numeric',month:'long'}){retu
 function minutes(time){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return NaN;return Number(time.slice(0,2))*60+Number(time.slice(3));}
 function duration(task){return minutes(task.end)-minutes(task.start);}
 function humanMinutes(value){return value>=60?`${Math.floor(value/60)}h${value%60?' '+value%60+'m':''}`:`${value}m`;}
-function emptyState(){return {version:VERSION,ai:{exercises:[],attempts:[],drafts:[]},days:{},lessons:{},typing:[],typingLessons:[],projects:[],books:[],customCourses:[],events:[],speedLibrary:[],speedStats:[],journey:{},settings:{name:'',examDate:'2026-12-28',method:'1',prayersOnline:false,solid:false},timer:null};}
+function emptyState(){return {version:VERSION,ai:{exercises:[],attempts:[],drafts:[]},days:{},lessons:{},typing:[],typingLessons:[],projects:[],books:[],customCourses:[],events:[],speedLibrary:[],speedStats:[],journey:{},settings:{name:'',examDate:'2026-12-28',method:'1',prayersOnline:false,solid:false,hiddenSections:['journey']},timer:null};}
 function emptyDay(){return {planned:false,tasks:[],journal:'',learned:'',missed:'',prayers:{},prayerTimes:null};}
 function validatePlan(tasks){if(!tasks.length)return 'Add at least one task to make your plan.';for(const t of tasks){if(!t.title?.trim())return 'Give every task a name, or remove the empty row.';if(!Number.isFinite(minutes(t.start))||!Number.isFinite(minutes(t.end)))return 'Choose a start and end time for every task.';if(duration(t)<=0)return 'End times must be later than start times. Split overnight tasks across days.';}const ordered=[...tasks].sort((a,b)=>minutes(a.start)-minutes(b.start));for(let i=1;i<ordered.length;i++)if(minutes(ordered[i].start)<minutes(ordered[i-1].end))return `“${ordered[i].title}” overlaps with “${ordered[i-1].title}”. Adjust their times.`;return '';}
 function sortedTasks(tasks){return [...tasks].sort((a,b)=>minutes(a.start)-minutes(b.start));}
@@ -1221,12 +1242,88 @@ function savePdfCanvases(filename, canvases, notify) {
   if (notify) notify(`Downloaded ${filename}`);
 }
 
-const inkWidth=1000, inkHeight=1280;
+const inkWidth=1000, inkHeight=1280, minSheetHeight=640, maxSheetHeight=5120;
+const sheetHeight=sh=>Number.isInteger(sh?.height)?sh.height:inkHeight;
 const inkColors=['#202b31','#235b9e','#266650','#a84439','#f1bc38'];
 const validInkColor=value=>typeof value==='string'&&/^#[0-9a-f]{6}$/i.test(value);
 const paperStyles=['Blank','Ruled','Grid'];
 const noteKinds=['text','handwritten'];
+const shapeTypes=[
+ 'line','dashedLine','arrow','doubleArrow','curvedArrow','elbowArrow',
+ 'rect','roundedRect','ellipse','triangle','rightTriangle','diamond',
+ 'pentagon','hexagon','octagon','parallelogram','trapezoid',
+ 'star4','star5','star6','heart','cloud','callout',
+ 'cylinder','cube','cone','bracketLeft','bracketRight',
+ 'axes','checkmark','cross','plus'
+];
+const shapeLabels={
+ line:'Line',dashedLine:'Dashed line',arrow:'Arrow',doubleArrow:'Double arrow',curvedArrow:'Curved arrow',elbowArrow:'Elbow arrow',
+ rect:'Rectangle',roundedRect:'Rounded rectangle',ellipse:'Circle / Ellipse',triangle:'Triangle',rightTriangle:'Right triangle',diamond:'Diamond',
+ pentagon:'Pentagon',hexagon:'Hexagon',octagon:'Octagon',parallelogram:'Parallelogram',trapezoid:'Trapezoid',
+ star4:'4-point star',star5:'5-point star',star6:'6-point star',heart:'Heart',cloud:'Cloud',callout:'Speech bubble',
+ cylinder:'Cylinder',cube:'3D Cube',cone:'Cone',bracketLeft:'Left brace',bracketRight:'Right brace',
+ axes:'Coordinate axes',checkmark:'Checkmark',cross:'Cross',plus:'Plus'
+};
+const textFontKeys=['sans','rounded','geometric','humanist','serif','editorial','slab','mono','typewriter','hand','marker','script'];
+const textFonts={
+ sans:"-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif",
+ rounded:"ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, sans-serif",
+ geometric:"'Avenir Next', 'Century Gothic', Futura, sans-serif",
+ humanist:"'Gill Sans', Optima, 'Trebuchet MS', sans-serif",
+ serif:"Georgia, 'Times New Roman', serif",
+ editorial:"Palatino, 'Palatino Linotype', 'Book Antiqua', serif",
+ slab:"Rockwell, 'Courier New', Georgia, serif",
+ mono:"ui-monospace, 'SFMono-Regular', Menlo, monospace",
+ typewriter:"'American Typewriter', 'Courier New', monospace",
+ hand:"'Bradley Hand', 'Segoe Print', 'Comic Sans MS', cursive",
+ marker:"'Marker Felt', 'Chalkboard SE', 'Comic Sans MS', cursive",
+ script:"'Snell Roundhand', 'Apple Chancery', cursive"
+};
+const textFontLabels={
+ sans:'Sans',rounded:'Rounded',geometric:'Geometric',humanist:'Humanist',
+ serif:'Serif',editorial:'Editorial',slab:'Slab',mono:'Mono',
+ typewriter:'Typewriter',hand:'Handwritten',marker:'Marker',script:'Calligraphy'
+};
+const textSizes=[14,18,20,24,30,38,48];
 const isTextNote=page=>page?.kind==='text';
+
+function validateInkSheet(sheet,fail){
+ if(!paperStyles.includes(sheet.paper)||!Array.isArray(sheet.strokes))fail();
+ if(sheet.height!==undefined&&(!Number.isInteger(sheet.height)||sheet.height<minSheetHeight||sheet.height>maxSheetHeight))fail();
+ const shH=sheetHeight(sheet);
+ if(sheet.background!==undefined&&!validInkColor(sheet.background))fail();
+ if(sheet.textBlocks!==undefined){
+  if(!Array.isArray(sheet.textBlocks))fail();
+  for(const b of sheet.textBlocks){
+   if(!b||!Number.isInteger(b.x)||b.x<0||b.x>950||!Number.isInteger(b.y)||b.y<0||b.y>Math.max(1240,shH-40)||
+      typeof b.text!=='string'||b.text.length>20000||!validInkColor(b.color))fail();
+   if(b.fontFamily!==undefined&&!textFontKeys.includes(b.fontFamily))fail();
+   if(b.fontSize!==undefined&&(!Number.isInteger(b.fontSize)||b.fontSize<10||b.fontSize>72))fail();
+   if(b.bold!==undefined&&typeof b.bold!=='boolean')fail();
+   if(b.italic!==undefined&&typeof b.italic!=='boolean')fail();
+   if(b.underline!==undefined&&typeof b.underline!=='boolean')fail();
+  }
+ }
+ if(sheet.shapes!==undefined){
+  if(!Array.isArray(sheet.shapes))fail();
+  for(const sh of sheet.shapes){
+   if(!sh||!shapeTypes.includes(sh.type)||!validInkColor(sh.color)||
+      !Number.isInteger(sh.size)||sh.size<0||sh.size>20||
+      !Number.isInteger(sh.x1)||sh.x1<0||sh.x1>inkWidth||
+      !Number.isInteger(sh.y1)||sh.y1<0||sh.y1>shH||
+      !Number.isInteger(sh.x2)||sh.x2<0||sh.x2>inkWidth||
+      !Number.isInteger(sh.y2)||sh.y2<0||sh.y2>shH)fail();
+  }
+ }
+ for(const stroke of sheet.strokes){
+  if(!stroke||!['Pen','Highlighter'].includes(stroke.tool)||!validInkColor(stroke.color)||
+     (!Number.isInteger(stroke.size)||stroke.size<0||stroke.size>20)||!Array.isArray(stroke.points)||!stroke.points.length||stroke.points.length%3)fail();
+  for(let i=0;i<stroke.points.length;i+=3){
+   const [x,y,p]=[stroke.points[i],stroke.points[i+1],stroke.points[i+2]];
+   if(!Number.isInteger(x)||x<0||x>inkWidth||!Number.isInteger(y)||y<0||y>shH||!Number.isInteger(p)||p<0||p>100)fail();
+  }
+ }
+}
 
 function validateNotebook(pages=[]){
  const ids=new Set();
@@ -1243,21 +1340,12 @@ function validateNotebook(pages=[]){
    if(typeof page.body!=='string'||page.body.length>200000)fail();
    continue;
   }
-  if(!paperStyles.includes(page.paper)||!Array.isArray(page.strokes))fail();
-  if(page.background!==undefined&&!validInkColor(page.background))fail();
-  if(page.textBlocks!==undefined){
-   if(!Array.isArray(page.textBlocks))fail();
-   for(const b of page.textBlocks){
-    if(!b||!Number.isInteger(b.x)||b.x<0||b.x>800||!Number.isInteger(b.y)||b.y<0||b.y>1240||
-       typeof b.text!=='string'||b.text.length>20000||!validInkColor(b.color))fail();
-   }
-  }
-  for(const stroke of page.strokes){
-   if(!stroke||!['Pen','Highlighter'].includes(stroke.tool)||!validInkColor(stroke.color)||
-      (!Number.isInteger(stroke.size)||stroke.size<0||stroke.size>20)||!Array.isArray(stroke.points)||!stroke.points.length||stroke.points.length%3)fail();
-   for(let i=0;i<stroke.points.length;i+=3){
-    const [x,y,p]=[stroke.points[i],stroke.points[i+1],stroke.points[i+2]];
-    if(!Number.isInteger(x)||x<0||x>inkWidth||!Number.isInteger(y)||y<0||y>inkHeight||!Number.isInteger(p)||p<0||p>100)fail();
+  validateInkSheet(page,fail);
+  if(page.pages!==undefined){
+   if(!Array.isArray(page.pages)||page.pages.length>100)fail();
+   for(const sub of page.pages){
+    if(!sub||typeof sub!=='object')fail();
+    validateInkSheet(sub,fail);
    }
   }
  }
@@ -1277,9 +1365,121 @@ function inkHit(stroke,x,y){
  }
  return false;
 }
+function regularPolyPts(cx,cy,rx,ry,n,offset=-Math.PI/2){
+ const pts=[];
+ for(let i=0;i<n;i++){const a=offset+i*2*Math.PI/n;pts.push([cx+rx*Math.cos(a),cy+ry*Math.sin(a)]);}
+ return pts;
+}
+function starPts(cx,cy,rx,ry,n,inner=0.45){
+ const pts=[];
+ for(let i=0;i<n*2;i++){
+  const a=-Math.PI/2+i*Math.PI/n,r=i%2===0?1:inner;
+  pts.push([cx+rx*r*Math.cos(a),cy+ry*r*Math.sin(a)]);
+ }
+ return pts;
+}
+function shapePolygon(sh){
+ const minX=Math.min(sh.x1,sh.x2),maxX=Math.max(sh.x1,sh.x2);
+ const minY=Math.min(sh.y1,sh.y2),maxY=Math.max(sh.y1,sh.y2);
+ const w=maxX-minX,h=maxY-minY,cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+ if(sh.type==='rect'||sh.type==='roundedRect')return [[minX,minY],[maxX,minY],[maxX,maxY],[minX,maxY]];
+ if(sh.type==='triangle')return [[cx,minY],[maxX,maxY],[minX,maxY]];
+ if(sh.type==='rightTriangle')return [[minX,minY],[maxX,maxY],[minX,maxY]];
+ if(sh.type==='diamond')return [[cx,minY],[maxX,cy],[cx,maxY],[minX,cy]];
+ if(sh.type==='pentagon')return regularPolyPts(cx,cy,w/2,h/2,5);
+ if(sh.type==='hexagon')return regularPolyPts(cx,cy,w/2,h/2,6,0);
+ if(sh.type==='octagon')return regularPolyPts(cx,cy,w/2,h/2,8,Math.PI/8);
+ if(sh.type==='parallelogram')return [[minX+w*0.2,minY],[maxX,minY],[maxX-w*0.2,maxY],[minX,maxY]];
+ if(sh.type==='trapezoid')return [[minX+w*0.2,minY],[maxX-w*0.2,minY],[maxX,maxY],[minX,maxY]];
+ if(sh.type==='star4')return starPts(cx,cy,w/2,h/2,4,0.38);
+ if(sh.type==='star5')return starPts(cx,cy,w/2,h/2,5,0.42);
+ if(sh.type==='star6')return starPts(cx,cy,w/2,h/2,6,0.5);
+ return null;
+}
+function polyHit(pts,x,y,tol){
+ for(let i=0;i<pts.length;i++){
+  const a=pts[i],b=pts[(i+1)%pts.length];
+  if(inkDistance(x,y,a[0],a[1],b[0],b[1])<=tol)return true;
+ }
+ return false;
+}
+function shapeHit(sh,x,y){
+ const tol=10+(sh.size||3);
+ const minX=Math.min(sh.x1,sh.x2),maxX=Math.max(sh.x1,sh.x2);
+ const minY=Math.min(sh.y1,sh.y2),maxY=Math.max(sh.y1,sh.y2);
+ const w=maxX-minX,h=maxY-minY,cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+ if(['line','dashedLine','arrow','doubleArrow'].includes(sh.type))return inkDistance(x,y,sh.x1,sh.y1,sh.x2,sh.y2)<=tol;
+ if(sh.type==='elbowArrow'){
+  return inkDistance(x,y,sh.x1,sh.y1,sh.x2,sh.y1)<=tol||inkDistance(x,y,sh.x2,sh.y1,sh.x2,sh.y2)<=tol;
+ }
+ if(sh.type==='axes'){
+  return inkDistance(x,y,minX,minY,minX,maxY)<=tol||inkDistance(x,y,minX,maxY,maxX,maxY)<=tol;
+ }
+ if(sh.type==='checkmark'){
+  return inkDistance(x,y,minX,minY+h*0.55,minX+w*0.38,maxY)<=tol||inkDistance(x,y,minX+w*0.38,maxY,maxX,minY)<=tol;
+ }
+ if(sh.type==='cross'){
+  return inkDistance(x,y,minX,minY,maxX,maxY)<=tol||inkDistance(x,y,maxX,minY,minX,maxY)<=tol;
+ }
+ if(sh.type==='plus'){
+  return inkDistance(x,y,cx,minY,cx,maxY)<=tol||inkDistance(x,y,minX,cy,maxX,cy)<=tol;
+ }
+ const poly=shapePolygon(sh);
+ if(poly)return polyHit(poly,x,y,tol);
+ if(sh.type==='ellipse'){
+  const rx=Math.max(4,w/2),ry=Math.max(4,h/2);
+  const norm=Math.hypot((x-cx)/rx,(y-cy)/ry);
+  return Math.abs(norm-1)*Math.min(rx,ry)<=tol;
+ }
+ return x>=minX-tol&&x<=maxX+tol&&y>=minY-tol&&y<=maxY+tol;
+}
+function pointInPolygon(x,y,poly){
+ let inside=false;
+ for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+  const [xi,yi]=poly[i],[xj,yj]=poly[j];
+  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/((yj-yi)||1e-9)+xi))inside=!inside;
+ }
+ return inside;
+}
+function strokeBounds(s){
+ let minX=inkWidth,minY=inkHeight,maxX=0,maxY=0;
+ const pad=Math.max(4,(s.size||2)*(s.tool==='Highlighter'?2:1));
+ for(let i=0;i<s.points.length;i+=3){
+  const x=s.points[i],y=s.points[i+1];
+  if(x<minX)minX=x;if(y<minY)minY=y;if(x>maxX)maxX=x;if(y>maxY)maxY=y;
+ }
+ return {minX:Math.max(0,minX-pad),minY:Math.max(0,minY-pad),maxX:Math.min(inkWidth,maxX+pad),maxY:Math.min(inkHeight,maxY+pad)};
+}
+function shapeBounds(sh){
+ const pad=Math.max(6,sh.size||3);
+ return {
+  minX:Math.max(0,Math.min(sh.x1,sh.x2)-pad),
+  minY:Math.max(0,Math.min(sh.y1,sh.y2)-pad),
+  maxX:Math.min(inkWidth,Math.max(sh.x1,sh.x2)+pad),
+  maxY:Math.min(inkHeight,Math.max(sh.y1,sh.y2)+pad)
+ };
+}
+function textBlockBounds(b){
+ const fs=b.fontSize||20;
+ const lines=String(b.text||'').split('\n');
+ const maxChars=Math.max(4,...lines.map(l=>l.length));
+ const w=Math.min(650,Math.max(90,Math.round(maxChars*fs*0.58)));
+ const h=Math.max(fs*1.4,Math.round(lines.length*fs*1.35));
+ return {minX:b.x,minY:b.y,maxX:Math.min(inkWidth,b.x+w),maxY:Math.min(inkHeight,b.y+h)};
+}
+function cloneSheetData(sheet){
+ return {
+  strokes:JSON.parse(JSON.stringify(sheet.strokes||[])),
+  shapes:JSON.parse(JSON.stringify(sheet.shapes||[])),
+  textBlocks:JSON.parse(JSON.stringify(sheet.textBlocks||[]))
+ };
+}
 
 function createNotebook({main,state,save,esc,heading,notify}){
- let selected='',filter='all',tool='Pen',size=4,color=inkColors[0],undo=[],redo=[],active=null;
+ let selected='',filter='all',tool='Pen',shapeType='rect',shapesMenuOpen=false,size=4,color=inkColors[0];
+ let textStyle={fontFamily:'sans',fontSize:20,bold:false,italic:false,underline:false};
+ let activePageIndex=0,activeText={pageIndex:-1,index:-1},selection=null;
+ let undo=[],redo=[],active=null;
  const unlockedNotes=new Set();
  async function hashNotePassword(id,code){
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('steady.note.lock:'+id+':'+code));
@@ -1289,8 +1489,10 @@ function createNotebook({main,state,save,esc,heading,notify}){
  const kindOf=item=>isTextNote(item)?'text':'handwritten';
  const visiblePages=()=>filter==='all'?pages():pages().filter(item=>kindOf(item)===filter);
  const page=()=>selected?visiblePages().find(item=>item.id===selected)||null:null;
+ const notePages=p=>p?[p,...(Array.isArray(p.pages)?p.pages:[])]:[];
+ const currentSheet=p=>{const list=notePages(p);return list[Math.min(activePageIndex,Math.max(0,list.length-1))]||p;};
  function select(id,focusBody=false){
-  selected=id;undo=[];redo=[];active=null;render();
+  selected=id;activePageIndex=0;activeText={pageIndex:-1,index:-1};selection=null;undo=[];redo=[];active=null;render();
   if(focusBody)main.querySelector('#note-body-input')?.focus();
  }
  function stored(){if(save())return true;notify('Could not save the note. Check the storage message.');return false;}
@@ -1299,10 +1501,23 @@ function createNotebook({main,state,save,esc,heading,notify}){
    const b=main.querySelector('[data-ink="'+name+'"]');if(b)b.disabled=!stack.length;
   }
  }
- function apply(strokes){
-  const p=page(),before=p.strokes;p.strokes=strokes;
-  if(!stored()){p.strokes=before;return;}
-  undo.push(before);if(undo.length>40)undo.shift();redo=[];history();
+ function pushSnapshot(pageIdx,before){
+  undo.push({pageIndex:pageIdx,...before});
+  if(undo.length>40)undo.shift();
+  redo=[];
+  history();
+ }
+ function applySheetChange(pageIdx,mutator){
+  const p=page(),sheets=notePages(p),sheet=sheets[pageIdx];
+  if(!sheet)return false;
+  const before=cloneSheetData(sheet);
+  mutator(sheet);
+  if(!stored()){
+   sheet.strokes=before.strokes;sheet.shapes=before.shapes;sheet.textBlocks=before.textBlocks;
+   return false;
+  }
+  pushSnapshot(pageIdx,before);
+  return true;
  }
  function drawStroke(c,s){
   const pts=s.points;
@@ -1320,67 +1535,678 @@ function createNotebook({main,state,save,esc,heading,notify}){
   }
   c.globalAlpha=1;
  }
- function paint(canvas,strokes){
-  const c=canvas.getContext('2d');c.setTransform(canvas.width/inkWidth,0,0,canvas.height/inkHeight,0,0);
-  c.clearRect(0,0,inkWidth,inkHeight);for(const s of strokes)drawStroke(c,s);
+ function drawShape(c,sh){
+  c.save();
+  c.strokeStyle=sh.color;c.fillStyle=sh.color;
+  c.lineWidth=Math.max(1.5,sh.size||3);c.lineCap='round';c.lineJoin='round';
+  const {x1,y1,x2,y2}=sh;
+  const minX=Math.min(x1,x2),maxX=Math.max(x1,x2),minY=Math.min(y1,y2),maxY=Math.max(y1,y2);
+  const w=maxX-minX,h=maxY-minY,cx=(minX+maxX)/2,cy=(minY+maxY)/2;
+  const drawHead=(tx,ty,angle)=>{
+   const head=Math.max(12,c.lineWidth*3.8);
+   c.beginPath();
+   c.moveTo(tx-head*Math.cos(angle-Math.PI/6),ty-head*Math.sin(angle-Math.PI/6));
+   c.lineTo(tx,ty);
+   c.lineTo(tx-head*Math.cos(angle+Math.PI/6),ty-head*Math.sin(angle+Math.PI/6));
+   c.stroke();
+  };
+  const poly=sh.type!=='rect'&&sh.type!=='roundedRect'?shapePolygon(sh):null;
+  if(poly){
+   c.beginPath();c.moveTo(poly[0][0],poly[0][1]);
+   for(let i=1;i<poly.length;i++)c.lineTo(poly[i][0],poly[i][1]);
+   c.closePath();c.stroke();
+  }else if(sh.type==='line'||sh.type==='dashedLine'){
+   if(sh.type==='dashedLine')c.setLineDash([Math.max(8,c.lineWidth*3),Math.max(6,c.lineWidth*2.2)]);
+   c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+  }else if(sh.type==='arrow'||sh.type==='doubleArrow'){
+   c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+   const angle=Math.atan2(y2-y1,x2-x1);
+   drawHead(x2,y2,angle);
+   if(sh.type==='doubleArrow')drawHead(x1,y1,angle+Math.PI);
+  }else if(sh.type==='curvedArrow'){
+   const mx=(x1+x2)/2,my=Math.min(y1,y2)-Math.max(24,Math.abs(x2-x1)*0.28);
+   c.beginPath();c.moveTo(x1,y1);c.quadraticCurveTo(mx,my,x2,y2);c.stroke();
+   drawHead(x2,y2,Math.atan2(y2-my,x2-mx));
+  }else if(sh.type==='elbowArrow'){
+   c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y1);c.lineTo(x2,y2);c.stroke();
+   drawHead(x2,y2,y2>=y1?Math.PI/2:-Math.PI/2);
+  }else if(sh.type==='rect'){
+   c.strokeRect(minX,minY,w,h);
+  }else if(sh.type==='roundedRect'){
+   const r=Math.min(20,w*0.2,h*0.2);
+   c.beginPath();c.roundRect(minX,minY,w,h,r);c.stroke();
+  }else if(sh.type==='ellipse'){
+   c.beginPath();c.ellipse(cx,cy,Math.max(1,w/2),Math.max(1,h/2),0,0,2*Math.PI);c.stroke();
+  }else if(sh.type==='heart'){
+   c.beginPath();
+   c.moveTo(cx,minY+h*0.3);
+   c.bezierCurveTo(cx-w*0.05,minY,minX,minY,minX,minY+h*0.32);
+   c.bezierCurveTo(minX,minY+h*0.62,cx,minY+h*0.82,cx,maxY);
+   c.bezierCurveTo(cx,minY+h*0.82,maxX,minY+h*0.62,maxX,minY+h*0.32);
+   c.bezierCurveTo(maxX,minY,cx+w*0.05,minY,cx,minY+h*0.3);
+   c.stroke();
+  }else if(sh.type==='cloud'){
+   c.beginPath();
+   c.moveTo(minX+w*0.25,maxY-h*0.18);
+   c.bezierCurveTo(minX,maxY-h*0.18,minX,minY+h*0.42,minX+w*0.22,minY+h*0.42);
+   c.bezierCurveTo(minX+w*0.24,minY+h*0.1,minX+w*0.56,minY+h*0.08,minX+w*0.62,minY+h*0.3);
+   c.bezierCurveTo(minX+w*0.78,minY+h*0.18,maxX,minY+h*0.34,maxX-w*0.04,minY+h*0.56);
+   c.bezierCurveTo(maxX,maxY-h*0.18,maxX-w*0.22,maxY-h*0.18,minX+w*0.25,maxY-h*0.18);
+   c.stroke();
+  }else if(sh.type==='callout'){
+   const bh=h*0.78,r=Math.min(14,w*0.15,bh*0.2);
+   c.beginPath();
+   c.moveTo(minX+r,minY);c.lineTo(maxX-r,minY);c.quadraticCurveTo(maxX,minY,maxX,minY+r);
+   c.lineTo(maxX,minY+bh-r);c.quadraticCurveTo(maxX,minY+bh,maxX-r,minY+bh);
+   c.lineTo(minX+w*0.36,minY+bh);c.lineTo(minX+w*0.18,maxY);c.lineTo(minX+w*0.22,minY+bh);
+   c.lineTo(minX+r,minY+bh);c.quadraticCurveTo(minX,minY+bh,minX,minY+bh-r);
+   c.lineTo(minX,minY+r);c.quadraticCurveTo(minX,minY,minX+r,minY);
+   c.stroke();
+  }else if(sh.type==='cylinder'){
+   const ry=Math.max(4,Math.min(h*0.18,22)),rx=Math.max(1,w/2);
+   c.beginPath();c.ellipse(cx,minY+ry,rx,ry,0,0,2*Math.PI);c.stroke();
+   c.beginPath();c.moveTo(minX,minY+ry);c.lineTo(minX,maxY-ry);
+   c.ellipse(cx,maxY-ry,rx,ry,0,Math.PI,0,true);
+   c.lineTo(maxX,minY+ry);c.stroke();
+  }else if(sh.type==='cube'){
+   const dx=w*0.24,dy=h*0.22;
+   c.strokeRect(minX,minY+dy,w-dx,h-dy);
+   c.strokeRect(minX+dx,minY,w-dx,h-dy);
+   c.beginPath();
+   c.moveTo(minX,minY+dy);c.lineTo(minX+dx,minY);
+   c.moveTo(maxX-dx,minY+dy);c.lineTo(maxX,minY);
+   c.moveTo(maxX-dx,maxY);c.lineTo(maxX,maxY-dy);
+   c.moveTo(minX,maxY);c.lineTo(minX+dx,maxY-dy);
+   c.stroke();
+  }else if(sh.type==='cone'){
+   const ry=Math.max(4,Math.min(h*0.16,20)),rx=Math.max(1,w/2);
+   c.beginPath();c.moveTo(cx,minY);c.lineTo(minX,maxY-ry);c.moveTo(cx,minY);c.lineTo(maxX,maxY-ry);c.stroke();
+   c.beginPath();c.ellipse(cx,maxY-ry,rx,ry,0,0,2*Math.PI);c.stroke();
+  }else if(sh.type==='bracketLeft'||sh.type==='bracketRight'){
+   const s=sh.type==='bracketLeft'?1:-1,bx=sh.type==='bracketLeft'?maxX:minX,ex=sh.type==='bracketLeft'?minX:maxX,mx=(bx+ex)/2;
+   c.beginPath();c.moveTo(bx,minY);
+   c.quadraticCurveTo(mx,minY,mx,minY+h*0.25);c.lineTo(mx,cy-h*0.08);c.lineTo(ex,cy);
+   c.lineTo(mx,cy+h*0.08);c.lineTo(mx,maxY-h*0.25);c.quadraticCurveTo(mx,maxY,bx,maxY);
+   c.stroke();
+  }else if(sh.type==='axes'){
+   c.beginPath();c.moveTo(minX,minY);c.lineTo(minX,maxY);c.lineTo(maxX,maxY);c.stroke();
+   drawHead(minX,minY,-Math.PI/2);drawHead(maxX,maxY,0);
+  }else if(sh.type==='checkmark'){
+   c.beginPath();c.moveTo(minX,minY+h*0.55);c.lineTo(minX+w*0.38,maxY);c.lineTo(maxX,minY);c.stroke();
+  }else if(sh.type==='cross'){
+   c.beginPath();c.moveTo(minX,minY);c.lineTo(maxX,maxY);c.moveTo(maxX,minY);c.lineTo(minX,maxY);c.stroke();
+  }else if(sh.type==='plus'){
+   c.beginPath();c.moveTo(cx,minY);c.lineTo(cx,maxY);c.moveTo(minX,cy);c.lineTo(maxX,cy);c.stroke();
+  }
+  c.restore();
+ }
+ function paintSheet(canvas,strokes=[],shapes=[],shH=inkHeight){
+  const c=canvas.getContext('2d');
+  c.setTransform(canvas.width/inkWidth,0,0,canvas.height/shH,0,0);
+  c.clearRect(0,0,inkWidth,shH);
+  for(const s of strokes)drawStroke(c,s);
+  for(const sh of shapes)drawShape(c,sh);
+ }
+ function drawOverlayBox(overlay,bounds,dx=0,dy=0){
+  const c=overlay.getContext('2d');
+  c.save();
+  c.strokeStyle='#235b9e';c.fillStyle='rgba(35,91,158,0.08)';c.lineWidth=2;c.setLineDash([8,6]);
+  const x=bounds.minX+dx,y=bounds.minY+dy,w=bounds.maxX-bounds.minX,h=bounds.maxY-bounds.minY;
+  c.fillRect(x,y,w,h);c.strokeRect(x,y,w,h);
+  c.setLineDash([]);c.fillStyle='#ffffff';
+  for(const [cx,cy] of [[x,y],[x+w,y],[x+w,y+h],[x,y+h]]){
+   c.beginPath();c.arc(cx,cy,6,0,2*Math.PI);c.fill();c.stroke();
+  }
+  c.restore();
+ }
+ function hitSelectionHandle(bounds,x,y){
+  if(!bounds)return null;
+  const corners=[['nw',bounds.minX,bounds.minY],['ne',bounds.maxX,bounds.minY],['se',bounds.maxX,bounds.maxY],['sw',bounds.minX,bounds.maxY]];
+  for(const [name,cx,cy] of corners){
+   if(Math.hypot(x-cx,y-cy)<=18)return name;
+  }
+  return null;
+ }
+ function computeResizedBounds(orig,handle,x,y,keepAspect=false,shH=inkHeight){
+  const minSize=24;
+  const ax=handle.includes('w')?orig.maxX:orig.minX;
+  const ay=handle.includes('n')?orig.maxY:orig.minY;
+  let tx=Math.max(0,Math.min(inkWidth,x));
+  let ty=Math.max(0,Math.min(shH,y));
+  if(handle.includes('w'))tx=Math.min(tx,ax-minSize);else tx=Math.max(tx,ax+minSize);
+  if(handle.includes('n'))ty=Math.min(ty,ay-minSize);else ty=Math.max(ty,ay+minSize);
+  if(keepAspect){
+   const ow=Math.max(1,orig.maxX-orig.minX),oh=Math.max(1,orig.maxY-orig.minY);
+   const s=Math.max(Math.abs(tx-ax)/ow,Math.abs(ty-ay)/oh);
+   tx=Math.max(0,Math.min(inkWidth,Math.round(ax+(handle.includes('w')?-1:1)*ow*s)));
+   ty=Math.max(0,Math.min(shH,Math.round(ay+(handle.includes('n')?-1:1)*oh*s)));
+  }
+  return {
+   minX:Math.round(Math.min(ax,tx)),
+   minY:Math.round(Math.min(ay,ty)),
+   maxX:Math.round(Math.max(ax,tx)),
+   maxY:Math.round(Math.max(ay,ty))
+  };
+ }
+ function scalePoint(px,py,orig,next,shH=inkHeight){
+  const ow=Math.max(1,orig.maxX-orig.minX),oh=Math.max(1,orig.maxY-orig.minY);
+  const nw=next.maxX-next.minX,nh=next.maxY-next.minY;
+  return [
+   Math.round(Math.max(0,Math.min(inkWidth,next.minX+((px-orig.minX)/ow)*nw))),
+   Math.round(Math.max(0,Math.min(shH,next.minY+((py-orig.minY)/oh)*nh)))
+  ];
+ }
+ function computeSelectionBounds(sheet,sel){
+  const shH=sheetHeight(sheet);
+  let minX=inkWidth,minY=shH,maxX=0,maxY=0,any=false;
+  const expand=b=>{any=true;if(b.minX<minX)minX=b.minX;if(b.minY<minY)minY=b.minY;if(b.maxX>maxX)maxX=b.maxX;if(b.maxY>maxY)maxY=b.maxY;};
+  for(const idx of sel.strokes)if(sheet.strokes[idx])expand(strokeBounds(sheet.strokes[idx]));
+  for(const idx of sel.shapes)if(sheet.shapes?.[idx])expand(shapeBounds(sheet.shapes[idx]));
+  for(const idx of sel.textBlocks)if(sheet.textBlocks?.[idx])expand(textBlockBounds(sheet.textBlocks[idx]));
+  return any?{minX:Math.max(0,minX-8),minY:Math.max(0,minY-8),maxX:Math.min(inkWidth,maxX+8),maxY:Math.min(shH,maxY+8)}:null;
+ }
+ function redrawAllPages(){
+  const p=page();if(!p||isTextNote(p))return;
+  const sheets=notePages(p),papers=main.querySelectorAll('.ink-paper');
+  papers.forEach((paperEl,idx)=>{
+   const sheet=sheets[idx];if(!sheet)return;
+   const shH=sheetHeight(sheet);
+   const canvas=paperEl.querySelector('canvas:not(.ink-overlay)'),overlay=paperEl.querySelector('.ink-overlay');
+   if(!canvas||!overlay)return;
+   paintSheet(canvas,sheet.strokes||[],sheet.shapes||[],shH);
+   paintSheet(overlay,[],[],shH);
+   if(selection&&selection.pageIndex===idx&&selection.bounds)drawOverlayBox(overlay,selection.bounds);
+  });
  }
  function editor(p){
-  const canvas=main.querySelector('canvas'),overlay=main.querySelector('.ink-overlay');
-  if(!canvas||!overlay)return;
-  const redraw=()=>{paint(canvas,p.strokes);paint(overlay,[]);};
-  const position=e=>{
-   const box=overlay.getBoundingClientRect();
-   return [Math.round(Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))*inkWidth),
-    Math.round(Math.max(0,Math.min(1,(e.clientY-box.top)/box.height))*inkHeight),
-    e.pointerType==='pen'?Math.round(100*e.pressure):50];
-  };
-  let frame=0;
-  function preview(){
-   if(frame)return;
-   frame=requestAnimationFrame(()=>{frame=0;if(!active||active.canvas!==overlay)return;
-    if(active.erase)paint(canvas,active.remaining);else paint(overlay,[active.stroke]);
-   });
-  }
-  function sample(e){
-   const [x,y,pressure]=position(e);
-   if(active.erase){active.remaining=active.remaining.filter(s=>!inkHit(s,x,y));return;}
-   const points=active.stroke.points,i=points.length;
-   if(i&&points[i-3]===x&&points[i-2]===y)return;
-   points.push(x,y,pressure);
-  }
-  overlay.onpointerdown=e=>{
-   if(tool==='Text'&&e.button===0){const [x,y]=position(e);addText(x,y);return;}
-   if(!size&&tool!=='Eraser'&&e.button!==5)return;
-   if(active||(e.button!==0&&e.button!==5))return;
-   e.preventDefault();overlay.setPointerCapture(e.pointerId);
-   active={canvas:overlay,id:e.pointerId,erase:tool==='Eraser'||e.button===5,remaining:p.strokes,
-    stroke:{tool,color,size,points:[]}};
-   sample(e);preview();
-  };
-  overlay.onpointermove=e=>{
-   if(!active||active.id!==e.pointerId)return;
-   const batch=e.getCoalescedEvents?.();for(const point of batch?.length?batch:[e])sample(point);preview();
-  };
-  function end(e){
-   if(!active||active.id!==e.pointerId)return;
-   if(e.type==='pointerup')sample(e);
-   const a=active;active=null;
-   if(e.type!=='pointercancel'){
-    if(!a.erase)apply([...p.strokes,a.stroke]);else if(a.remaining.length!==p.strokes.length)apply(a.remaining);
+  const sheets=notePages(p);
+  const paperEls=main.querySelectorAll('.ink-paper');
+  if(!paperEls.length)return;
+  paperEls.forEach((paperEl,pageIdx)=>{
+   const sheet=sheets[pageIdx];if(!sheet)return;
+   const shH=sheetHeight(sheet);
+   const canvas=paperEl.querySelector('canvas:not(.ink-overlay)'),overlay=paperEl.querySelector('.ink-overlay');
+   if(!canvas||!overlay)return;
+   const redraw=()=>{
+    paintSheet(canvas,sheet.strokes||[],sheet.shapes||[],shH);
+    paintSheet(overlay,[],[],shH);
+    if(selection&&selection.pageIndex===pageIdx&&selection.bounds)drawOverlayBox(overlay,selection.bounds);
+   };
+   const position=e=>{
+    const box=overlay.getBoundingClientRect();
+    return [Math.round(Math.max(0,Math.min(1,(e.clientX-box.left)/box.width))*inkWidth),
+     Math.round(Math.max(0,Math.min(1,(e.clientY-box.top)/box.height))*shH),
+     e.pointerType==='pen'?Math.round(100*e.pressure):50];
+   };
+   let frame=0;
+   function preview(){
+    if(frame)return;
+    frame=requestAnimationFrame(()=>{
+     frame=0;if(!active||active.canvas!==overlay)return;
+     if(active.mode==='erase'){
+      paintSheet(canvas,active.remainingStrokes,active.remainingShapes,shH);
+     }else if(active.mode==='draw'){
+      paintSheet(overlay,[active.stroke],[],shH);
+     }else if(active.mode==='shape'){
+      paintSheet(overlay,[],[active.shape],shH);
+     }else if(active.mode==='lasso'){
+      paintSheet(overlay,[],[],shH);
+      const c=overlay.getContext('2d'),pts=active.lasso;
+      if(pts.length>1){
+       c.save();c.strokeStyle='#235b9e';c.fillStyle='rgba(35,91,158,0.12)';c.lineWidth=2.5;c.setLineDash([8,6]);
+       c.beginPath();c.moveTo(pts[0][0],pts[0][1]);
+       for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);
+       c.closePath();c.fill();c.stroke();c.restore();
+      }
+     }else if(active.mode==='move'){
+      const sel=selection,{dx,dy}=active;
+      const staticStrokes=(sheet.strokes||[]).filter((_,i)=>!sel.strokes.has(i));
+      const staticShapes=(sheet.shapes||[]).filter((_,i)=>!sel.shapes.has(i));
+      paintSheet(canvas,staticStrokes,staticShapes,shH);
+      const movedStrokes=(sheet.strokes||[]).filter((_,i)=>sel.strokes.has(i)).map(s=>({
+       ...s,points:s.points.map((v,k)=>k%3===0?v+dx:k%3===1?v+dy:v)
+      }));
+      const movedShapes=(sheet.shapes||[]).filter((_,i)=>sel.shapes.has(i)).map(sh=>({
+       ...sh,x1:sh.x1+dx,y1:sh.y1+dy,x2:sh.x2+dx,y2:sh.y2+dy
+      }));
+      paintSheet(overlay,movedStrokes,movedShapes,shH);
+      drawOverlayBox(overlay,sel.bounds,dx,dy);
+      paperEl.querySelectorAll('[data-ink-text]').forEach(el=>{
+       const idx=Number(el.dataset.inkText);
+       if(sel.textBlocks.has(idx)){
+        const b=sheet.textBlocks[idx];
+        el.style.left=((b.x+dx)/10)+'%';
+        el.style.top=((b.y+dy)/(shH/100))+'%';
+       }
+      });
+     }else if(active.mode==='resize'){
+      const sel=selection,{orig,next}=active;
+      const ow=Math.max(1,orig.maxX-orig.minX),oh=Math.max(1,orig.maxY-orig.minY);
+      const scaleAvg=(((next.maxX-next.minX)/ow)+((next.maxY-next.minY)/oh))/2;
+      const staticStrokes=(sheet.strokes||[]).filter((_,i)=>!sel.strokes.has(i));
+      const staticShapes=(sheet.shapes||[]).filter((_,i)=>!sel.shapes.has(i));
+      paintSheet(canvas,staticStrokes,staticShapes,shH);
+      const resizedStrokes=(sheet.strokes||[]).filter((_,i)=>sel.strokes.has(i)).map(s=>({
+       ...s,
+       points:s.points.map((v,k)=>{
+        if(k%3===2)return v;
+        if(k%3===0)return scalePoint(v,s.points[k+1],orig,next,shH)[0];
+        return scalePoint(s.points[k-1],v,orig,next,shH)[1];
+       })
+      }));
+      const resizedShapes=(sheet.shapes||[]).filter((_,i)=>sel.shapes.has(i)).map(sh=>{
+       const [nx1,ny1]=scalePoint(sh.x1,sh.y1,orig,next,shH);
+       const [nx2,ny2]=scalePoint(sh.x2,sh.y2,orig,next,shH);
+       return {...sh,x1:nx1,y1:ny1,x2:nx2,y2:ny2};
+      });
+      paintSheet(overlay,resizedStrokes,resizedShapes,shH);
+      drawOverlayBox(overlay,next);
+      paperEl.querySelectorAll('[data-ink-text]').forEach(el=>{
+       const idx=Number(el.dataset.inkText);
+       if(sel.textBlocks.has(idx)){
+        const b=sheet.textBlocks[idx];
+        const [nx,ny]=scalePoint(b.x,b.y,orig,next,shH);
+        const nfs=Math.round(Math.max(10,Math.min(72,(b.fontSize||20)*scaleAvg)));
+        el.style.left=(nx/10)+'%';
+        el.style.top=(ny/(shH/100))+'%';
+        el.style.fontSize=(nfs/10)+'cqw';
+       }
+      });
+     }
+    });
+   }
+   function sample(e){
+    const [x,y,pressure]=position(e);
+    if(active.mode==='erase'){
+     active.remainingStrokes=active.remainingStrokes.filter(s=>!inkHit(s,x,y));
+     active.remainingShapes=active.remainingShapes.filter(sh=>!shapeHit(sh,x,y));
+     return;
+    }
+    if(active.mode==='shape'){
+     let tx=x,ty=y;
+     if(e.shiftKey){
+      const dx=x-active.shape.x1,dy=y-active.shape.y1;
+      if(['rect','roundedRect','ellipse','triangle','rightTriangle','diamond','pentagon','hexagon','octagon','star4','star5','star6'].includes(active.shape.type)){
+       const side=Math.max(Math.abs(dx),Math.abs(dy));
+       tx=Math.max(0,Math.min(inkWidth,active.shape.x1+(dx<0?-side:side)));
+       ty=Math.max(0,Math.min(shH,active.shape.y1+(dy<0?-side:side)));
+      }else{
+       const angle=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*(Math.PI/4),dist=Math.hypot(dx,dy);
+       tx=Math.max(0,Math.min(inkWidth,Math.round(active.shape.x1+Math.cos(angle)*dist)));
+       ty=Math.max(0,Math.min(shH,Math.round(active.shape.y1+Math.sin(angle)*dist)));
+      }
+     }
+     active.shape.x2=tx;active.shape.y2=ty;return;
+    }
+    if(active.mode==='lasso'){
+     const last=active.lasso[active.lasso.length-1];
+     if(!last||Math.hypot(x-last[0],y-last[1])>=5)active.lasso.push([x,y]);
+     return;
+    }
+    if(active.mode==='move'){
+     const b=selection.bounds;
+     active.dx=Math.round(Math.max(-b.minX,Math.min(inkWidth-b.maxX,x-active.startX)));
+     active.dy=Math.round(Math.max(-b.minY,Math.min(shH-b.maxY,y-active.startY)));
+     return;
+    }
+    if(active.mode==='resize'){
+     active.next=computeResizedBounds(active.orig,active.handle,x,y,e.shiftKey,shH);
+     return;
+    }
+    const points=active.stroke.points,i=points.length;
+    if(i&&points[i-3]===x&&points[i-2]===y)return;
+    points.push(x,y,pressure);
+   }
+   overlay.onpointerdown=e=>{
+    activePageIndex=pageIdx;
+    if(tool==='Text'&&e.button===0){const [x,y]=position(e);addText(pageIdx,x,y);return;}
+    if(active||(e.button!==0&&e.button!==5))return;
+    const [x,y]=position(e);
+    const isEraser=tool==='Eraser'||e.button===5;
+    if((tool==='Select'||tool==='Shapes')&&!isEraser){
+     if(selection&&selection.pageIndex===pageIdx&&selection.bounds){
+      const handle=hitSelectionHandle(selection.bounds,x,y);
+      if(handle){
+       e.preventDefault();overlay.setPointerCapture(e.pointerId);
+       active={mode:'resize',pageIndex:pageIdx,canvas:overlay,id:e.pointerId,handle,orig:{...selection.bounds},next:{...selection.bounds}};
+       preview();return;
+      }
+      if(x>=selection.bounds.minX-12&&x<=selection.bounds.maxX+12&&
+         y>=selection.bounds.minY-12&&y<=selection.bounds.maxY+12){
+       e.preventDefault();overlay.setPointerCapture(e.pointerId);
+       active={mode:'move',pageIndex:pageIdx,canvas:overlay,id:e.pointerId,startX:x,startY:y,dx:0,dy:0};
+       preview();return;
+      }
+     }
+     if(tool==='Select'){
+      selection=null;
+      e.preventDefault();overlay.setPointerCapture(e.pointerId);
+      active={mode:'lasso',pageIndex:pageIdx,canvas:overlay,id:e.pointerId,lasso:[[x,y]]};
+      preview();return;
+     }
+    }
+    if(!size&&!isEraser)return;
+    e.preventDefault();overlay.setPointerCapture(e.pointerId);
+    if(isEraser){
+     active={mode:'erase',pageIndex:pageIdx,canvas:overlay,id:e.pointerId,
+      remainingStrokes:sheet.strokes||[],remainingShapes:sheet.shapes||[]};
+     sample(e);preview();return;
+    }
+    if(tool==='Shapes'){
+     selection=null;
+     active={mode:'shape',pageIndex:pageIdx,canvas:overlay,id:e.pointerId,
+      shape:{type:shapeType,color,size:Math.max(1,size),x1:x,y1:y,x2:x,y2:y}};
+     preview();return;
+    }
+    active={mode:'draw',pageIndex:pageIdx,canvas:overlay,id:e.pointerId,
+     stroke:{tool,color,size,points:[]}};
+    sample(e);preview();
+   };
+   overlay.onpointermove=e=>{
+    if(!active){
+     if((tool==='Select'||tool==='Shapes')&&selection&&selection.pageIndex===pageIdx&&selection.bounds){
+      const [x,y]=position(e),h=hitSelectionHandle(selection.bounds,x,y);
+      if(h)overlay.style.cursor=(h==='nw'||h==='se')?'nwse-resize':'nesw-resize';
+      else if(x>=selection.bounds.minX-12&&x<=selection.bounds.maxX+12&&y>=selection.bounds.minY-12&&y<=selection.bounds.maxY+12)overlay.style.cursor='move';
+      else overlay.style.cursor='';
+     }else if(overlay.style.cursor)overlay.style.cursor='';
+     return;
+    }
+    if(active.id!==e.pointerId)return;
+    const batch=e.getCoalescedEvents?.();
+    for(const point of batch?.length?batch:[e])sample(point);
+    preview();
+   };
+   function end(e){
+    if(!active||active.id!==e.pointerId)return;
+    if(e.type==='pointerup')sample(e);
+    const a=active;active=null;
+    if(e.type!=='pointercancel'){
+     if(a.mode==='draw'){
+      applySheetChange(pageIdx,sh=>{sh.strokes=[...(sh.strokes||[]),a.stroke];});
+     }else if(a.mode==='shape'){
+      if(Math.hypot(a.shape.x2-a.shape.x1,a.shape.y2-a.shape.y1)>=6){
+       let newIdx=-1;
+       applySheetChange(pageIdx,sh=>{
+        const nextShapes=[...(sh.shapes||[]),a.shape];
+        sh.shapes=nextShapes;
+        newIdx=nextShapes.length-1;
+       });
+       if(newIdx>=0){
+        const sel={pageIndex:pageIdx,strokes:new Set(),shapes:new Set([newIdx]),textBlocks:new Set(),bounds:null};
+        sel.bounds=computeSelectionBounds(sheet,sel);
+        selection=sel.bounds?sel:null;
+        render();return;
+       }
+      }else{
+       const cx=a.shape.x1,cy=a.shape.y1,shapesList=sheet.shapes||[];
+       let hitIdx=-1;
+       for(let i=shapesList.length-1;i>=0;i--){
+        const sh=shapesList[i],b=shapeBounds(sh);
+        if(shapeHit(sh,cx,cy)||(cx>=b.minX&&cx<=b.maxX&&cy>=b.minY&&cy<=b.maxY)){hitIdx=i;break;}
+       }
+       if(hitIdx>=0){
+        const sel={pageIndex:pageIdx,strokes:new Set(),shapes:new Set([hitIdx]),textBlocks:new Set(),bounds:null};
+        sel.bounds=computeSelectionBounds(sheet,sel);
+        selection=sel.bounds?sel:null;
+       }else{
+        selection=null;
+       }
+       render();return;
+      }
+     }else if(a.mode==='erase'){
+      if(a.remainingStrokes.length!==(sheet.strokes||[]).length||a.remainingShapes.length!==(sheet.shapes||[]).length){
+       applySheetChange(pageIdx,sh=>{sh.strokes=a.remainingStrokes;sh.shapes=a.remainingShapes;});
+      }
+     }else if(a.mode==='lasso'){
+      selectByLasso(pageIdx,a.lasso);
+      render();return;
+     }else if(a.mode==='move'){
+      if(a.dx||a.dy){
+       const sel=selection;
+       applySheetChange(pageIdx,sh=>{
+        for(const idx of sel.strokes){
+         const s=sh.strokes[idx];if(!s)continue;
+         for(let i=0;i<s.points.length;i+=3){
+          s.points[i]=Math.max(0,Math.min(inkWidth,s.points[i]+a.dx));
+          s.points[i+1]=Math.max(0,Math.min(shH,s.points[i+1]+a.dy));
+         }
+        }
+        for(const idx of sel.shapes){
+         const sp=sh.shapes?.[idx];if(!sp)continue;
+         sp.x1=Math.max(0,Math.min(inkWidth,sp.x1+a.dx));sp.y1=Math.max(0,Math.min(shH,sp.y1+a.dy));
+         sp.x2=Math.max(0,Math.min(inkWidth,sp.x2+a.dx));sp.y2=Math.max(0,Math.min(shH,sp.y2+a.dy));
+        }
+        for(const idx of sel.textBlocks){
+         const tb=sh.textBlocks?.[idx];if(!tb)continue;
+         tb.x=Math.max(0,Math.min(950,tb.x+a.dx));tb.y=Math.max(0,Math.min(Math.max(1240,shH-40),tb.y+a.dy));
+        }
+       });
+       selection.bounds=computeSelectionBounds(sheet,selection);
+       render();return;
+      }
+     }else if(a.mode==='resize'){
+      const {orig,next}=a;
+      if(orig.minX!==next.minX||orig.minY!==next.minY||orig.maxX!==next.maxX||orig.maxY!==next.maxY){
+       const sel=selection;
+       const ow=Math.max(1,orig.maxX-orig.minX),oh=Math.max(1,orig.maxY-orig.minY);
+       const scaleAvg=(((next.maxX-next.minX)/ow)+((next.maxY-next.minY)/oh))/2;
+       applySheetChange(pageIdx,sh=>{
+        for(const idx of sel.strokes){
+         const s=sh.strokes[idx];if(!s)continue;
+         for(let i=0;i<s.points.length;i+=3){
+          const [nx,ny]=scalePoint(s.points[i],s.points[i+1],orig,next,shH);
+          s.points[i]=nx;s.points[i+1]=ny;
+         }
+        }
+        for(const idx of sel.shapes){
+         const sp=sh.shapes?.[idx];if(!sp)continue;
+         const [nx1,ny1]=scalePoint(sp.x1,sp.y1,orig,next,shH);
+         const [nx2,ny2]=scalePoint(sp.x2,sp.y2,orig,next,shH);
+         sp.x1=nx1;sp.y1=ny1;sp.x2=nx2;sp.y2=ny2;
+        }
+        for(const idx of sel.textBlocks){
+         const tb=sh.textBlocks?.[idx];if(!tb)continue;
+         const [nx,ny]=scalePoint(tb.x,tb.y,orig,next,shH);
+         tb.x=Math.min(950,nx);tb.y=Math.min(Math.max(1240,shH-40),ny);
+         tb.fontSize=Math.round(Math.max(10,Math.min(72,(tb.fontSize||20)*scaleAvg)));
+        }
+       });
+       selection.bounds=computeSelectionBounds(sheet,selection);
+       render();return;
+      }
+     }
+    }
+    redraw();
+   }
+   overlay.onpointerup=overlay.onlostpointercapture=overlay.onpointercancel=end;
+   const resizeBar=paperEl.parentElement?.querySelector(`[data-ink-page-resize="${pageIdx}"]`);
+   if(resizeBar){
+    let rState=null;
+    resizeBar.onpointerdown=e=>{
+     if(e.button!==0)return;
+     e.preventDefault();resizeBar.setPointerCapture(e.pointerId);
+     rState={id:e.pointerId,startY:e.clientY,startH:shH,pxPerUnit:paperEl.getBoundingClientRect().width/inkWidth,nextH:shH};
+    };
+    resizeBar.onpointermove=e=>{
+     if(!rState||rState.id!==e.pointerId)return;
+     const dyUnits=(e.clientY-rState.startY)/(rState.pxPerUnit||1);
+     const minUsed=Math.max(minSheetHeight,...(sheet.strokes||[]).flatMap(s=>s.points.filter((_,k)=>k%3===1)),...(sheet.shapes||[]).flatMap(sh=>[sh.y1,sh.y2]),...(sheet.textBlocks||[]).map(b=>b.y+40));
+     rState.nextH=Math.round(Math.max(minUsed,Math.min(maxSheetHeight,rState.startH+dyUnits)));
+     paperEl.style.aspectRatio=`1000 / ${rState.nextH}`;
+    };
+    const endResize=e=>{
+     if(!rState||rState.id!==e.pointerId)return;
+     const finalH=rState.nextH;rState=null;
+     if(e.type!=='pointercancel'&&finalH!==shH){
+      const prev=sheet.height;
+      if(finalH===inkHeight)delete sheet.height;else sheet.height=finalH;
+      if(!stored()){if(prev!==undefined)sheet.height=prev;else delete sheet.height;}
+      render();
+     }
+    };
+    resizeBar.onpointerup=resizeBar.onlostpointercapture=resizeBar.onpointercancel=endResize;
+    resizeBar.ondblclick=()=>{
+     const minUsed=Math.max(minSheetHeight,...(sheet.strokes||[]).flatMap(s=>s.points.filter((_,k)=>k%3===1)),...(sheet.shapes||[]).flatMap(sh=>[sh.y1,sh.y2]),...(sheet.textBlocks||[]).map(b=>b.y+40));
+     if(minUsed<=inkHeight&&sheet.height!==undefined){
+      const prev=sheet.height;delete sheet.height;
+      if(!stored())sheet.height=prev;else render();
+     }
+    };
    }
    redraw();
-  }
-  overlay.onpointerup=overlay.onlostpointercapture=overlay.onpointercancel=end;
-  redraw();history();
+  });
+  history();
  }
- function addText(x,y){
-  const p=page(),blocks=p.textBlocks??=[];
-  blocks.push({x:Math.min(x,800),y:Math.min(y,1240),text:'',color});
+ function selectByLasso(pageIdx,poly){
+  const p=page(),sheet=notePages(p)[pageIdx];
+  if(!sheet){selection=null;return;}
+  const xs=poly.map(pt=>pt[0]),ys=poly.map(pt=>pt[1]);
+  const span=Math.hypot(Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys));
+  const sel={pageIndex:pageIdx,strokes:new Set(),shapes:new Set(),textBlocks:new Set(),bounds:null};
+  if(poly.length<3||span<14){
+   const [x,y]=poly[0]||[0,0];
+   (sheet.textBlocks||[]).forEach((b,i)=>{
+    const bb=textBlockBounds(b);
+    if(x>=bb.minX&&x<=bb.maxX&&y>=bb.minY&&y<=bb.maxY)sel.textBlocks.add(i);
+   });
+   if(!sel.textBlocks.size){
+    for(let i=(sheet.shapes||[]).length-1;i>=0;i--){
+     if(shapeHit(sheet.shapes[i],x,y)){sel.shapes.add(i);break;}
+    }
+   }
+   if(!sel.textBlocks.size&&!sel.shapes.size){
+    for(let i=(sheet.strokes||[]).length-1;i>=0;i--){
+     if(inkHit(sheet.strokes[i],x,y)){sel.strokes.add(i);break;}
+    }
+   }
+  }else{
+   (sheet.strokes||[]).forEach((s,i)=>{
+    for(let k=0;k<s.points.length;k+=3){
+     if(pointInPolygon(s.points[k],s.points[k+1],poly)){sel.strokes.add(i);break;}
+    }
+   });
+   (sheet.shapes||[]).forEach((sh,i)=>{
+    const cx=(sh.x1+sh.x2)/2,cy=(sh.y1+sh.y2)/2;
+    const pts=[[cx,cy],[sh.x1,sh.y1],[sh.x2,sh.y2],[sh.x1,sh.y2],[sh.x2,sh.y1]];
+    if(pts.some(([px,py])=>pointInPolygon(px,py,poly)))sel.shapes.add(i);
+   });
+   (sheet.textBlocks||[]).forEach((b,i)=>{
+    const bb=textBlockBounds(b);
+    const cx=(bb.minX+bb.maxX)/2,cy=(bb.minY+bb.maxY)/2;
+    if(pointInPolygon(cx,cy,poly)||pointInPolygon(b.x,b.y,poly))sel.textBlocks.add(i);
+   });
+  }
+  const bounds=computeSelectionBounds(sheet,sel);
+  selection=bounds?{...sel,bounds}:null;
+ }
+ function moveSelectionBy(dx,dy){
+  if(!selection)return;
+  const p=page(),sheet=notePages(p)[selection.pageIndex];
+  if(!sheet||!selection.bounds)return;
+  const b=selection.bounds,shH=sheetHeight(sheet);
+  const cdx=Math.max(-b.minX,Math.min(inkWidth-b.maxX,dx));
+  const cdy=Math.max(-b.minY,Math.min(shH-b.maxY,dy));
+  if(!cdx&&!cdy)return;
+  applySheetChange(selection.pageIndex,sh=>{
+   for(const idx of selection.strokes){
+    const s=sh.strokes[idx];if(!s)continue;
+    for(let i=0;i<s.points.length;i+=3){
+     s.points[i]=Math.max(0,Math.min(inkWidth,s.points[i]+cdx));
+     s.points[i+1]=Math.max(0,Math.min(shH,s.points[i+1]+cdy));
+    }
+   }
+   for(const idx of selection.shapes){
+    const sp=sh.shapes?.[idx];if(!sp)continue;
+    sp.x1=Math.max(0,Math.min(inkWidth,sp.x1+cdx));sp.y1=Math.max(0,Math.min(shH,sp.y1+cdy));
+    sp.x2=Math.max(0,Math.min(inkWidth,sp.x2+cdx));sp.y2=Math.max(0,Math.min(shH,sp.y2+cdy));
+   }
+   for(const idx of selection.textBlocks){
+    const tb=sh.textBlocks?.[idx];if(!tb)continue;
+    tb.x=Math.max(0,Math.min(950,tb.x+cdx));tb.y=Math.max(0,Math.min(Math.max(1240,shH-40),tb.y+cdy));
+   }
+  });
+  selection.bounds=computeSelectionBounds(sheet,selection);
   render();
-  main.querySelectorAll('[data-ink-text]')[blocks.length-1].focus();
+ }
+ function deleteSelection(){
+  if(!selection)return;
+  const pageIdx=selection.pageIndex,sel=selection;
+  applySheetChange(pageIdx,sh=>{
+   sh.strokes=(sh.strokes||[]).filter((_,i)=>!sel.strokes.has(i));
+   sh.shapes=(sh.shapes||[]).filter((_,i)=>!sel.shapes.has(i));
+   sh.textBlocks=(sh.textBlocks||[]).filter((_,i)=>!sel.textBlocks.has(i));
+  });
+  selection=null;
+  render();
+ }
+ function addText(pageIdx,x,y){
+  const p=page(),sheet=notePages(p)[pageIdx];if(!sheet)return;
+  const blocks=sheet.textBlocks??=[],shH=sheetHeight(sheet);
+  blocks.push({x:Math.min(x,920),y:Math.min(y,Math.max(1240,shH-40)),text:'',color,...textStyle});
+  activePageIndex=pageIdx;
+  activeText={pageIndex:pageIdx,index:blocks.length-1};
+  render();
+  const fields=main.querySelectorAll(`.ink-paper[data-ink-page="${pageIdx}"] [data-ink-text]`);
+  fields[blocks.length-1]?.focus();
+ }
+ function addBlankPage(){
+  const p=page();if(!p||isTextNote(p))return;
+  const sheets=notePages(p),last=sheets[sheets.length-1];
+  const next={paper:last.paper||'Blank',background:last.background||'#fffdf6',strokes:[],textBlocks:[],shapes:[]};
+  if(!Array.isArray(p.pages))p.pages=[];
+  p.pages.push(next);
+  if(!stored()){p.pages.pop();if(!p.pages.length)delete p.pages;return;}
+  activePageIndex=p.pages.length;
+  selection=null;
+  render();
+  const papers=main.querySelectorAll('.ink-paper');
+  papers[activePageIndex]?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
+ function removeExtraPage(pageIdx){
+  const p=page();if(!p||isTextNote(p)||!Array.isArray(p.pages)||pageIdx<1)return;
+  const removed=p.pages.splice(pageIdx-1,1)[0];
+  if(!p.pages.length)delete p.pages;
+  if(!stored()){
+   if(!Array.isArray(p.pages))p.pages=[];
+   p.pages.splice(pageIdx-1,0,removed);
+   return;
+  }
+  if(activePageIndex>=notePages(p).length)activePageIndex=Math.max(0,notePages(p).length-1);
+  if(selection&&selection.pageIndex===pageIdx)selection=null;
+  undo=[];redo=[];
+  render();
+  notify('Page removed.');
  }
  function fitText(input){
   input.style.height='auto';input.style.height=input.scrollHeight+2+'px';
+ }
+ function styleForBlock(b,shH=inkHeight){
+  const ff=textFonts[b.fontFamily||'sans']||textFonts.sans;
+  const fs=b.fontSize||20,pct=shH/100;
+  return `left:${b.x/10}%;top:${b.y/pct}%;width:${Math.min(65,100-b.x/10)}%;color:${b.color};max-height:${100-b.y/pct}%;font-family:${ff};font-size:${fs/10}cqw;font-weight:${b.bold?'700':'400'};font-style:${b.italic?'italic':'normal'};text-decoration:${b.underline?'underline':'none'}`;
+ }
+ function syncActiveTextStyle(patch){
+  Object.assign(textStyle,patch);
+  const p=page();if(!p||isTextNote(p))return;
+  const sheets=notePages(p);
+  let changed=false;
+  if(activeText.pageIndex>=0&&activeText.index>=0){
+   const sheet=sheets[activeText.pageIndex],b=sheet?.textBlocks?.[activeText.index];
+   if(b){
+    Object.assign(b,patch);changed=true;
+    const el=main.querySelector(`.ink-paper[data-ink-page="${activeText.pageIndex}"] [data-ink-text="${activeText.index}"]`);
+    if(el){el.setAttribute('style',styleForBlock(b,sheetHeight(sheet)));fitText(el);}
+   }
+  }else if(selection&&selection.textBlocks.size){
+   const sheet=sheets[selection.pageIndex];
+   for(const idx of selection.textBlocks){
+    const b=sheet?.textBlocks?.[idx];
+    if(b){Object.assign(b,patch);changed=true;}
+   }
+   if(changed){stored();render();return;}
+  }
+  if(changed)stored();
  }
  function fullTextOf(p){
   if(!p)return '';
@@ -1425,17 +2251,85 @@ function createNotebook({main,state,save,esc,heading,notify}){
   const all=pages(),shown=visiblePages(),p=page();
   const textCount=all.filter(n=>kindOf(n)==='text').length;
   const inkCount=all.length-textCount;
-  const button=label=>`<button type="button" class="btn" data-ink="${label}" ${['Pen','Highlighter','Eraser','Text'].includes(label)?'aria-pressed="'+(label===tool)+'"':''}>${label}</button>`;
-  const undoIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';
-  const redoIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>';
-  const trashIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>';
+  const mainTools=['Pen','Highlighter','Eraser','Text','Shapes','Select'];
+  const svg=(body,sw=2)=>`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+  const toolIcons={
+   Pen:svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+   Highlighter:svg('<path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/>'),
+   Eraser:svg('<path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/>'),
+   Text:svg('<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/>'),
+   Shapes:svg('<rect x="3" y="11" width="9" height="9" rx="1.5"/><circle cx="16" cy="8" r="4.5"/>'),
+   Select:svg('<path d="M7 5a7 4.5 0 1 0 10 0" stroke-dasharray="3 2.5"/><path d="M4 11c0 4 3.5 7 8 7s8-3 8-7c0-3.5-3.5-6-8-6" stroke-dasharray="3 2.5"/><path d="m14 14 6 2.5-2.5 1.2-1.2 2.5Z"/>'),
+   'Download PDF':svg('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>')
+  };
+  const shapeIcons={
+   line:svg('<line x1="5" y1="19" x2="19" y2="5"/>'),
+   dashedLine:svg('<line x1="5" y1="19" x2="19" y2="5" stroke-dasharray="3 3"/>'),
+   arrow:svg('<path d="M5 19 19 5"/><path d="M11 5h8v8"/>'),
+   doubleArrow:svg('<path d="M5 19 19 5"/><path d="M12 5h7v7"/><path d="M5 12v7h7"/>'),
+   curvedArrow:svg('<path d="M4 17c3-9 11-11 15-7"/><path d="M14 6h5v5"/>'),
+   elbowArrow:svg('<path d="M5 6h12v12"/><path d="m13 14 4 4 4-4"/>'),
+   rect:svg('<rect x="4" y="5" width="16" height="14" rx="1"/>'),
+   roundedRect:svg('<rect x="4" y="5" width="16" height="14" rx="4.5"/>'),
+   ellipse:svg('<circle cx="12" cy="12" r="8"/>'),
+   triangle:svg('<polygon points="12,4 20,19 4,19"/>'),
+   rightTriangle:svg('<polygon points="5,4 19,19 5,19"/>'),
+   diamond:svg('<polygon points="12,3 21,12 12,21 3,12"/>'),
+   pentagon:svg('<polygon points="12,3 21,10 17,20 7,20 3,10"/>'),
+   hexagon:svg('<polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/>'),
+   octagon:svg('<polygon points="8,3 16,3 21,8 21,16 16,21 8,21 3,16 3,8"/>'),
+   parallelogram:svg('<polygon points="7,6 21,6 17,18 3,18"/>'),
+   trapezoid:svg('<polygon points="7,6 17,6 21,18 3,18"/>'),
+   star4:svg('<polygon points="12,2 14.5,9.5 22,12 14.5,14.5 12,22 9.5,14.5 2,12 9.5,9.5"/>'),
+   star5:svg('<polygon points="12,3 14.8,9 21.2,9.8 16.5,14.2 17.8,20.6 12,17.4 6.2,20.6 7.5,14.2 2.8,9.8 9.2,9"/>'),
+   star6:svg('<polygon points="12,2 15,7 20.5,7 17.5,12 20.5,17 15,17 12,22 9,17 3.5,17 6.5,12 3.5,7 9,7"/>'),
+   heart:svg('<path d="M12 20s-7-4.5-8.5-9A5 5 0 0 1 12 6.5 5 5 0 0 1 20.5 11C19 15.5 12 20 12 20Z"/>'),
+   cloud:svg('<path d="M7 18h10a4 4 0 0 0 .5-7.9A5.5 5.5 0 0 0 6.8 8.5 4 4 0 0 0 7 18Z"/>'),
+   callout:svg('<path d="M4 5h16v11H9l-4 4v-4H4z"/>'),
+   cylinder:svg('<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6"/>'),
+   cube:svg('<path d="M4 8h11v11H4z"/><path d="M9 3h11v11H9z"/><path d="M4 8l5-5M15 8l5-5M15 19l5-5M4 19l5-5"/>'),
+   cone:svg('<path d="M12 4 5 18"/><path d="m12 4 7 14"/><ellipse cx="12" cy="18" rx="7" ry="2.5"/>'),
+   bracketLeft:svg('<path d="M15 4c-3 0-3 2-3 4v2.5c0 1.5-2 1.5-2 1.5s2 0 2 1.5V16c0 2 0 4 3 4"/>'),
+   bracketRight:svg('<path d="M9 4c3 0 3 2 3 4v2.5c0 1.5 2 1.5 2 1.5s-2 0-2 1.5V16c0 2 0 4-3 4"/>'),
+   axes:svg('<path d="M5 4v15h15"/><path d="m3 6 2-2 2 2"/><path d="m18 17 2 2-2 2"/>'),
+   checkmark:svg('<path d="m4 13 5 5L20 6"/>'),
+   cross:svg('<path d="M5 5 19 19M19 5 5 19"/>'),
+   plus:svg('<path d="M12 4v16M4 12h16"/>')
+  };
+  const toolTitles={Pen:'Pen',Highlighter:'Highlighter',Eraser:'Eraser',Text:'Text',Shapes:'Shapes',Select:'Select & move (encircle)','Download PDF':'Download PDF'};
+  const toolShort={Pen:'Pen',Highlighter:'Marker',Eraser:'Eraser',Text:'Text',Shapes:'Shapes',Select:'Select','Download PDF':'PDF'};
+  const shapeShort={
+   line:'Line',dashedLine:'Dash',arrow:'Arrow',doubleArrow:'2-Arr',curvedArrow:'Curve',elbowArrow:'Elbow',
+   rect:'Rect',roundedRect:'Round',ellipse:'Circle',triangle:'Tri',rightTriangle:'R-Tri',diamond:'Diam',
+   pentagon:'Pent',hexagon:'Hex',octagon:'Oct',parallelogram:'Para',trapezoid:'Trap',
+   star4:'4-Star',star5:'5-Star',star6:'6-Star',heart:'Heart',cloud:'Cloud',callout:'Note',
+   cylinder:'Cyl',cube:'Cube',cone:'Cone',bracketLeft:'{',bracketRight:'}',
+   axes:'Axes',checkmark:'Check',cross:'Cross',plus:'Plus'
+  };
+  const iconBtn=(attrs,icon,label,extra='')=>`<button type="button" class="btn icon-only-btn ink-labeled-btn${extra?' '+extra:''}" ${attrs}>${icon}<span class="ink-btn-label" aria-hidden="true">${label}</span></button>`;
+  const button=label=>{
+   if(label==='Shapes'){
+    return iconBtn(`data-ink="Shapes" aria-label="Shapes (${shapeLabels[shapeType]})" title="Shapes (${shapeLabels[shapeType]})" aria-pressed="${tool==='Shapes'}" aria-expanded="${Boolean(tool==='Shapes'&&shapesMenuOpen)}"`,shapeIcons[shapeType]||toolIcons.Shapes,'Shapes');
+   }
+   return toolIcons[label]
+    ?iconBtn(`data-ink="${label}" aria-label="${toolTitles[label]||label}" title="${toolTitles[label]||label}" ${mainTools.includes(label)?'aria-pressed="'+(label===tool)+'"':''}`,toolIcons[label],toolShort[label]||label)
+    :`<button type="button" class="btn" data-ink="${label}">${label}</button>`;
+  };
+  const copyIcon=svg('<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>');
+  const txtIcon=svg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/>');
+  const checkIcon=svg('<polyline points="20 6 9 17 4 12"/>');
+  const undoIcon=svg('<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>');
+  const redoIcon=svg('<path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>');
+  const trashIcon=svg('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/>');
+  const clearIcon=svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>');
+  const addTextIcon=svg('<path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/><path d="M19 14v6"/><path d="M16 17h6"/>');
   const lockIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
   const unlockIcon='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
   const createActions=`<div class="note-create-actions"><button type="button" class="btn btn-primary" data-ink="New note"><svg aria-hidden="true"><use href="#plus"/></svg> Note</button><button type="button" class="btn" data-ink="New handwritten"><svg aria-hidden="true"><use href="#pen"/></svg> Handwritten</button></div>`;
-  const doneAction=`<button type="button" class="btn btn-primary icon-only-btn note-done-btn" data-ink="Done" aria-label="Save and close note" title="Save note"><svg aria-hidden="true"><use href="#check"/></svg></button>`;
+  const doneAction=iconBtn('data-ink="Done" aria-label="Save and close note" title="Save note"',checkIcon,'Done','btn-primary note-done-btn');
   const renameAction=`<button type="button" class="icon-btn note-rename-btn" data-ink="Rename" aria-label="Rename page" title="Rename"><svg aria-hidden="true"><use href="#pen"/></svg></button>`;
-  const lockAction=locked=>`<button type="button" class="btn icon-only-btn" data-ink="Lock note" aria-label="${locked?'Manage note lock':'Lock note'}" title="${locked?'Note locked (manage)':'Lock note'}">${locked?lockIcon:unlockIcon}</button>`;
-  const deleteAction=label=>`<button type="button" class="btn icon-only-btn" data-ink="Delete page" aria-label="${label}" title="${label}">${trashIcon}</button>`;
+  const lockAction=locked=>iconBtn(`data-ink="Lock note" aria-label="${locked?'Manage note lock':'Lock note'}" title="${locked?'Note locked (manage)':'Lock note'}"`,locked?lockIcon:unlockIcon,locked?'Locked':'Lock');
+  const deleteAction=label=>iconBtn(`data-ink="Delete page" aria-label="${label}" title="${label}"`,trashIcon,'Delete');
   let bodyHtml='';
   if(!all.length){
    bodyHtml=`<section class="panel empty"><h2>Your notes space is ready.</h2><p>Tap <b>Note</b> for a quick typed note (first line is the title) or <b>Handwritten</b> for a blank page.</p></section>`;
@@ -1447,26 +2341,59 @@ function createNotebook({main,state,save,esc,heading,notify}){
    }else{
     bodyHtml=`${filters}<div class="note-grid" role="list" aria-label="Notes">${shown.map(n=>{
      const isText=isTextNote(n),locked=Boolean(n.lockHash)&&!unlockedNotes.has(n.id);
-     const preview=locked?'Protected with password':(isText?(n.body||'').trim():`${n.paper} · ${n.strokes.length} ${n.strokes.length===1?'stroke':'strokes'}`);
-     const sub=isText?(formatUpdated(n.updatedAt)||'Typed note'):'Handwritten page';
+     const sheets=isText?[]:notePages(n);
+     const totalStrokes=isText?0:sheets.reduce((sum,sh)=>sum+(sh.strokes?.length||0),0);
+     const pageMeta=sheets.length>1?`${sheets.length} pages · `:'';
+     const preview=locked?'Protected with password':(isText?(n.body||'').trim():`${n.paper} · ${pageMeta}${totalStrokes} ${totalStrokes===1?'stroke':'strokes'}`);
+     const sub=isText?(formatUpdated(n.updatedAt)||'Typed note'):(sheets.length>1?`${sheets.length} handwritten pages`:'Handwritten page');
      return `<button type="button" class="panel note-card" data-note-select="${esc(n.id)}" role="listitem"><div class="note-card-top"><span class="note-card-kind"><svg aria-hidden="true"><use href="#${isText?'journal':'pen'}"/></svg>${isText?'Note':'Handwritten'}</span>${n.lockHash?`<span class="note-lock-badge" title="Locked note">${lockIcon}</span>`:''}</div><strong class="note-card-title">${esc(n.title)}</strong><p class="note-card-preview">${esc(preview||(isText?'Empty note':''))}</p><small class="note-card-meta">${esc(sub)}</small></button>`;
     }).join('')}</div>`;
    }
   }else if(isTextNote(p)){
-   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Note actions"><button type="button" class="btn" data-ink="Copy text">Copy</button><button type="button" class="btn" data-ink="Download TXT">.txt</button>${button('Download PDF')}${lockAction(Boolean(p.lockHash))}${deleteAction('Delete note')}</div>
+   bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Note actions">${iconBtn('data-ink="Copy text" aria-label="Copy note text" title="Copy"',copyIcon,'Copy')}${iconBtn('data-ink="Download TXT" aria-label="Download as .txt" title="Download .txt"',txtIcon,'.txt')}${button('Download PDF')}${lockAction(Boolean(p.lockHash))}${deleteAction('Delete note')}</div>
     <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Note</span><h2 id="note-live-title">${esc(p.title)}</h2>${renameAction}</div><small class="muted" id="note-meta">${esc(metaText(p))}</small></div>${doneAction}</div><label class="visually-hidden" for="note-body-input">Note content (first line is the title)</label><textarea id="note-body-input" class="input note-body-input" data-note-body maxlength="200000" placeholder="Title on first line&#10;Start writing your note…">${esc(fullTextOf(p))}</textarea></section>`;
   }else{
+   const sheets=notePages(p),cur=currentSheet(p);
+   const totalStrokes=sheets.reduce((sum,sh)=>sum+(sh.strokes?.length||0),0);
+   const curBlock=activeText.pageIndex>=0&&activeText.index>=0?sheets[activeText.pageIndex]?.textBlocks?.[activeText.index]:null;
+   const tStyle=curBlock?{
+    fontFamily:curBlock.fontFamily||'sans',fontSize:curBlock.fontSize||20,
+    bold:Boolean(curBlock.bold),italic:Boolean(curBlock.italic),underline:Boolean(curBlock.underline)
+   }:textStyle;
+   const shapeSubbar=(tool==='Shapes'&&shapesMenuOpen)?`<div class="ink-shapes-window" role="dialog" aria-label="Choose a shape"><div class="ink-shapes-grid">${shapeTypes.map(t=>iconBtn(`data-ink-shape="${t}" aria-pressed="${t===shapeType}" aria-label="${shapeLabels[t]}" title="${shapeLabels[t]} (hold Shift to constrain)"`,shapeIcons[t],shapeShort[t]||t)).join('')}</div></div>`:'';
+   const textSubbar=(tool==='Text'||curBlock||(selection&&selection.textBlocks.size))?`<div class="ink-subtools" role="toolbar" aria-label="Text formatting">
+    <label>Font <select class="input" data-ink-text-style="fontFamily">${textFontKeys.map(k=>`<option value="${k}" ${k===tStyle.fontFamily?'selected':''}>${textFontLabels[k]}</option>`).join('')}</select></label>
+    <label>Size <select class="input" data-ink-text-style="fontSize">${textSizes.map(sz=>`<option value="${sz}" ${sz===tStyle.fontSize?'selected':''}>${sz}</option>`).join('')}</select></label>
+    <button type="button" class="btn icon-only-btn ink-fmt-btn" data-ink="Toggle bold" aria-pressed="${Boolean(tStyle.bold)}" aria-label="Bold" title="Bold (Ctrl/Cmd+B)"><strong>B</strong></button>
+    <button type="button" class="btn icon-only-btn ink-fmt-btn" data-ink="Toggle italic" aria-pressed="${Boolean(tStyle.italic)}" aria-label="Italic" title="Italic (Ctrl/Cmd+I)"><em>I</em></button>
+    <button type="button" class="btn icon-only-btn ink-fmt-btn" data-ink="Toggle underline" aria-pressed="${Boolean(tStyle.underline)}" aria-label="Underline" title="Underline (Ctrl/Cmd+U)"><u>U</u></button>
+    ${tool==='Text'?iconBtn('data-ink="Add text" aria-label="Add text box" title="Add text box"',addTextIcon,'+Text'):''}
+   </div>`:'';
+   const selectSubbar=tool==='Select'?`<div class="ink-subtools" role="toolbar" aria-label="Selection actions">
+    <span class="tiny muted">${selection?'Drag inside box to move, drag corners to resize, or use arrow keys.':'Encircle items on the page to select, move, or resize them.'}</span>
+    ${selection?iconBtn('data-ink="Delete selected" aria-label="Delete selected" title="Delete selected"',trashIcon,'Delete')+iconBtn('data-ink="Deselect" aria-label="Clear selection" title="Clear selection"',clearIcon,'Clear'):''}
+   </div>`:'';
+   const pagesHtml=sheets.map((sh,idx)=>{
+    const shH=sheetHeight(sh),cH=Math.round(shH*1.5);
+    return `<div class="ink-page-wrap">
+    ${sheets.length>1?`<div class="ink-page-bar"><span class="tiny muted">Page ${idx+1} of ${sheets.length}</span>${idx>0?`<button type="button" class="text-btn" data-ink-remove-page="${idx}" aria-label="Remove page ${idx+1}">Remove page</button>`:''}</div>`:''}
+    <div class="ink-paper" data-ink-page="${idx}" style="aspect-ratio:1000/${shH};background-color:${sh.background||'#fffdf6'}" data-paper="${sh.paper}"><canvas aria-hidden="true" width="1500" height="${cH}"></canvas><canvas aria-label="Handwriting surface${sheets.length>1?' page '+(idx+1):''}" class="ink-overlay" width="1500" height="${cH}"></canvas>${(sh.textBlocks||[]).map((b,i)=>`<textarea aria-label="Page ${idx+1} text ${i+1}" maxlength="20000" data-ink-page="${idx}" data-ink-text="${i}" ${tool==='Text'?'':'readonly tabindex="-1"'} style="${styleForBlock(b,shH)}">${esc(b.text)}</textarea>`).join('')}</div>
+    <button type="button" class="ink-page-resize" data-ink-page-resize="${idx}" aria-label="Drag to resize page ${idx+1} height (double-click to reset)" title="Drag to resize page height (double-click to reset)"></button>
+   </div>`;
+   }).join('');
    bodyHtml=`<div class="ink-tools" role="toolbar" aria-label="Page actions">${button('Download PDF')}${lockAction(Boolean(p.lockHash))}${deleteAction('Delete page')}</div>
-    <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Handwritten</span><h2>${esc(p.title)}</h2>${renameAction}</div><small class="muted">${esc(p.paper)} · ${p.strokes.length} ${p.strokes.length===1?'stroke':'strokes'}</small></div>${doneAction}</div>
-    <div class="ink-tools" role="toolbar" aria-label="Handwriting tools">${['Pen','Highlighter','Eraser','Text'].map(button).join('')}
-    <div class="ink-palette" role="group" aria-label="Ink colours">${inkColors.map((v,i)=>`<button type="button" class="ink-swatch" data-swatch="${v}" aria-label="${['Ink','Blue','Green','Red','Gold'][i]}" aria-pressed="${v===color}" style="background:${v}"></button>`).join('')}<label title="Custom ink colour"><input type="color" aria-label="Custom ink colour" data-ink-field="color" value="${color}"></label></div>
+    <section class="panel note-sheet"><div class="note-sheet-head"><div class="note-sheet-main"><div class="note-sheet-title"><span class="pill">Handwritten</span><h2>${esc(p.title)}</h2>${renameAction}</div><small class="muted">${esc(cur.paper)} · ${sheets.length} ${sheets.length===1?'page':'pages'} · ${totalStrokes} ${totalStrokes===1?'stroke':'strokes'}</small></div>${doneAction}</div>
+    <div class="ink-tools" role="toolbar" aria-label="Handwriting tools">${mainTools.map(button).join('')}
+    <div class="ink-palette" role="group" aria-label="Ink colours">${inkColors.map((v,i)=>`<button type="button" class="ink-swatch" data-swatch="${v}" aria-label="${['Ink','Blue','Green','Red','Gold'][i]}" aria-pressed="${v===color}" style="background:${v}"></button>`).join('')}<label class="ink-color-wheel" title="Custom ink colour" aria-label="Custom ink colour"><span class="ink-color-dot" style="background:${color}"></span><input type="color" aria-label="Custom ink colour" data-ink-field="color" value="${color}"></label></div>
     <label>Width <input type="range" aria-label="Stroke width" data-ink-field="size" min="0" max="20" step="1" value="${size}"><output id="ink-width">${size}</output></label>
-    <label>Page colour <input type="color" data-ink-field="background" value="${p.background||'#fffdf6'}"></label>
-    <label>Paper <select class="input" data-ink-field="paper">${paperStyles.map(v=>`<option ${v===p.paper?'selected':''}>${v}</option>`).join('')}</select></label>
-    <button type="button" class="btn icon-only-btn" data-ink="Undo" aria-label="Undo" title="Undo">${undoIcon}</button>
-    <button type="button" class="btn icon-only-btn" data-ink="Redo" aria-label="Redo" title="Redo">${redoIcon}</button></div>
-    ${tool==='Text'?'<p>Click the page to type, or <button type="button" class="text-btn" data-ink="Add text">add text at the top</button>.</p>':''}
-    <div class="ink-paper" style="background-color:${p.background||'#fffdf6'}" data-paper="${p.paper}"><canvas aria-hidden="true" width="1500" height="1920"></canvas><canvas aria-label="Handwriting surface" class="ink-overlay" width="1500" height="1920"></canvas>${(p.textBlocks||[]).map((b,i)=>`<textarea aria-label="Page text ${i+1}" maxlength="20000" data-ink-text="${i}" ${tool==='Text'?'':'readonly tabindex="-1"'} style="left:${b.x/10}%;top:${b.y/12.8}%;width:${Math.min(65,100-b.x/10)}%;color:${b.color};max-height:${100-b.y/12.8}%">${esc(b.text)}</textarea>`).join('')}</div></section>`;
+    <label>Page <span class="ink-color-wheel" title="Custom page colour"><span class="ink-color-dot" style="background:${cur.background||'#fffdf6'}"></span><input type="color" aria-label="Page colour" data-ink-field="background" value="${cur.background||'#fffdf6'}"></span></label>
+    <label>Paper <select class="input" data-ink-field="paper">${paperStyles.map(v=>`<option ${v===cur.paper?'selected':''}>${v}</option>`).join('')}</select></label>
+    ${iconBtn('data-ink="Undo" aria-label="Undo" title="Undo"',undoIcon,'Undo')}
+    ${iconBtn('data-ink="Redo" aria-label="Redo" title="Redo"',redoIcon,'Redo')}</div>
+    ${shapeSubbar}${textSubbar}${selectSubbar}
+    <div class="ink-pages-stack">${pagesHtml}</div>
+    <div class="ink-add-page-wrap">${iconBtn('data-ink="Add page" aria-label="Add another page" title="Add another page"',svg('<path d="M12 5v14M5 12h14"/>'),'Page','ink-add-page-btn')}</div>
+    </section>`;
   }
   main.innerHTML=heading('Learning','Notes',p?'':'Tap Note for a quick typed note or Handwritten for a blank page.',p?'':createActions)+bodyHtml;
   if(p&&!isTextNote(p)){editor(p);main.querySelectorAll('[data-ink-text]').forEach(fitText);}
@@ -1623,24 +2550,40 @@ function createNotebook({main,state,save,esc,heading,notify}){
  }
  function exportNotePdf(p){
   if(isTextNote(p)){exportTextPdf(p);return;}
-  const out=document.createElement('canvas');out.width=1500;out.height=1920;
-  const c=out.getContext('2d');
-  c.fillStyle=p.background||'#fffdf6';c.fillRect(0,0,out.width,out.height);
-  if(p.paper==='Ruled'||p.paper==='Grid'){
-   c.strokeStyle='rgba(32,43,49,0.12)';c.lineWidth=1.5;
-   for(let y=90;y<out.height;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(out.width,y);c.stroke();}
-   if(p.paper==='Grid')for(let x=48;x<out.width;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,out.height);c.stroke();}
-  }
-  c.save();c.scale(out.width/inkWidth,out.height/inkHeight);
-  for(const s of p.strokes)drawStroke(c,s);
-  for(const b of (p.textBlocks||[])){
-   if(!b.text)continue;
-   c.fillStyle=b.color||'#202b31';c.font='22px -apple-system, system-ui, sans-serif';
-   let ty=b.y+24;
-   for(const line of String(b.text).split('\n')){c.fillText(line,b.x,ty,Math.max(150,inkWidth-b.x-20));ty+=28;}
-  }
-  c.restore();
-  savePdfCanvases(`steady-note-${safeFilename(p.title)}.pdf`,[out],notify);
+  const canvases=notePages(p).map(sh=>{
+   const shH=sheetHeight(sh);
+   const out=document.createElement('canvas');out.width=1500;out.height=Math.round(shH*1.5);
+   const c=out.getContext('2d');
+   c.fillStyle=sh.background||'#fffdf6';c.fillRect(0,0,out.width,out.height);
+   if(sh.paper==='Ruled'||sh.paper==='Grid'){
+    c.strokeStyle='rgba(32,43,49,0.12)';c.lineWidth=1.5;
+    for(let y=90;y<out.height;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(out.width,y);c.stroke();}
+    if(sh.paper==='Grid')for(let x=48;x<out.width;x+=48){c.beginPath();c.moveTo(x,0);c.lineTo(x,out.height);c.stroke();}
+   }
+   c.save();c.scale(out.width/inkWidth,out.height/shH);
+   for(const s of (sh.strokes||[]))drawStroke(c,s);
+   for(const shape of (sh.shapes||[]))drawShape(c,shape);
+   for(const b of (sh.textBlocks||[])){
+    if(!b.text)continue;
+    const fs=b.fontSize||20,ff=textFonts[b.fontFamily||'sans']||textFonts.sans;
+    c.fillStyle=b.color||'#202b31';
+    c.font=`${b.italic?'italic ':''}${b.bold?'700 ':''}${fs}px ${ff}`;
+    let ty=b.y+fs*1.1;
+    const lineH=fs*1.35,maxTextW=Math.max(150,inkWidth-b.x-20);
+    for(const line of String(b.text).split('\n')){
+     c.fillText(line,b.x,ty,maxTextW);
+     if(b.underline&&line){
+      const lw=Math.min(maxTextW,c.measureText(line).width);
+      c.strokeStyle=b.color||'#202b31';c.lineWidth=Math.max(1,fs*0.07);
+      c.beginPath();c.moveTo(b.x,ty+3);c.lineTo(b.x+lw,ty+3);c.stroke();
+     }
+     ty+=lineH;
+    }
+   }
+   c.restore();
+   return out;
+  });
+  savePdfCanvases(`steady-note-${safeFilename(p.title)}.pdf`,canvases,notify);
  }
  main.addEventListener('click',async e=>{
   const filterBtn=e.target.closest('[data-note-filter]');
@@ -1652,9 +2595,17 @@ function createNotebook({main,state,save,esc,heading,notify}){
    if(target.lockHash&&!unlockedNotes.has(target.id)){unlockNoteDialog(target);return;}
    select(target.id,isTextNote(target));return;
   }
+  const shapeBtn=e.target.closest('[data-ink-shape]');
+  if(shapeBtn){shapeType=shapeBtn.dataset.inkShape;tool='Shapes';shapesMenuOpen=false;render();return;}
+  const removePageBtn=e.target.closest('[data-ink-remove-page]');
+  if(removePageBtn){removeExtraPage(Number(removePageBtn.dataset.inkRemovePage));return;}
   const swatch=e.target.closest('[data-swatch]');
-  if(swatch){color=swatch.dataset.swatch;render();return;}
-  const action=e.target.closest('[data-ink]')?.dataset.ink;if(!action)return;
+  if(swatch){color=swatch.dataset.swatch;syncActiveTextStyle({color});render();return;}
+  const action=e.target.closest('[data-ink]')?.dataset.ink;
+  if(!action){
+   if(shapesMenuOpen&&!e.target.closest('.ink-shapes-window')){shapesMenuOpen=false;render();}
+   return;
+  }
   if(action==='Done'){const cur=page();if(cur?.lockHash)unlockedNotes.delete(cur.id);stored();select('');return;}
   if(action==='New note'){createNote('text');return;}
   if(action==='New handwritten'||action==='New page'){createNote('handwritten');return;}
@@ -1671,15 +2622,32 @@ function createNotebook({main,state,save,esc,heading,notify}){
   }
   if(action==='Download TXT'){exportNoteTxt(p);return;}
   if(action==='Download PDF'){exportNotePdf(p);return;}
-  if(action==='Add text'){addText(30,30);return;}
+  if(action==='Add page'){addBlankPage();return;}
+  if(action==='Add text'){addText(activePageIndex,30,30);return;}
   if(action==='Delete page'){deleteDialog(p);return;}
+  if(action==='Delete selected'){deleteSelection();return;}
+  if(action==='Deselect'){selection=null;render();return;}
+  if(action==='Toggle bold'){syncActiveTextStyle({bold:!textStyle.bold});render();return;}
+  if(action==='Toggle italic'){syncActiveTextStyle({italic:!textStyle.italic});render();return;}
+  if(action==='Toggle underline'){syncActiveTextStyle({underline:!textStyle.underline});render();return;}
   if(action==='Undo'||action==='Redo'){
    const from=action==='Undo'?undo:redo,to=action==='Undo'?redo:undo;if(!from.length)return;
-   const before=p.strokes;p.strokes=from.at(-1);if(!stored()){p.strokes=before;return;}
-   from.pop();to.push(before);
+   const snap=from.at(-1),sheets=notePages(p),target=sheets[snap.pageIndex];
+   if(!target)return;
+   const before=cloneSheetData(target);
+   target.strokes=snap.strokes;target.shapes=snap.shapes;target.textBlocks=snap.textBlocks;
+   if(!stored()){target.strokes=before.strokes;target.shapes=before.shapes;target.textBlocks=before.textBlocks;return;}
+   from.pop();to.push({pageIndex:snap.pageIndex,...before});
+   selection=null;
   }else{
    if(action==='Highlighter'&&tool!=='Highlighter')color=inkColors[4];
    if(action==='Pen'&&tool==='Highlighter'&&color===inkColors[4])color=inkColors[0];
+   if(action!=='Select')selection=null;
+   if(action==='Shapes'){
+    shapesMenuOpen=tool==='Shapes'?!shapesMenuOpen:true;
+   }else{
+    shapesMenuOpen=false;
+   }
    tool=action;
   }
   render();
@@ -1697,24 +2665,77 @@ function createNotebook({main,state,save,esc,heading,notify}){
   }
   if(input.dataset.inkField==='size'){size=Number(input.value);main.querySelector('#ink-width').textContent=size;}
   if(input.dataset.inkText!==undefined){
-   page().textBlocks[Number(input.dataset.inkText)].text=input.value;fitText(input);stored();
+   const pIdx=Number(input.dataset.inkPage||0),bIdx=Number(input.dataset.inkText);
+   const sheet=notePages(page())[pIdx];
+   if(sheet?.textBlocks?.[bIdx]){sheet.textBlocks[bIdx].text=input.value;fitText(input);stored();}
+  }
+ });
+ main.addEventListener('focusin',e=>{
+  const input=e.target;
+  if(input.dataset.inkText===undefined)return;
+  const pIdx=Number(input.dataset.inkPage||0),bIdx=Number(input.dataset.inkText);
+  activePageIndex=pIdx;activeText={pageIndex:pIdx,index:bIdx};
+  const b=notePages(page())[pIdx]?.textBlocks?.[bIdx];
+  if(b){
+   textStyle={
+    fontFamily:b.fontFamily||'sans',fontSize:b.fontSize||20,
+    bold:Boolean(b.bold),italic:Boolean(b.italic),underline:Boolean(b.underline)
+   };
+   const ffSel=main.querySelector('[data-ink-text-style="fontFamily"]');if(ffSel)ffSel.value=textStyle.fontFamily;
+   const fsSel=main.querySelector('[data-ink-text-style="fontSize"]');if(fsSel)fsSel.value=String(textStyle.fontSize);
+   const boldBtn=main.querySelector('[data-ink="Toggle bold"]');if(boldBtn)boldBtn.setAttribute('aria-pressed',String(textStyle.bold));
+   const italBtn=main.querySelector('[data-ink="Toggle italic"]');if(italBtn)italBtn.setAttribute('aria-pressed',String(textStyle.italic));
+   const undBtn=main.querySelector('[data-ink="Toggle underline"]');if(undBtn)undBtn.setAttribute('aria-pressed',String(textStyle.underline));
+  }
+ });
+ main.addEventListener('keydown',e=>{
+  const input=e.target;
+  if(input?.dataset?.inkText!==undefined&&(e.metaKey||e.ctrlKey)&&!e.altKey){
+   const key=e.key.toLowerCase();
+   const pIdx=Number(input.dataset.inkPage||0),bIdx=Number(input.dataset.inkText);
+   const b=notePages(page())[pIdx]?.textBlocks?.[bIdx];
+   if(!b)return;
+   activePageIndex=pIdx;activeText={pageIndex:pIdx,index:bIdx};
+   if(key==='b'){e.preventDefault();syncActiveTextStyle({bold:!b.bold});main.querySelector('[data-ink="Toggle bold"]')?.setAttribute('aria-pressed',String(Boolean(b.bold)));return;}
+   if(key==='i'){e.preventDefault();syncActiveTextStyle({italic:!b.italic});main.querySelector('[data-ink="Toggle italic"]')?.setAttribute('aria-pressed',String(Boolean(b.italic)));return;}
+   if(key==='u'){e.preventDefault();syncActiveTextStyle({underline:!b.underline});main.querySelector('[data-ink="Toggle underline"]')?.setAttribute('aria-pressed',String(Boolean(b.underline)));return;}
+   if(e.key==='='||e.key==='+'){e.preventDefault();const next=Math.min(72,(b.fontSize||20)+2);syncActiveTextStyle({fontSize:next});return;}
+   if(e.key==='-'){e.preventDefault();const next=Math.max(10,(b.fontSize||20)-2);syncActiveTextStyle({fontSize:next});return;}
+  }
+  if(selection&&input?.tagName!=='TEXTAREA'&&input?.tagName!=='INPUT'&&input?.tagName!=='SELECT'){
+   const step=e.shiftKey?25:10;
+   if(e.key==='ArrowLeft'){e.preventDefault();moveSelectionBy(-step,0);}
+   else if(e.key==='ArrowRight'){e.preventDefault();moveSelectionBy(step,0);}
+   else if(e.key==='ArrowUp'){e.preventDefault();moveSelectionBy(0,-step);}
+   else if(e.key==='ArrowDown'){e.preventDefault();moveSelectionBy(0,step);}
+   else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteSelection();}
+   else if(e.key==='Escape'){selection=null;render();}
   }
  });
  main.addEventListener('focusout',e=>{
   const input=e.target;
   if(input.dataset.inkText===undefined||input.value||!page())return;
-  const index=Number(input.dataset.inkText),blocks=page().textBlocks;
+  const pIdx=Number(input.dataset.inkPage||0),index=Number(input.dataset.inkText);
+  const sheet=notePages(page())[pIdx],blocks=sheet?.textBlocks;
   if(!blocks?.[index]||blocks[index].text)return;
   blocks.splice(index,1);input.remove();
-  main.querySelectorAll('[data-ink-text]').forEach((field,i)=>field.dataset.inkText=i);
+  main.querySelectorAll(`.ink-paper[data-ink-page="${pIdx}"] [data-ink-text]`).forEach((field,i)=>field.dataset.inkText=i);
+  if(activeText.pageIndex===pIdx&&activeText.index===index)activeText={pageIndex:-1,index:-1};
   stored();
  });
  main.addEventListener('change',e=>{
+  const textKey=e.target.dataset.inkTextStyle;
+  if(textKey){
+   const val=textKey==='fontSize'?Number(e.target.value):e.target.value;
+   syncActiveTextStyle({[textKey]:val});
+   return;
+  }
   const key=e.target.dataset.inkField;if(!key)return;
   const value=e.target.value;if(key==='page'){select(value);return;}
-  if(key==='color')color=value;if(key==='size')return;
-  if(key==='background'){const p=page(),old=p.background;p.background=value;if(!stored())p.background=old;}
-  if(key==='paper'){const p=page(),old=p.paper;p.paper=value;if(!stored())p.paper=old;}
+  if(key==='color'){color=value;syncActiveTextStyle({color});}
+  if(key==='size')return;
+  if(key==='background'){const sheet=currentSheet(page()),old=sheet.background;sheet.background=value;if(!stored())sheet.background=old;}
+  if(key==='paper'){const sheet=currentSheet(page()),old=sheet.paper;sheet.paper=value;if(!stored())sheet.paper=old;}
   render();
  });
  return {render};
@@ -2399,13 +3420,11 @@ const toB64 = u8 => btoa(String.fromCharCode(...u8));
 const safeHttpUrl = u => { const s = String(u || '').trim(); return /^https?:\/\//i.test(s) ? s : ''; };
 let unlockFailures = 0, unlockBlockedUntil = 0;
 function getAIConfig() { try { return JSON.parse(localStorage.getItem('steady.aiConfig') || '{}') || {}; } catch { return {}; } }
-function hasConfiguredAI() { const c = getAIConfig(); return isWebHost || (c.provider === 'ollama-lan' && !!getSyncBase()) || ((c.provider === 'gemini' || c.provider === 'openai') && !!c.apiKey); }
+function hasConfiguredAI() { const c = getAIConfig(); return isWebHost || ((c.provider === 'gemini' || c.provider === 'openai') && !!c.apiKey); }
 async function callConfiguredAI(prompt) {
   const c = getAIConfig(), prov = c.provider || (isWebHost ? 'ollama-local' : '');
-  if (prov === 'ollama-local' || prov === 'ollama-lan') {
-    const base = prov === 'ollama-local' ? '' : getSyncBase();
-    if (prov === 'ollama-lan' && !base) throw Error('Link your host computer under Administrator first.');
-    const res = await fetch(base + '/api/ai-prompt', { method: 'POST', headers: syncHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ prompt, model: c.model || '' }), signal: AbortSignal.timeout(120000) });
+  if (prov === 'ollama-local') {
+    const res = await fetch('/api/ai-prompt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, model: c.model || '' }), signal: AbortSignal.timeout(120000) });
     const d = await res.json(); if (!res.ok) throw Error(d.error || 'Ollama request failed.'); return String(d.text || '');
   }
   if (prov === 'gemini') {
@@ -2463,179 +3482,19 @@ function setFieldError(form, fieldOrName, msg) {
 }
 function setFormError(form, msg) { const el = form?.querySelector('.error,[data-form-error]'); if (el) el.textContent = msg || ''; }
 function requireUnlock(fn) { if (!state.settings.lockHash || unlockedThisSession) { fn(); return; } pendingUnlockAction = fn; modal('Requires password', `<p class="tiny muted">Enter your privacy passcode to access Journal and Backup & settings.</p><form id="unlock-form"><label class="field">Passcode<input class="input" type="password" name="passcode" required autofocus placeholder="Enter passcode"></label><div class="error" data-form-error role="alert"></div><div class="dialog-actions"><button class="btn btn-primary">Unlock</button></div></form>`); }
-try { lastStored = localStorage.getItem(KEY); if (lastStored) { const raw = JSON.parse(lastStored); state = validateBackup(raw); if (raw.timer && typeof raw.timer.day === 'string' && typeof raw.timer.taskId === 'string' && typeof raw.timer.running === 'boolean' && Number.isFinite(raw.timer.remaining) && Number.isFinite(raw.timer.endAt)) state.timer = raw.timer; } } catch (e) { blocked = true; warn('Your saved records could not be read. They have not been overwritten. Open Backup & settings to export the stored file or restore a valid backup.'); }
+try { lastStored = localStorage.getItem(KEY); if (lastStored) { const raw = JSON.parse(lastStored); state = validateBackup(raw); if (state.settings.hiddenSections === undefined) state.settings.hiddenSections = ['journey']; if (raw.timer && typeof raw.timer.day === 'string' && typeof raw.timer.taskId === 'string' && typeof raw.timer.running === 'boolean' && Number.isFinite(raw.timer.remaining) && Number.isFinite(raw.timer.endAt)) state.timer = raw.timer; } } catch (e) { blocked = true; warn('Your saved records could not be read. They have not been overwritten. Open Backup & settings to export the stored file or restore a valid backup.'); }
 function warn(message) { $('#storage-warning').hidden = false; $('#storage-warning').textContent = message; }
 const isWebHost = location.protocol === 'http:' || location.protocol === 'https:';
-let syncUpdatedAt = Number(localStorage.getItem('steady.syncUpdatedAt') || 0), syncBusy = false, syncPushBusy = false, syncPushQueued = false, syncPushTimer = 0, hostQrUrl = '';
-function parseSyncInput(raw) {
-  try {
-    const u = new URL(String(raw || '').trim());
-    const t = u.searchParams.get('t') || '';
-    const pathname = u.pathname.replace(/\/(index\.html|api\/.*)$/i, '').replace(/\/+$/, '');
-    const base = u.origin + pathname;
-    return { base, qrToken: t };
-  } catch {
-    return { base: String(raw || '').trim().replace(/\/+$/, ''), qrToken: '' };
-  }
-}
-function getSyncBase() { return isWebHost ? '' : parseSyncInput(localStorage.getItem('steady.syncUrl') || '').base; }
-function syncHeaders(extra = {}) {
-  const h = { ...extra };
-  const pin = localStorage.getItem('steady.syncPin') || '';
-  const qr = localStorage.getItem('steady.syncQrToken') || '';
-  if (pin) h['X-Steady-Pin'] = pin;
-  if (qr) h['X-Steady-Qr'] = qr;
-  return h;
-}
-function isTypingInMain() {
-  const el = document.activeElement;
-  return !!(el && main.contains(el) && (el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && !['checkbox', 'radio'].includes(el.type))));
-}
-function schedulePushSync() {
-  clearTimeout(syncPushTimer);
-  syncPushTimer = setTimeout(() => { pushSync(); }, 600);
-}
-async function pushSync(force = false) {
-  const base = getSyncBase();
-  if (base === null || (!isWebHost && !base) || blocked) return false;
-  if (syncPushBusy) { syncPushQueued = true; return true; }
-  syncPushBusy = true;
-  try {
-    const res = await fetch(base + '/api/sync', { method: 'POST', headers: syncHeaders({ 'Content-Type': 'application/json' }), body: JSON.stringify({ updatedAt: syncUpdatedAt, state, force }), signal: AbortSignal.timeout(10000) });
-    if (!res.ok) return false;
-    const data = await res.json();
-    if (data?.updatedAt > syncUpdatedAt && data.state && !force) {
-      const clean = validateBackup(data.state);
-      const changed = JSON.stringify(clean) !== lastStored;
-      state = clean; syncUpdatedAt = Number(data.updatedAt);
-      localStorage.setItem('steady.syncUpdatedAt', String(syncUpdatedAt));
-      save(true);
-      if (changed && !isTypingInMain()) render();
-    }
-    return true;
-  } catch { return false; }
-  finally {
-    syncPushBusy = false;
-    if (syncPushQueued) { syncPushQueued = false; schedulePushSync(); }
-  }
-}
-async function pullSync(silent = true) {
-  const base = getSyncBase();
-  if ((!isWebHost && !base) || blocked || syncBusy) return false;
-  syncBusy = true;
-  try {
-    const res = await fetch(base + '/api/sync', { cache: 'no-store', headers: syncHeaders(), signal: AbortSignal.timeout(10000) });
-    if (res.status === 401) throw Error('Invalid sync password.');
-    if (!res.ok) throw Error('Could not reach host device.');
-    const data = await res.json();
-    if (data?.state && Number(data.updatedAt) > syncUpdatedAt) {
-      const clean = validateBackup(data.state);
-      const changed = JSON.stringify(clean) !== lastStored;
-      state = clean; syncUpdatedAt = Number(data.updatedAt);
-      localStorage.setItem('steady.syncUpdatedAt', String(syncUpdatedAt));
-      save(true);
-      if (changed && (!silent || !isTypingInMain())) render();
-      if (!silent) notify('Synced latest records from linked device.');
-      return true;
-    }
-    if (!silent) {
-      const ok = await pushSync();
-      if (!ok) throw Error('Could not push updates to linked device.');
-      notify('Both devices are up to date.');
-    }
-    return true;
-  } catch (e) { if (!silent) { const msg = e?.name === 'TypeError' ? 'Could not reach host device. Check Wi-Fi (avoid client-isolated networks) and ensure Steady is open on the host.' : (e.message || 'Could not sync with host device.'); notify(msg); } return false; }
-  finally { syncBusy = false; }
-}
-function save(fromSync = false) { if (blocked) { warn('Saving is paused to protect existing records. Reload this page after exporting any unsaved work, or restore a valid backup in settings.'); return false; } try { const latest = localStorage.getItem(KEY); if (latest !== lastStored) { blocked = true; warn('Your records changed in another tab. Reload this page before making further changes to avoid overwriting them.'); return false; } const serialized = JSON.stringify(state); localStorage.setItem(KEY, serialized); lastStored = serialized; if (!fromSync) { syncUpdatedAt = Date.now(); localStorage.setItem('steady.syncUpdatedAt', String(syncUpdatedAt)); } $('#save-state').textContent = 'Saved on this device'; storageError = false; syncTaskReminders(state); automaticBackup(serialized); if (!fromSync) schedulePushSync(); return true; } catch (e) { storageError = true; $('#save-state').textContent = 'Not saved — export a backup'; warn('Browser storage is unavailable or full. Your latest edits are in memory only. Export a backup from settings before closing this page.'); return false; } }
+function save() { if (blocked) { warn('Saving is paused to protect existing records. Reload this page after exporting any unsaved work, or restore a valid backup in settings.'); return false; } try { const latest = localStorage.getItem(KEY); if (latest !== lastStored) { blocked = true; warn('Your records changed in another tab. Reload this page before making further changes to avoid overwriting them.'); return false; } const serialized = JSON.stringify(state); localStorage.setItem(KEY, serialized); lastStored = serialized; $('#save-state').textContent = 'Saved on this device'; storageError = false; syncTaskReminders(state); automaticBackup(serialized); return true; } catch (e) { storageError = true; $('#save-state').textContent = 'Not saved — export a backup'; warn('Browser storage is unavailable or full. Your latest edits are in memory only. Export a backup from settings before closing this page.'); return false; } }
 window.addEventListener('storage', e => { if (e.key === KEY && e.newValue !== lastStored) { blocked = true; warn('Records changed in another tab. Reload to use the latest version. Saving here is paused.'); } });
 function day(key = selectedDate) { return state.days[key] || (state.days[key] = emptyDay()); }
 function notify(msg) { clearTimeout(toastTimer); $('#toast').textContent = msg; $('#toast').classList.add('visible'); toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 4000); }
 function heading(kicker, title, description, action = '') { return `<div class="page-heading"><div><div class="eyebrow">${esc(kicker)}</div><h1>${esc(title)}</h1><p>${esc(description)}</p></div>${action}</div>`; }
 function button(label, action, primary = false, extra = '') { return `<button class="btn ${primary ? 'btn-primary' : ''}" data-action="${action}" ${extra}>${label}</button>`; }
 function modal(title, html, locked = false) { $('#dialog-body').innerHTML = `<div class="dialog-head"><h2>${esc(title)}</h2>${locked ? '' : `<button class="icon-btn" data-action="close" aria-label="Close dialog">${icon('x')}</button>`}</div>${html}`; if (locked) dialog.setAttribute('closedby', 'none'); else dialog.removeAttribute('closedby'); if (!dialog.open) dialog.showModal(); }
-let qrStream = null, qrTimer = 0, onboardingLocked = false;
-function stopQrScanner() {
-  clearTimeout(qrTimer); qrTimer = 0;
-  if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
-}
+let onboardingLocked = false;
 dialog?.addEventListener('cancel', e => { if (onboardingLocked) e.preventDefault(); });
-dialog?.addEventListener('close', stopQrScanner);
-function close() { if (onboardingLocked) return; stopQrScanner(); dialog.close(); }
-function applyScannedSyncUrl(raw) {
-  const { base, qrToken } = parseSyncInput(raw);
-  if (!/^https?:\/\//i.test(base)) return false;
-  localStorage.setItem('steady.syncUrl', base);
-  if (qrToken) localStorage.setItem('steady.syncQrToken', qrToken);
-  else localStorage.removeItem('steady.syncQrToken');
-  const form = $('#sync-url-form');
-  if (form) {
-    if (form.elements.syncUrl) form.elements.syncUrl.value = base;
-    if (form.elements.syncPin) form.elements.syncPin.required = !qrToken;
-  }
-  close();
-  if (qrToken) {
-    notify('QR code scanned — syncing without password…');
-    pullSync(false);
-  } else {
-    $('#sync-url-form [name="syncPin"]')?.focus();
-    notify('QR code scanned — enter sync password and tap Save & link.');
-  }
-  return true;
-}
-function showSyncQr(url) {
-  const clean = String(url || '').trim();
-  if (!/^https?:\/\//i.test(clean)) { notify('Enter or connect a valid sync URL first.'); return; }
-  modal('Scan to link device', `<p class="tiny muted">Scan this QR code from another device’s <strong>Link multiple devices</strong> panel to link without a password.</p><div style="text-align:center"><div class="qr-box">${qrSvg(clean, 220)}</div></div><p class="tiny muted" style="word-break:break-all;text-align:center">${esc(clean.split('?')[0])}</p><div class="dialog-actions">${button('Done', 'close', true)}</div>`);
-}
-async function openQrScanner() {
-  stopQrScanner();
-  modal('Scan sync QR code', `<p class="tiny muted">Point your camera at the QR code shown in another device’s <strong>Link multiple devices</strong> panel.</p><video id="qr-video" class="qr-video" playsinline autoplay muted></video><p class="tiny muted" id="qr-status">Starting camera…</p><div class="admin-actions"><label class="btn" style="cursor:pointer">Scan from image<input type="file" id="qr-file" accept="image/*" hidden></label>${button('Cancel', 'close')}</div>`);
-  const video = $('#qr-video'), status = $('#qr-status'), fileInput = $('#qr-file');
-  const detector = 'BarcodeDetector' in window ? new BarcodeDetector({ formats: ['qr_code'] }) : null;
-  fileInput?.addEventListener('change', async () => {
-    const file = fileInput.files?.[0];
-    if (!file) return;
-    if (!detector) { if (status) status.textContent = 'QR decoding is not supported in this browser. Paste the sync URL manually.'; return; }
-    try {
-      const bmp = await createImageBitmap(file);
-      const codes = await detector.detect(bmp);
-      bmp.close?.();
-      const hit = codes.find(c => /^https?:\/\//i.test(String(c.rawValue || '').trim()));
-      if (hit && applyScannedSyncUrl(hit.rawValue)) return;
-      if (status) status.textContent = 'No valid Steady sync URL found in that image.';
-    } catch { if (status) status.textContent = 'Could not read that image.'; }
-  });
-  if (!navigator.mediaDevices?.getUserMedia) {
-    if (status) status.textContent = 'Camera unavailable here — use "Scan from image" or paste the sync URL.';
-    return;
-  }
-  try {
-    qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-    if (!dialog.open || !video) { stopQrScanner(); return; }
-    video.srcObject = qrStream;
-    await video.play();
-    if (!detector) {
-      if (status) status.textContent = 'Camera ready, but automatic QR decoding is unavailable here. Paste the sync URL or scan with your phone.';
-      return;
-    }
-    if (status) status.textContent = 'Looking for a Steady QR code…';
-    const scanLoop = async () => {
-      if (!dialog.open || !qrStream) return;
-      try {
-        if (video.readyState >= 2) {
-          const codes = await detector.detect(video);
-          const hit = codes.find(c => /^https?:\/\//i.test(String(c.rawValue || '').trim()));
-          if (hit && applyScannedSyncUrl(hit.rawValue)) return;
-        }
-      } catch { }
-      qrTimer = setTimeout(scanLoop, 180);
-    };
-    qrTimer = setTimeout(scanLoop, 200);
-  } catch {
-    if (status) status.textContent = 'Camera permission denied or unavailable — use "Scan from image" or paste the URL.';
-  }
-}
+function close() { if (onboardingLocked) return; dialog.close(); }
 function newTask(title = '', category = 'Personal', start = '', end = '') { return { id: uid(), title, category, start, end, done: false, note: '' }; }
 function stopSpeed() { speed.playing = false; clearTimeout(speed.timer); speed.timer = null; }
 function isMuslimUser() { return state.settings.religion === 'Muslim'; }
@@ -2655,7 +3514,7 @@ function applyAccentTheme(accent) {
   root.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.18)`);
   root.style.setProperty('--accent-border', `rgba(${r},${g},${b},0.52)`);
 }
-function render() { if (view === 'salah' && !isMuslimUser()) view = 'today'; document.querySelectorAll('nav [data-nav], .top-actions [data-nav]').forEach(b => b.hidden = (state.settings.hiddenSections || []).includes(b.dataset.nav) || (b.dataset.nav === 'coach' && !hasConfiguredAI()) || (b.dataset.nav === 'salah' && !isMuslimUser())); document.body.classList.toggle('solid', state.settings.solid); applyAccentTheme(state.settings.accent); $('#profile-name').innerHTML = `${esc(state.settings.name || 'Your profile')}<small>Your personal space</small>`; const ini = initials(state.settings.name || 'Steady User'); $$('.profile-link .avatar, .top-avatar-btn .avatar').forEach(av => { av.textContent = ini; }); $$('[data-nav]').forEach(b => { const active = b.dataset.nav === (['academy', 'typing', 'writing'].includes(view) ? 'learn' : view); b.classList.toggle('active', active); if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.bottom-dock button.active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (view === 'today') { if (!day().planned || editing) renderPlanner(); else renderDashboard(); } else if (view === 'calendar') renderCalendar(); else if (view === 'academy') academy.draw(); else if (view === 'learn') activeCustomCourse ? renderCustomCourse(activeCustomCourse) : activeRoadmap ? renderRoadmap(activeRoadmap) : activeCourse ? renderLesson() : renderLearning(); else if (view === 'notebook') notebook.render(); else if (view === 'journal') { if (state.settings.lockHash && !unlockedThisSession) requireUnlock(() => setView('journal')); else renderJournal(); } else if (view === 'salah') renderSalah(); else if (view === 'progress') renderProgress(); else if (view === 'typing') renderTyping(); else if (view === 'speed') renderSpeedReader(); else if (view === 'projects') renderProjects(); else if (view === 'books') renderBooks(); else if (view === 'journey') renderJourney(); else if (view === 'profile') renderProfile(); else if (view === 'admin') renderAdmin(); else if (view === 'writing') aiUI.renderWriting(); else if (view === 'coach') aiUI.renderCoach(); tickTimer(); }
+function render() { if (view === 'salah' && !isMuslimUser()) view = 'today'; if (view === 'journey' && (state.settings.hiddenSections || []).includes('journey')) view = 'today'; document.querySelectorAll('nav [data-nav], .top-actions [data-nav]').forEach(b => b.hidden = (state.settings.hiddenSections || []).includes(b.dataset.nav) || (b.dataset.nav === 'coach' && !hasConfiguredAI()) || (b.dataset.nav === 'salah' && !isMuslimUser())); document.body.classList.toggle('solid', state.settings.solid); applyAccentTheme(state.settings.accent); $('#profile-name').innerHTML = `${esc(state.settings.name || 'Your profile')}<small>Your personal space</small>`; const ini = initials(state.settings.name || 'Steady User'); $$('.profile-link .avatar, .top-avatar-btn .avatar').forEach(av => { av.textContent = ini; }); $$('[data-nav]').forEach(b => { const active = b.dataset.nav === (['academy', 'typing', 'writing'].includes(view) ? 'learn' : view); b.classList.toggle('active', active); if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.bottom-dock button.active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (view === 'today') { if (!day().planned || editing) renderPlanner(); else renderDashboard(); } else if (view === 'calendar') renderCalendar(); else if (view === 'academy') academy.draw(); else if (view === 'learn') activeCustomCourse ? renderCustomCourse(activeCustomCourse) : activeRoadmap ? renderRoadmap(activeRoadmap) : activeCourse ? renderLesson() : renderLearning(); else if (view === 'notebook') notebook.render(); else if (view === 'journal') { if (state.settings.lockHash && !unlockedThisSession) requireUnlock(() => setView('journal')); else renderJournal(); } else if (view === 'salah') renderSalah(); else if (view === 'progress') renderProgress(); else if (view === 'typing') renderTyping(); else if (view === 'speed') renderSpeedReader(); else if (view === 'projects') renderProjects(); else if (view === 'books') renderBooks(); else if (view === 'journey') renderJourney(); else if (view === 'profile') renderProfile(); else if (view === 'admin') renderAdmin(); else if (view === 'writing') aiUI.renderWriting(); else if (view === 'coach') aiUI.renderCoach(); tickTimer(); }
 function openAppDrawer() {
   const hidden = new Set(state.settings.hiddenSections || []);
   const items = [
@@ -3306,11 +4165,10 @@ function baserenderAdmin() {
   const profilePanel = `<section class="panel"><div class="section-head"><h2>Profile & appearance</h2>${adminProfileMode === 'view' ? `<button type="button" class="btn" data-action="profile-mode" data-mode="edit">Edit profile</button>` : ''}</div>${profileBody}</section>`;
   const remindersPanel = `<section class="panel"><h2>Task-start reminders</h2><p class="tiny muted">Reminders follow saved task times. Editing or completing a task updates its reminder. Your device’s notification settings and Focus mode control how alerts appear.</p>${native ? `<div class="admin-actions"><button class="btn btn-primary" data-action="enable-reminders">Enable notifications</button><button class="btn" data-action="test-reminders">Send test alert</button>${window.webkit?.messageHandlers?.batterySettings ? `<button class="btn" data-action="battery-settings">Disable battery restrictions (HyperOS)</button>` : ''}<button class="text-btn" data-action="disable-reminders">Disable reminders</button></div>` : '<p class="tiny muted">Open the installed Steady Mac or Android app to enable system notifications.</p>'}<p class="tiny muted">The next 60 future tasks are scheduled. Save plans in the Mac app to keep notifications current.</p></section>`;
   const lockPanel = `<section class="panel"><h2>Privacy lock</h2><p class="tiny muted">${state.settings.lockHash ? 'Passcode lock is active for Journal and Backup & settings.' : 'Protect Journal and Backup & settings with a passcode on this device.'}</p><form id="privacy-lock-form">${state.settings.lockHash ? `<label class="field">Current passcode<input class="input" type="password" name="currentPasscode" required placeholder="Enter current passcode"></label>` : ''}<label class="field">${state.settings.lockHash ? 'New passcode' : 'Set passcode'}<input class="input" type="password" name="passcode" minlength="4" maxlength="80" required placeholder="At least 4 characters"></label><div class="error" id="privacy-lock-error" role="alert"></div><div class="admin-actions"><button class="btn btn-primary">${state.settings.lockHash ? 'Update passcode' : 'Enable lock'}</button>${state.settings.lockHash ? button('Lock now', 'lock-now') + button('Remove lock', 'remove-lock') : ''}</div></form></section>`;
-  const aiPanel = `<details class="panel admin-collapse"><summary>AI Integration (Optional)</summary><div class="admin-collapse-body"><p class="tiny muted">Connect Ollama (e.g. Qwen on your computer) or your own Gemini / OpenAI / Groq API key to generate plans, subjects, and reading passages directly inside Steady. Keys stay only on this device.</p><form id="ai-config-form"><label class="field">AI provider<select class="input" name="provider">${isWebHost ? `<option value="ollama-local" ${aiProv === 'ollama-local' ? 'selected' : ''}>Local Ollama (this computer)</option>` : `<option value="none" ${aiProv === 'none' ? 'selected' : ''}>Off (use free ChatGPT copy/paste)</option><option value="ollama-lan" ${aiProv === 'ollama-lan' ? 'selected' : ''}>Linked computer Ollama (over Wi-Fi)</option>`}<option value="gemini" ${aiProv === 'gemini' ? 'selected' : ''}>Google Gemini API</option><option value="openai" ${aiProv === 'openai' ? 'selected' : ''}>OpenAI / Groq / Compatible API</option></select></label><label class="field">Model name (optional)<input class="input" name="model" value="${esc(aiCfg.model || '')}" placeholder="e.g. qwen3:4b-instruct-2507-q4_K_M or gemini-2.5-flash"></label><label class="field">API base URL (OpenAI/Groq only)<input class="input" name="baseUrl" value="${esc(aiCfg.baseUrl || '')}" placeholder="https://api.openai.com/v1 or https://api.groq.com/openai/v1"></label><label class="field">API key (Gemini / OpenAI / Groq)<input class="input" type="password" name="apiKey" value="${esc(aiCfg.apiKey || '')}" placeholder="Stored locally on this device only" ${aiProv === 'gemini' || aiProv === 'openai' ? 'required' : ''}></label><div class="error" id="ai-config-error" role="alert"></div><button class="btn btn-primary">Save AI settings</button></form></div></details>`;
+  const aiPanel = `<details class="panel admin-collapse"><summary>AI Integration (Optional)</summary><div class="admin-collapse-body"><p class="tiny muted">Connect Ollama (e.g. Qwen on your computer) or your own Gemini / OpenAI / Groq API key to generate plans, subjects, and reading passages directly inside Steady. Keys stay only on this device.</p><form id="ai-config-form"><label class="field">AI provider<select class="input" name="provider">${isWebHost ? `<option value="ollama-local" ${aiProv === 'ollama-local' ? 'selected' : ''}>Local Ollama (this computer)</option>` : `<option value="none" ${aiProv === 'none' ? 'selected' : ''}>Off (use free ChatGPT copy/paste)</option>`}<option value="gemini" ${aiProv === 'gemini' ? 'selected' : ''}>Google Gemini API</option><option value="openai" ${aiProv === 'openai' ? 'selected' : ''}>OpenAI / Groq / Compatible API</option></select></label><label class="field">Model name (optional)<input class="input" name="model" value="${esc(aiCfg.model || '')}" placeholder="e.g. qwen3:4b-instruct-2507-q4_K_M or gemini-2.5-flash"></label><label class="field">API base URL (OpenAI/Groq only)<input class="input" name="baseUrl" value="${esc(aiCfg.baseUrl || '')}" placeholder="https://api.openai.com/v1 or https://api.groq.com/openai/v1"></label><label class="field">API key (Gemini / OpenAI / Groq)<input class="input" type="password" name="apiKey" value="${esc(aiCfg.apiKey || '')}" placeholder="Stored locally on this device only" ${aiProv === 'gemini' || aiProv === 'openai' ? 'required' : ''}></label><div class="error" id="ai-config-error" role="alert"></div><button class="btn btn-primary">Save AI settings</button></form></div></details>`;
   const sectionsPanel = `<details class="panel admin-collapse"><summary>Manage sidebar sections</summary><div class="admin-collapse-body"><p class="tiny muted">Hide sections you are not using. Your saved records remain available when you show them again.</p><div class="admin-sections">${managedSections.filter(([id]) => id !== 'salah' || isMuslimUser()).map(([id, name]) => `<label><input type="checkbox" data-section="${id}" ${hidden.includes(id) ? '' : 'checked'}> ${name}</label>`).join('')}</div><button class="text-btn" data-action="show-all-sections">Show every section</button></div></details>`;
-  const syncPanel = `<details class="panel admin-collapse"><summary>Link multiple devices</summary><div class="admin-collapse-body">${isWebHost ? `<p class="tiny muted">Keep Steady open on this computer and connect your other devices to the same Wi-Fi. Use the QR code button to link without a password, or share this URL with your sync password:</p><p><strong id="mac-sync-url">Checking Wi-Fi address…</strong></p><p class="tiny muted" id="mac-sync-status">Checking sync password…</p><form id="host-sync-pin-form"><label class="field">Set or change sync password<input class="input" type="password" name="pin" minlength="4" maxlength="80" required placeholder="At least 4 characters"></label><div class="error" id="host-pin-error" role="alert"></div><div class="admin-actions"><button class="btn btn-primary">Save sync password</button>${button('Sync now', 'sync-now')}${button('New unique link', 'rotate-sync-link')}<button type="button" class="btn icon-only-btn" data-action="show-sync-qr" aria-label="Generate QR code" title="Generate QR code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4M14 20h3M20 14v3"/></svg></button><button type="button" class="btn icon-only-btn" data-action="scan-sync-qr" aria-label="Scan QR code" title="Scan QR code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button></div></form>` : `<p class="tiny muted">Scan a QR code to link without a password, or enter your host device’s Steady URL and sync password:</p><form id="sync-url-form"><label class="field">Host Steady URL<input class="input" name="syncUrl" required placeholder="http://192.168.1.x:4173/s/..." value="${esc(localStorage.getItem('steady.syncUrl') || '')}"></label><label class="field">Sync password (not needed if linked via QR)<input class="input" type="password" name="syncPin" ${localStorage.getItem('steady.syncQrToken') ? '' : 'required'} placeholder="Enter sync password" value="${esc(localStorage.getItem('steady.syncPin') || '')}"></label><div class="error" id="sync-url-error" role="alert"></div><div class="admin-actions"><button class="btn btn-primary">Save & link</button><button type="button" class="btn icon-only-btn" data-action="scan-sync-qr" aria-label="Scan QR code" title="Scan QR code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="4" y1="12" x2="20" y2="12"/></svg></button><button type="button" class="btn icon-only-btn" data-action="show-sync-qr" aria-label="Generate QR code" title="Generate QR code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM17 17h4v4M14 20h3M20 14v3"/></svg></button>${button('Sync now', 'sync-now')}</div></form>`}</div></details>`;
   const backupPanel = `<section class="panel"><h2>Records & backups</h2><p class="tiny muted">${Object.keys(state.days).length} saved days · ${Object.keys(state.lessons).length} lesson checks · ${Object.keys(state.roadmaps || {}).length} roadmap stages · ${state.projects.length} projects · ${(state.books || []).length} books</p><div class="admin-actions">${button('Export backup', 'export')}${button('Export encrypted backup', 'export-encrypted')}${button('Restore backup', 'import')}${blocked ? button('Export original stored data', 'export-original') : ''}</div><p class="tiny muted">Importing replaces this app’s records after a review. Keep regular backups of your learning and journal.</p></section>`;
-  main.innerHTML = heading('Administrator', 'Your app, your preferences.', 'Manage your personal setup, reminders and visible sections. Changes stay on this device.') + `<div class="admin-grid"><div class="admin-col">${profilePanel}${remindersPanel}${lockPanel}</div><div class="admin-col">${aiPanel}${sectionsPanel}${syncPanel}${backupPanel}</div></div>`;
+  main.innerHTML = heading('Administrator', 'Your app, your preferences.', 'Manage your personal setup, reminders and visible sections. Changes stay on this device.') + `<div class="admin-grid"><div class="admin-col">${profilePanel}${remindersPanel}${lockPanel}</div><div class="admin-col">${aiPanel}${sectionsPanel}${backupPanel}</div></div>`;
 }
 function openSettings() { if (state.settings.lockHash && !unlockedThisSession) { requireUnlock(openSettings); return; } modal('Your space, your settings', `<label class="field">Your name<input class="input" id="setting-name" maxlength="80" value="${esc(state.settings.name)}"></label><label class="field"><input type="checkbox" id="setting-solid" ${state.settings.solid ? 'checked' : ''}> Reduce transparency for clearer contrast</label>${button('Save preferences', 'save-settings', true)}<div style="border-top:1px solid #fff3;margin-top:25px;padding-top:20px">${window.webkit?.messageHandlers?.enableReminders ? '<h3>Task reminders</h3><p class="tiny muted">Notify me when a saved task starts. Allow Steady notifications in macOS. Updated plans replace old reminders.</p><button class="btn" type="button" onclick="window.webkit.messageHandlers.enableReminders.postMessage({})">Enable task reminders</button><hr>' : ''}<h3>Keep a copy of your records</h3><p class="tiny muted">Records are saved in this browser, not synced or encrypted by Steady. Clearing browser data removes them. Export regularly and keep journal backups private.</p><div class="dialog-actions" style="justify-content:flex-start">${button('Export backup', 'export')}${button('Export encrypted', 'export-encrypted')}${button('Restore backup', 'import')}</div>${blocked ? button('Export original stored data', 'export-original') : ''}</div><p class="tiny muted" style="margin-top:22px">Open Steady Focus 0.2.app for a floating timer above your other Mac apps. It syncs with this page while the local Steady server is running.</p>`); }
 function download(name, content, type) { if (window.webkit?.messageHandlers?.saveFile) { window.webkit.messageHandlers.saveFile.postMessage({ name, content: String(content) }); return; } const url = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a'); a.href = url; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(url), 5000); }
@@ -3379,7 +4237,7 @@ const actions = {
   'new-project': () => projectModal(), 'edit-project': b => projectModal(b.dataset.id), 'edit-book': b => bookModal(b.dataset.id), 'delete-book': b => { const book = (state.books || []).find(x => x.id === b.dataset.id); if (!book || !confirm(`Remove “${book.title}” from your completed books?`)) return; state.books = state.books.filter(x => x.id !== b.dataset.id); if (save()) { renderBooks(); notify('Book removed.'); } },
   'save-settings': () => { const name = $('#setting-name').value.trim(); if (!name) { notify('Enter your name.'); return; } state.settings.name = name; state.settings.solid = $('#setting-solid').checked; save(); close(); render(); notify('Preferences saved.'); },
   'export': () => requireUnlock(() => download(`steady-backup-${dayKey()}.json`, JSON.stringify(state, null, 2), 'application/json')), 'export-encrypted': () => requireUnlock(() => modal('Export encrypted backup', `<p class="tiny muted">Your backup will be encrypted locally using AES-GCM. Keep this password safe — it cannot be recovered.</p><form id="encrypt-backup-form"><label class="field">Backup password<input class="input" type="password" name="password" minlength="4" maxlength="120" required placeholder="At least 4 characters"></label><div class="dialog-actions"><button class="btn btn-primary">Encrypt & download</button></div></form>`)), 'lock-now': () => { unlockedThisSession = false; if (view === 'journal') view = 'today'; render(); notify('Private sections locked.'); }, 'remove-lock': () => requireUnlock(() => { delete state.settings.lockHash; unlockedThisSession = false; if (save()) { render(); notify('Privacy lock removed.'); } }), 'export-original': () => download('steady-original-data.json', localStorage.getItem(KEY) || '{}', 'application/json'), 'import': () => requireUnlock(() => $('#restore-file').click()),
-  'rotate-sync-link': () => { fetch('/api/sync-rotate', { method: 'POST' }).then(r => r.json()).then(d => { if (d.ok) { const el = $('#mac-sync-url'); if (el && d.url) el.textContent = d.url; hostQrUrl = d.qrUrl || d.url || ''; notify('Generated new unique sync URL.'); } }).catch(() => notify('Could not rotate sync URL.')); }, 'show-sync-qr': async () => { if (isWebHost) { if (!hostQrUrl) { try { const d = await fetch('/api/sync-info').then(r => r.json()); hostQrUrl = d.qrUrl || d.url || ''; } catch { } } showSyncQr(hostQrUrl || $('#mac-sync-url')?.textContent); return; } const rawUrl = $('#sync-url-form [name="syncUrl"]')?.value || localStorage.getItem('steady.syncUrl') || ''; const { base, qrToken } = parseSyncInput(rawUrl); const tok = qrToken || localStorage.getItem('steady.syncQrToken') || ''; showSyncQr(base && tok ? `${base}?t=${encodeURIComponent(tok)}` : base); }, 'scan-sync-qr': () => openQrScanner(), 'sync-now': () => pullSync(false), 'reset-all-data': () => requireUnlock(() => { modal('Reset all app data?', `<p class="tiny muted">This permanently clears all tasks, plans, completed books, journal entries, learning progress, notebook pages, settings, timers, and scheduled reminders on this device.</p><div class="dialog-actions">${button('Cancel', 'close')}<button class="btn danger-btn" data-action="confirm-reset-all-data">Reset everything</button></div>`); }), 'confirm-reset-all-data': () => { localStorage.removeItem(KEY); localStorage.removeItem('steady.snapshots'); localStorage.removeItem('steady.session'); for (const key of Object.keys(localStorage)) if (key.startsWith('steady.draft.')) localStorage.removeItem(key); state = emptyState(); lastStored = null; blocked = false; storageError = false; typing = null; typingAI = { busy: false, error: '', preview: null, controller: null }; draft = []; activeCourse = null; activeRoadmap = null; selectedDate = currentDate = dayKey(); view = 'today'; onboardDraft = { step: 1, name: '', gender: '', religion: '', dob: '', phone: '', bio: '' }; close(); if (save()) { pushSync(true); render(); showOnboardingModal(); notify('All Steady tasks and data have been reset.'); } },
+  'reset-all-data': () => requireUnlock(() => { modal('Reset all app data?', `<p class="tiny muted">This permanently clears all tasks, plans, completed books, journal entries, learning progress, notebook pages, settings, timers, and scheduled reminders on this device.</p><div class="dialog-actions">${button('Cancel', 'close')}<button class="btn danger-btn" data-action="confirm-reset-all-data">Reset everything</button></div>`); }), 'confirm-reset-all-data': () => { localStorage.removeItem(KEY); localStorage.removeItem('steady.snapshots'); localStorage.removeItem('steady.session'); for (const key of Object.keys(localStorage)) if (key.startsWith('steady.draft.')) localStorage.removeItem(key); state = emptyState(); lastStored = null; blocked = false; storageError = false; typing = null; typingAI = { busy: false, error: '', preview: null, controller: null }; draft = []; activeCourse = null; activeRoadmap = null; selectedDate = currentDate = dayKey(); view = 'today'; onboardDraft = { step: 1, name: '', gender: '', religion: '', dob: '', phone: '', bio: '' }; close(); if (save()) { render(); showOnboardingModal(); notify('All Steady tasks and data have been reset.'); } },
   'confirm-import': () => { if (!pendingImport) return; automaticBackup(lastStored, true); state = pendingImport; pendingImport = null; blocked = false; lastStored = localStorage.getItem(KEY); if (save()) { close(); selectedDate = dayKey(); view = 'today'; editing = false; draft = []; render(); notify('Backup restored.'); } },
   'resume': () => { const skills = demonstrated(), projects = state.projects.filter(p => p.status === 'Done'); const text = `${state.settings.name}\n${state.settings.bio ? state.settings.bio + '\n' : ''}\nRESUME DRAFT — REVIEW BEFORE SHARING\n\nPRACTISED SKILLS\n${skills.map(s => '- ' + s.skill + ' (practice check, ' + s.date + ')').join('\n') || 'No completed practice checks yet.'}\n\nCOMPLETED PROJECTS\n${projects.map(p => p.title + '\n' + p.note).join('\n\n') || 'Add completed project evidence before sharing.'}\n\nThis draft contains self-recorded learning evidence, not verified professional qualifications.\n`; download('steady-resume-draft.txt', text, 'text/plain'); notify('Resume draft downloaded. Review every claim before sharing.'); },
   'linkedin': () => { const skills = demonstrated(), s = skills.at(-1); modal('A post you can make your own', `<p class="tiny muted">Based only on your recorded learning. Nothing is published automatically.</p><textarea class="input journal-area" id="post-draft">${esc(s ? `Today I practised ${s.skill.toLowerCase()}.\n\n${s.evidence}\n\nMy next step is to apply this in a small project and check what I can do independently.` : 'Today I’m setting a clearer learning routine: choose a small commitment, practise it, and reflect on what I understand.\n\nNext, I’ll share a concrete example from my work.')}</textarea>${button('Download draft', 'download-post', true)}`); }, 'download-post': () => download('learning-post-draft.txt', $('#post-draft').value, 'text/plain'),
@@ -3411,7 +4269,7 @@ document.addEventListener('submit', e => { e.preventDefault(); const form = e.ta
   if (code && code.length < 4) { setFieldError(form, 'passcode', 'Passcode must be at least 4 characters, or tap Skip.'); return; }
   finishOnboarding(code);
   return;
-} if (form.id === 'ai-config-form') { const provider = String(fd.get('provider') || 'none'), model = String(fd.get('model') || '').trim(), baseUrl = String(fd.get('baseUrl') || '').trim(), apiKey = String(fd.get('apiKey') || '').trim(); if ((provider === 'gemini' || provider === 'openai') && !apiKey) { setFieldError(form, 'apiKey', 'Please enter your API key for this provider.'); return; } if (provider === 'openai' && baseUrl && !/^https?:\/\//i.test(baseUrl)) { setFieldError(form, 'baseUrl', 'API base URL must start with https:// or http://.'); return; } if (provider === 'ollama-lan' && !getSyncBase()) { setFieldError(form, 'provider', 'Link your host computer under Link multiple devices first.'); return; } if (model && !/^[A-Za-z0-9._:/-]{2,80}$/.test(model)) { setFieldError(form, 'model', 'Model name contains invalid characters.'); return; } localStorage.setItem('steady.aiConfig', JSON.stringify({ provider, model, baseUrl, apiKey })); render(); notify(hasConfiguredAI() ? 'AI settings saved — AI planning & Coach are now enabled!' : 'AI settings saved on this device.'); return; } if (form.id === 'speed-text-form') { const text = String(fd.get('text') || '').trim(); if (!text) { setFieldError(form, 'text', 'Please paste or enter text to read.'); return; } stopSpeed(); speed.text = text; speed.words = text.split(/\s+/); speed.index = 0; speed.activeId = null; renderSpeedReader(); notify(`Loaded ${speed.words.length} words.`); return; } if (form.id === 'chatgpt-speed-form') { const text = String(fd.get('text') || '').trim(); if (!text) { setFieldError(form, 'text', 'Please paste ChatGPT’s text here.'); return; } stopSpeed(); speed.text = text; speed.words = text.split(/\s+/); speed.index = 0; speed.activeId = null; close(); renderSpeedReader(); notify(`Loaded ${speed.words.length} words from ChatGPT.`); return; } if (form.id === 'calendar-event-form') { const title = String(fd.get('title')).trim(), date = String(fd.get('date') || ''); if (!title) { setFieldError(form, 'title', 'Please enter an event title.'); return; } if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setFieldError(form, 'date', 'Please choose a valid date.'); return; } state.events ||= []; state.events.push({ id: uid(), title, date, time: String(fd.get('time') || ''), category: String(fd.get('category') || 'Event'), notes: String(fd.get('notes') || '').trim() }); selectedDate = date; calendarMonth = date.slice(0, 7); if (save()) { renderCalendar(); notify('Event saved.'); } return; } if (form.id === 'chatgpt-plan-form') { try { const parsed = extractJsonBlock(fd.get('reply')); const items = Array.isArray(parsed) ? parsed : (parsed?.tasks || parsed?.schedule || parsed?.plan || parsed?.items || Object.values(parsed || {}).find(v => Array.isArray(v))); if (!Array.isArray(items) || !items.length) throw Error('No tasks found in JSON. Make sure it contains a "tasks" list.'); const next = items.slice(0, 12).map(t => newTask(String(t.title || t.task || 'Untitled').trim().slice(0, 120), categories.includes(t.category) ? t.category : 'Personal', plannerTime(String(t.start || '')).slice(0, 5), plannerTime(String(t.end || '')).slice(0, 5))); draft = next; saveDraft(); close(); renderRows(); notify(`Imported ${next.length} tasks from ChatGPT. Review and save your plan.`); } catch (err) { setFieldError(form, 'reply', err.message || 'Could not read ChatGPT JSON.'); } return; } if (form.id === 'chatgpt-subject-form') { try { const parsed = extractJsonBlock(fd.get('reply')); const name = String(parsed?.name || '').trim().slice(0, 140); if (!name) throw Error('Missing subject name in JSON.'); const topics = Array.isArray(parsed.topics) ? parsed.topics.slice(0, 25).map(tp => ({ id: uid(), title: String(tp?.title || 'Topic').trim().slice(0, 180), notes: String(tp?.notes || '').trim().slice(0, 10000), done: false })).filter(tp => tp.title) : []; const course = { id: uid(), name, description: String(parsed?.description || '').trim().slice(0, 1000), resourceUrl: safeHttpUrl(String(parsed?.resourceUrl || '').slice(0, 500)), topics }; state.customCourses ||= []; state.customCourses.unshift(course); if (save()) { close(); activeCustomCourse = course.id; renderCustomCourse(course.id); notify(`Added "${name}" with ${topics.length} topics.`); } } catch (err) { setFieldError(form, 'reply', err.message || 'Could not read ChatGPT JSON.'); } return; } if (form.id === 'unlock-form') { if (Date.now() < unlockBlockedUntil) { setFieldError(form, 'passcode', 'Too many wrong passcodes. Wait 30 seconds and try again.'); return; } const code = String(fd.get('passcode') || ''); if (!code) { setFieldError(form, 'passcode', 'Please enter your passcode.'); return; } hashPasscode(code).then(h => { if (h !== state.settings.lockHash) { unlockFailures++; if (unlockFailures >= 5) { unlockBlockedUntil = Date.now() + 30000; unlockFailures = 0; } setFieldError(form, 'passcode', 'Incorrect passcode. Please try again.'); return; } unlockFailures = 0; unlockBlockedUntil = 0; unlockedThisSession = true; const fn = pendingUnlockAction; pendingUnlockAction = null; close(); if (fn) fn(); }); return; } if (form.id === 'privacy-lock-form') { const code = String(fd.get('passcode') || '').trim(), current = String(fd.get('currentPasscode') || ''); if (code.length < 4) { setFieldError(form, 'passcode', 'Passcode must be at least 4 characters.'); return; } (async () => { if (state.settings.lockHash) { const curHash = await hashPasscode(current); if (curHash !== state.settings.lockHash) { setFieldError(form, 'currentPasscode', 'Current passcode is incorrect.'); return; } } const h = await hashPasscode(code); state.settings.lockHash = h; unlockedThisSession = true; if (save()) { render(); notify(current ? 'Passcode updated.' : 'Privacy lock enabled.'); } })(); return; } if (form.id === 'encrypt-backup-form') { const pw = String(fd.get('password') || ''); if (pw.length < 4) { setFieldError(form, 'password', 'Password must be at least 4 characters.'); return; } encryptBackupText(JSON.stringify(state, null, 2), pw).then(out => { close(); download(`steady-encrypted-backup-${dayKey()}.json`, out, 'application/json'); notify('Encrypted backup downloaded.'); }).catch(() => setFieldError(form, 'password', 'Could not encrypt backup.')); return; } if (form.id === 'decrypt-backup-form') { const pw = String(fd.get('password') || ''); if (!pendingEncryptedBackup) return; if (!pw) { setFieldError(form, 'password', 'Please enter your backup password.'); return; } decryptBackupText(pendingEncryptedBackup, pw).then(plain => { pendingEncryptedBackup = null; pendingImport = validateBackup(JSON.parse(plain)); modal('Restore this backup?', `<p class="tiny muted">This will replace this browser’s records with ${Object.keys(pendingImport.days).length} saved days and ${pendingImport.projects.length} projects. Export your current records first if you want to keep them.</p><div class="dialog-actions">${button('Export current records', 'export')}${button('Replace with backup', 'confirm-import', true)}</div>`); }).catch(() => setFieldError(form, 'password', 'Incorrect password or corrupted encrypted backup.')); return; } if (form.id === 'host-sync-pin-form') { const pin = String(fd.get('pin') || '').trim(); if (pin.length < 4) { setFieldError(form, 'pin', 'Password must be at least 4 characters.'); return; } fetch('/api/sync-pin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pin }) }).then(r => r.json()).then(d => { if (d.ok) { form.reset(); const st = $('#mac-sync-status'); if (st) st.textContent = 'Sync password is set. Enter it on your phone to link.'; notify('Sync password saved.'); } else setFieldError(form, 'pin', d.error || 'Could not save password.'); }).catch(() => setFieldError(form, 'pin', 'Could not save sync password.')); return; } if (form.id === 'custom-course-form') { const name = String(fd.get('name')).trim(); if (!name) { setFieldError(form, 'name', 'Please enter a subject name.'); return; } state.customCourses ||= []; let c = state.customCourses.find(x => x.id === form.dataset.id); if (!c) { c = { id: uid(), topics: [] }; state.customCourses.unshift(c); } Object.assign(c, { name, description: String(fd.get('description')).trim(), resourceUrl: safeHttpUrl(fd.get('resourceUrl')) }); if (save()) { close(); if (activeCustomCourse === c.id) renderCustomCourse(c.id); else renderLearning(); notify('Subject saved.'); } return; } if (form.id === 'custom-topic-form') { const c = (state.customCourses || []).find(x => x.id === form.dataset.id), title = String(fd.get('title')).trim(); if (!c || !title) { setFieldError(form, 'title', 'Please enter a topic title.'); return; } c.topics.push({ id: uid(), title, notes: String(fd.get('notes')).trim(), done: false }); if (save()) { renderCustomCourse(c.id); notify('Topic added.'); } return; } if (form.id === 'sync-url-form') { const { base: url, qrToken: parsedQr } = parseSyncInput(fd.get('syncUrl')), pin = String(fd.get('syncPin') || '').trim(); if (!url || !/^https?:\/\//i.test(url)) { setFieldError(form, 'syncUrl', 'Enter a valid Host Steady URL (e.g. http://192.168.1.5:4173).'); return; } const activeQr = parsedQr || localStorage.getItem('steady.syncQrToken') || ''; if (!pin && !activeQr) { setFieldError(form, 'syncPin', 'Enter the sync password or scan a QR code.'); return; } localStorage.setItem('steady.syncUrl', url); if (parsedQr) localStorage.setItem('steady.syncQrToken', parsedQr); if (pin) localStorage.setItem('steady.syncPin', pin); pullSync(false).then(ok => { if (!ok) setFieldError(form, 'syncUrl', 'Could not sync. Check URL, QR/password, and Wi-Fi.'); }); return; } if (form.id === 'admin-preferences') { const name = String(fd.get('name')).trim(), gender = String(fd.get('gender') || '').slice(0, 32), religion = String(fd.get('religion') || '').trim().slice(0, 40), rawDob = String(fd.get('dob') || '').trim(), dob = parseDobInput(rawDob), phone = String(fd.get('phone') || '').trim().slice(0, 40), bio = String(fd.get('bio') || '').trim().slice(0, 160); if (!name || name.length < 2) { setFieldError(form, 'name', 'Please enter your name (at least 2 characters).'); return; } if (rawDob && dob === null) { setFieldError(form, 'dob', 'Please enter a valid date in DD/MM/YYYY format.'); return; } if (phone && !/^\+?[\d\s()-]{7,20}$/.test(phone)) { setFieldError(form, 'phone', 'Please enter a valid phone number.'); return; } Object.assign(state.settings, { name, gender, religion, dob, phone, bio, solid: fd.has('solid') }); ensureBirthdayEvent(dob, name); if (save()) { adminProfileMode = 'view'; render(); notify('Preferences saved.'); checkBirthdayWish(); } return; } if (form.classList.contains('roadmap-form')) { const track = form.dataset.track, stages = roadmaps[track], next = stages.find(s => !state.roadmaps?.[track + '/' + s.id]), evidence = String(fd.get('evidence')).trim(); if (next?.id !== form.dataset.stage || evidence.length < 15) return; state.roadmaps ||= {}; state.roadmaps[track + '/' + next.id] = { date: dayKey(), evidence }; if (save()) { renderRoadmap(track); notify('Stage recorded. Your next step is ready.'); } return; } if (form.id === 'lesson-form') { const c = courses.find(c => c.id === activeCourse), l = c.lessons[lessonIndex], feedback = $('#lesson-feedback'); if (Number(fd.get('answer')) !== l.answer) { feedback.textContent = 'Try again. ' + l.why; return; } const evidence = $('#lesson-evidence').value.trim(); if (evidence.length < 15) { feedback.textContent = 'Add a short explanation or practice attempt before saving.'; return; } state.lessons[c.id + '/' + l.id] = { date: dayKey(), evidence }; routineUI.addLessonCard(c.id + '/' + l.id, ({ python: 'Python & ML', maths: 'Maths', dsa: 'DSA', german: 'German', research: 'Research', ielts: 'IELTS' })[c.id] || 'Personal', l.name, l.body + ' ' + l.example); save(); renderLesson(); $('#lesson-feedback').textContent = 'Correct. ' + l.why + ' Your practice has been saved to your profile.'; } if (form.id === 'manual-prayers') { const data = { source: 'Manually entered from your timetable' }; for (const p of prayerNames) { const value = fd.get(p); if (!Number.isFinite(minutes(value))) return; data[p] = value; } day().prayerTimes = data; save(); close(); renderSalah(); } if (form.id === 'project-form') { const title = String(fd.get('title')).trim(); if (!title) return; let p = state.projects.find(p => p.id === form.dataset.id); if (!p) { p = { id: uid(), status: 'Planned' }; state.projects.push(p); } Object.assign(p, { title, due: String(fd.get('due')), note: String(fd.get('note')) }); save(); close(); renderProjects(); } if (form.id === 'book-form') { const title = String(fd.get('title')).trim(); if (!title) return; state.books ||= []; state.books.unshift({ id: uid(), title, author: String(fd.get('author')).trim(), completedDate: String(fd.get('completedDate')), summary: String(fd.get('summary')).trim() }); if (save()) { renderBooks(); notify('Book saved to your completed list.'); } } if (form.id === 'edit-book-form') { const title = String(fd.get('title')).trim(), b = (state.books || []).find(x => x.id === form.dataset.id); if (!title || !b) return; Object.assign(b, { title, author: String(fd.get('author')).trim(), completedDate: String(fd.get('completedDate')), summary: String(fd.get('summary')).trim() }); if (save()) { close(); renderBooks(); notify('Book updated.'); } } if (form.id === 'task-note-form') { const t = day().tasks.find(t => t.id === form.dataset.id); t.note = String(fd.get('note')); save(); close(); notify('Reflection saved.'); } if (form.id === 'focus-reflection') { const timer = state.timer; if (!timer) return; const t = day(timer.day).tasks.find(t => t.id === timer.taskId); if (t) { t.note = String(fd.get('note')); if (fd.has('complete')) t.done = true; } else { const d = day(timer.day), entry = timer.title + ': ' + String(fd.get('note')); if ((d.learned + '\n\n' + entry).length > 20000) { notify('Your daily learning log is full. Copy this reflection before ending the session.'); return; } d.learned = [d.learned, entry].filter(Boolean).join('\n\n'); } selectedDate = timer.day; state.timer = null; save(); close(); view = 'today'; editing = false; render(); notify('Your work and reflection are saved.'); } });
+} if (form.id === 'ai-config-form') { const provider = String(fd.get('provider') || 'none'), model = String(fd.get('model') || '').trim(), baseUrl = String(fd.get('baseUrl') || '').trim(), apiKey = String(fd.get('apiKey') || '').trim(); if ((provider === 'gemini' || provider === 'openai') && !apiKey) { setFieldError(form, 'apiKey', 'Please enter your API key for this provider.'); return; } if (provider === 'openai' && baseUrl && !/^https?:\/\//i.test(baseUrl)) { setFieldError(form, 'baseUrl', 'API base URL must start with https:// or http://.'); return; } if (model && !/^[A-Za-z0-9._:/-]{2,80}$/.test(model)) { setFieldError(form, 'model', 'Model name contains invalid characters.'); return; } localStorage.setItem('steady.aiConfig', JSON.stringify({ provider, model, baseUrl, apiKey })); render(); notify(hasConfiguredAI() ? 'AI settings saved — AI planning & Coach are now enabled!' : 'AI settings saved on this device.'); return; } if (form.id === 'speed-text-form') { const text = String(fd.get('text') || '').trim(); if (!text) { setFieldError(form, 'text', 'Please paste or enter text to read.'); return; } stopSpeed(); speed.text = text; speed.words = text.split(/\s+/); speed.index = 0; speed.activeId = null; renderSpeedReader(); notify(`Loaded ${speed.words.length} words.`); return; } if (form.id === 'chatgpt-speed-form') { const text = String(fd.get('text') || '').trim(); if (!text) { setFieldError(form, 'text', 'Please paste ChatGPT’s text here.'); return; } stopSpeed(); speed.text = text; speed.words = text.split(/\s+/); speed.index = 0; speed.activeId = null; close(); renderSpeedReader(); notify(`Loaded ${speed.words.length} words from ChatGPT.`); return; } if (form.id === 'calendar-event-form') { const title = String(fd.get('title')).trim(), date = String(fd.get('date') || ''); if (!title) { setFieldError(form, 'title', 'Please enter an event title.'); return; } if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { setFieldError(form, 'date', 'Please choose a valid date.'); return; } state.events ||= []; state.events.push({ id: uid(), title, date, time: String(fd.get('time') || ''), category: String(fd.get('category') || 'Event'), notes: String(fd.get('notes') || '').trim() }); selectedDate = date; calendarMonth = date.slice(0, 7); if (save()) { renderCalendar(); notify('Event saved.'); } return; } if (form.id === 'chatgpt-plan-form') { try { const parsed = extractJsonBlock(fd.get('reply')); const items = Array.isArray(parsed) ? parsed : (parsed?.tasks || parsed?.schedule || parsed?.plan || parsed?.items || Object.values(parsed || {}).find(v => Array.isArray(v))); if (!Array.isArray(items) || !items.length) throw Error('No tasks found in JSON. Make sure it contains a "tasks" list.'); const next = items.slice(0, 12).map(t => newTask(String(t.title || t.task || 'Untitled').trim().slice(0, 120), categories.includes(t.category) ? t.category : 'Personal', plannerTime(String(t.start || '')).slice(0, 5), plannerTime(String(t.end || '')).slice(0, 5))); draft = next; saveDraft(); close(); renderRows(); notify(`Imported ${next.length} tasks from ChatGPT. Review and save your plan.`); } catch (err) { setFieldError(form, 'reply', err.message || 'Could not read ChatGPT JSON.'); } return; } if (form.id === 'chatgpt-subject-form') { try { const parsed = extractJsonBlock(fd.get('reply')); const name = String(parsed?.name || '').trim().slice(0, 140); if (!name) throw Error('Missing subject name in JSON.'); const topics = Array.isArray(parsed.topics) ? parsed.topics.slice(0, 25).map(tp => ({ id: uid(), title: String(tp?.title || 'Topic').trim().slice(0, 180), notes: String(tp?.notes || '').trim().slice(0, 10000), done: false })).filter(tp => tp.title) : []; const course = { id: uid(), name, description: String(parsed?.description || '').trim().slice(0, 1000), resourceUrl: safeHttpUrl(String(parsed?.resourceUrl || '').slice(0, 500)), topics }; state.customCourses ||= []; state.customCourses.unshift(course); if (save()) { close(); activeCustomCourse = course.id; renderCustomCourse(course.id); notify(`Added "${name}" with ${topics.length} topics.`); } } catch (err) { setFieldError(form, 'reply', err.message || 'Could not read ChatGPT JSON.'); } return; } if (form.id === 'unlock-form') { if (Date.now() < unlockBlockedUntil) { setFieldError(form, 'passcode', 'Too many wrong passcodes. Wait 30 seconds and try again.'); return; } const code = String(fd.get('passcode') || ''); if (!code) { setFieldError(form, 'passcode', 'Please enter your passcode.'); return; } hashPasscode(code).then(h => { if (h !== state.settings.lockHash) { unlockFailures++; if (unlockFailures >= 5) { unlockBlockedUntil = Date.now() + 30000; unlockFailures = 0; } setFieldError(form, 'passcode', 'Incorrect passcode. Please try again.'); return; } unlockFailures = 0; unlockBlockedUntil = 0; unlockedThisSession = true; const fn = pendingUnlockAction; pendingUnlockAction = null; close(); if (fn) fn(); }); return; } if (form.id === 'privacy-lock-form') { const code = String(fd.get('passcode') || '').trim(), current = String(fd.get('currentPasscode') || ''); if (code.length < 4) { setFieldError(form, 'passcode', 'Passcode must be at least 4 characters.'); return; } (async () => { if (state.settings.lockHash) { const curHash = await hashPasscode(current); if (curHash !== state.settings.lockHash) { setFieldError(form, 'currentPasscode', 'Current passcode is incorrect.'); return; } } const h = await hashPasscode(code); state.settings.lockHash = h; unlockedThisSession = true; if (save()) { render(); notify(current ? 'Passcode updated.' : 'Privacy lock enabled.'); } })(); return; } if (form.id === 'encrypt-backup-form') { const pw = String(fd.get('password') || ''); if (pw.length < 4) { setFieldError(form, 'password', 'Password must be at least 4 characters.'); return; } encryptBackupText(JSON.stringify(state, null, 2), pw).then(out => { close(); download(`steady-encrypted-backup-${dayKey()}.json`, out, 'application/json'); notify('Encrypted backup downloaded.'); }).catch(() => setFieldError(form, 'password', 'Could not encrypt backup.')); return; } if (form.id === 'decrypt-backup-form') { const pw = String(fd.get('password') || ''); if (!pendingEncryptedBackup) return; if (!pw) { setFieldError(form, 'password', 'Please enter your backup password.'); return; } decryptBackupText(pendingEncryptedBackup, pw).then(plain => { pendingEncryptedBackup = null; pendingImport = validateBackup(JSON.parse(plain)); modal('Restore this backup?', `<p class="tiny muted">This will replace this browser’s records with ${Object.keys(pendingImport.days).length} saved days and ${pendingImport.projects.length} projects. Export your current records first if you want to keep them.</p><div class="dialog-actions">${button('Export current records', 'export')}${button('Replace with backup', 'confirm-import', true)}</div>`); }).catch(() => setFieldError(form, 'password', 'Incorrect password or corrupted encrypted backup.')); return; } if (form.id === 'custom-course-form') { const name = String(fd.get('name')).trim(); if (!name) { setFieldError(form, 'name', 'Please enter a subject name.'); return; } state.customCourses ||= []; let c = state.customCourses.find(x => x.id === form.dataset.id); if (!c) { c = { id: uid(), topics: [] }; state.customCourses.unshift(c); } Object.assign(c, { name, description: String(fd.get('description')).trim(), resourceUrl: safeHttpUrl(fd.get('resourceUrl')) }); if (save()) { close(); if (activeCustomCourse === c.id) renderCustomCourse(c.id); else renderLearning(); notify('Subject saved.'); } return; } if (form.id === 'custom-topic-form') { const c = (state.customCourses || []).find(x => x.id === form.dataset.id), title = String(fd.get('title')).trim(); if (!c || !title) { setFieldError(form, 'title', 'Please enter a topic title.'); return; } c.topics.push({ id: uid(), title, notes: String(fd.get('notes')).trim(), done: false }); if (save()) { renderCustomCourse(c.id); notify('Topic added.'); } return; } if (form.id === 'admin-preferences') { const name = String(fd.get('name')).trim(), gender = String(fd.get('gender') || '').slice(0, 32), religion = String(fd.get('religion') || '').trim().slice(0, 40), rawDob = String(fd.get('dob') || '').trim(), dob = parseDobInput(rawDob), phone = String(fd.get('phone') || '').trim().slice(0, 40), bio = String(fd.get('bio') || '').trim().slice(0, 160); if (!name || name.length < 2) { setFieldError(form, 'name', 'Please enter your name (at least 2 characters).'); return; } if (rawDob && dob === null) { setFieldError(form, 'dob', 'Please enter a valid date in DD/MM/YYYY format.'); return; } if (phone && !/^\+?[\d\s()-]{7,20}$/.test(phone)) { setFieldError(form, 'phone', 'Please enter a valid phone number.'); return; } Object.assign(state.settings, { name, gender, religion, dob, phone, bio, solid: fd.has('solid') }); ensureBirthdayEvent(dob, name); if (save()) { adminProfileMode = 'view'; render(); notify('Preferences saved.'); checkBirthdayWish(); } return; } if (form.classList.contains('roadmap-form')) { const track = form.dataset.track, stages = roadmaps[track], next = stages.find(s => !state.roadmaps?.[track + '/' + s.id]), evidence = String(fd.get('evidence')).trim(); if (next?.id !== form.dataset.stage || evidence.length < 15) return; state.roadmaps ||= {}; state.roadmaps[track + '/' + next.id] = { date: dayKey(), evidence }; if (save()) { renderRoadmap(track); notify('Stage recorded. Your next step is ready.'); } return; } if (form.id === 'lesson-form') { const c = courses.find(c => c.id === activeCourse), l = c.lessons[lessonIndex], feedback = $('#lesson-feedback'); if (Number(fd.get('answer')) !== l.answer) { feedback.textContent = 'Try again. ' + l.why; return; } const evidence = $('#lesson-evidence').value.trim(); if (evidence.length < 15) { feedback.textContent = 'Add a short explanation or practice attempt before saving.'; return; } state.lessons[c.id + '/' + l.id] = { date: dayKey(), evidence }; routineUI.addLessonCard(c.id + '/' + l.id, ({ python: 'Python & ML', maths: 'Maths', dsa: 'DSA', german: 'German', research: 'Research', ielts: 'IELTS' })[c.id] || 'Personal', l.name, l.body + ' ' + l.example); save(); renderLesson(); $('#lesson-feedback').textContent = 'Correct. ' + l.why + ' Your practice has been saved to your profile.'; } if (form.id === 'manual-prayers') { const data = { source: 'Manually entered from your timetable' }; for (const p of prayerNames) { const value = fd.get(p); if (!Number.isFinite(minutes(value))) return; data[p] = value; } day().prayerTimes = data; save(); close(); renderSalah(); } if (form.id === 'project-form') { const title = String(fd.get('title')).trim(); if (!title) return; let p = state.projects.find(p => p.id === form.dataset.id); if (!p) { p = { id: uid(), status: 'Planned' }; state.projects.push(p); } Object.assign(p, { title, due: String(fd.get('due')), note: String(fd.get('note')) }); save(); close(); renderProjects(); } if (form.id === 'book-form') { const title = String(fd.get('title')).trim(); if (!title) return; state.books ||= []; state.books.unshift({ id: uid(), title, author: String(fd.get('author')).trim(), completedDate: String(fd.get('completedDate')), summary: String(fd.get('summary')).trim() }); if (save()) { renderBooks(); notify('Book saved to your completed list.'); } } if (form.id === 'edit-book-form') { const title = String(fd.get('title')).trim(), b = (state.books || []).find(x => x.id === form.dataset.id); if (!title || !b) return; Object.assign(b, { title, author: String(fd.get('author')).trim(), completedDate: String(fd.get('completedDate')), summary: String(fd.get('summary')).trim() }); if (save()) { close(); renderBooks(); notify('Book updated.'); } } if (form.id === 'task-note-form') { const t = day().tasks.find(t => t.id === form.dataset.id); t.note = String(fd.get('note')); save(); close(); notify('Reflection saved.'); } if (form.id === 'focus-reflection') { const timer = state.timer; if (!timer) return; const t = day(timer.day).tasks.find(t => t.id === timer.taskId); if (t) { t.note = String(fd.get('note')); if (fd.has('complete')) t.done = true; } else { const d = day(timer.day), entry = timer.title + ': ' + String(fd.get('note')); if ((d.learned + '\n\n' + entry).length > 20000) { notify('Your daily learning log is full. Copy this reflection before ending the session.'); return; } d.learned = [d.learned, entry].filter(Boolean).join('\n\n'); } selectedDate = timer.day; state.timer = null; save(); close(); view = 'today'; editing = false; render(); notify('Your work and reflection are saved.'); } });
 $('#restore-file').onchange = async e => { const file = e.target.files[0]; if (!file) return; try { if (file.size > 10 * 1024 * 1024) throw Error('This backup is too large. Maximum size is 10 MB.'); const parsed = JSON.parse(await file.text()); if (parsed?.steadyEncrypted === 1) { pendingEncryptedBackup = parsed; modal('Decrypt backup', `<p class="tiny muted">This backup is encrypted. Enter its password to review and restore.</p><form id="decrypt-backup-form"><label class="field">Backup password<input class="input" type="password" name="password" required autofocus></label><div class="dialog-actions"><button class="btn btn-primary">Decrypt</button></div></form>`); } else { pendingImport = validateBackup(parsed); modal('Restore this backup?', `<p class="tiny muted">This will replace this browser’s records with ${Object.keys(pendingImport.days).length} saved days and ${pendingImport.projects.length} projects. Export your current records first if you want to keep them.</p><div class="dialog-actions">${button('Export current records', 'export')}${button('Replace with backup', 'confirm-import', true)}</div>`); } } catch (err) { notify(err.message || 'Could not read this backup.'); } e.target.value = ''; };
 function hslToHex(h, s, l) {
   s /= 100; l /= 100;
@@ -3442,7 +4300,7 @@ function openCustomColorModal() {
   $('#accent-apply').onclick = () => { state.settings.accent = curHex; if (save()) { close(); render(); notify('Custom UI color applied.'); } };
 }
 function checkDate() { const now = dayKey(); if (now !== currentDate) { currentDate = now; selectedDate = now; editing = false; view = 'today'; render(); notify('A new day. Make a plan that works for you.'); } }
-setInterval(() => { tickTimer(); checkDate(); checkSalahAzan(); if (view === 'typing' && typing?.started && !typing.finished && $('#typing-live')) { const elapsed = Date.now() - typing.started; const score = typingScore(typing.target, typing.input, elapsed); $('#typing-live').textContent = `${score.wpm} WPM · ${score.accuracy}% · ${formatTypingClock(elapsed)}`; } }, 1000); setInterval(() => pullSync(true), 15000); window.addEventListener('focus', () => { checkDate(); pullSync(true); }); pullSync(true);
+setInterval(() => { tickTimer(); checkDate(); checkSalahAzan(); if (view === 'typing' && typing?.started && !typing.finished && $('#typing-live')) { const elapsed = Date.now() - typing.started; const score = typingScore(typing.target, typing.input, elapsed); $('#typing-live').textContent = `${score.wpm} WPM · ${score.accuracy}% · ${formatTypingClock(elapsed)}`; } }, 1000); window.addEventListener('focus', () => { checkDate(); });
 document.addEventListener('keydown', e => { if (view !== 'speed' || dialog.open) return; const tag = document.activeElement?.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return; if (e.code === 'Space') { e.preventDefault(); speedToggle(); } else if (e.key === 'r' || e.key === 'R') { e.preventDefault(); stopSpeed(); speed.index = 0; speedDraw(); } else if (e.key === 'ArrowLeft') { e.preventDefault(); stopSpeed(); speed.index = Math.max(0, speed.index - 5); speedDraw(); } else if (e.key === 'ArrowRight') { e.preventDefault(); stopSpeed(); speed.index = Math.min(Math.max(0, speed.words.length - 1), speed.index + 5); speedDraw(); } });
 if ('speechSynthesis' in window) speechSynthesis.getVoices();
 const notebook = createNotebook({ main, state: () => state, save, esc, heading, notify });
@@ -3481,7 +4339,7 @@ function renderProgress() { baserenderProgress(); routineUI.mount("progress"); i
 
 function renderProfile() { baserenderProfile(); routineUI.mount("profile"); }
 
-function renderAdmin() { baserenderAdmin(); (main.querySelector('.admin-grid .admin-col:last-child') || main.querySelector('.admin-grid'))?.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Reset all app data</h2><p class="tiny muted">Export a backup first if there is anything you may want to keep. Reset clears plans, journal entries, learning progress, notebook pages, settings, timers, and local browser snapshots.</p><button class="btn danger-btn" data-action="reset-all-data">Reset all data</button></section>`); routineUI.mount("admin"); if (isWebHost) { fetch('/api/sync-info').then(r => r.json()).then(d => { const el = $('#mac-sync-url'), st = $('#mac-sync-status'); hostQrUrl = d.qrUrl || d.url || ''; if (el) el.textContent = d.url || 'Connect this device to Wi-Fi to get a link URL'; if (st) st.textContent = d.pinConfigured ? 'Sync password is set. Use it on your other devices, or click QR code to link without a password.' : 'Click QR code to link without a password, or set a sync password below.'; }).catch(() => { }); } }
+function renderAdmin() { baserenderAdmin(); (main.querySelector('.admin-grid .admin-col:last-child') || main.querySelector('.admin-grid'))?.insertAdjacentHTML('beforeend', `<section class="panel"><h2>Reset all app data</h2><p class="tiny muted">Export a backup first if there is anything you may want to keep. Reset clears plans, journal entries, learning progress, notebook pages, settings, timers, and local browser snapshots.</p><button class="btn danger-btn" data-action="reset-all-data">Reset all data</button></section>`); routineUI.mount("admin"); }
 
 window.steadyBackupError = message => notify(message);
 window.steadyRefreshReminders = () => { syncTaskReminders(state, true); refreshSalahSchedule(); };
