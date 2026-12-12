@@ -1363,7 +1363,16 @@ export function createNotebook({main,state,save,esc,heading,notify}){
    if(shapesMenuOpen&&!e.target.closest('.ink-shapes-window')){shapesMenuOpen=false;render();}
    return;
   }
-  if(action==='Done'){const cur=page();if(cur?.lockHash)unlockedNotes.delete(cur.id);stored();select('');return;}
+  function closeOpenNote(rerender=false){
+   const cur=page();
+   if(!cur)return false;
+   if(cur.lockHash)unlockedNotes.delete(cur.id);
+   stored();
+   selected='';activePageIndex=0;activeText={pageIndex:-1,index:-1};selection=null;undo=[];redo=[];active=null;shapesMenuOpen=false;
+   if(rerender)render();
+   return true;
+  }
+  if(action==='Done'){closeOpenNote(true);return;}
   if(action==='New note'){createNote('text');return;}
   if(action==='New handwritten'||action==='New page'){createNote('handwritten');return;}
   if(action==='Rename'){renameDialog();return;}
@@ -1495,5 +1504,5 @@ export function createNotebook({main,state,save,esc,heading,notify}){
   if(key==='paper'){const sheet=currentSheet(page()),old=sheet.paper;sheet.paper=value;if(!stored())sheet.paper=old;}
   render();
  });
- return {render};
+ return {render,closeOpenNote:(rerender=false)=>{const cur=page();if(!cur)return false;if(cur.lockHash)unlockedNotes.delete(cur.id);stored();selected='';activePageIndex=0;activeText={pageIndex:-1,index:-1};selection=null;undo=[];redo=[];active=null;shapesMenuOpen=false;if(rerender)render();return true;}};
 }

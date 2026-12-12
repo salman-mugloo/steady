@@ -2606,7 +2606,16 @@ function createNotebook({main,state,save,esc,heading,notify}){
    if(shapesMenuOpen&&!e.target.closest('.ink-shapes-window')){shapesMenuOpen=false;render();}
    return;
   }
-  if(action==='Done'){const cur=page();if(cur?.lockHash)unlockedNotes.delete(cur.id);stored();select('');return;}
+  function closeOpenNote(rerender=false){
+   const cur=page();
+   if(!cur)return false;
+   if(cur.lockHash)unlockedNotes.delete(cur.id);
+   stored();
+   selected='';activePageIndex=0;activeText={pageIndex:-1,index:-1};selection=null;undo=[];redo=[];active=null;shapesMenuOpen=false;
+   if(rerender)render();
+   return true;
+  }
+  if(action==='Done'){closeOpenNote(true);return;}
   if(action==='New note'){createNote('text');return;}
   if(action==='New handwritten'||action==='New page'){createNote('handwritten');return;}
   if(action==='Rename'){renameDialog();return;}
@@ -2738,7 +2747,7 @@ function createNotebook({main,state,save,esc,heading,notify}){
   if(key==='paper'){const sheet=currentSheet(page()),old=sheet.paper;sheet.paper=value;if(!stored())sheet.paper=old;}
   render();
  });
- return {render};
+ return {render,closeOpenNote:(rerender=false)=>{const cur=page();if(!cur)return false;if(cur.lockHash)unlockedNotes.delete(cur.id);stored();selected='';activePageIndex=0;activeText={pageIndex:-1,index:-1};selection=null;undo=[];redo=[];active=null;shapesMenuOpen=false;if(rerender)render();return true;}};
 }
 
 function validateBackup(value){const clean=validateCoreBackup(value);validateAIStorage(clean.ai);clean.roadmaps=validateRoadmapStorage(clean.roadmaps);clean.routine=validateRoutine(clean.routine);clean.academy=validateAcademy(clean.academy);clean.notebook=validateNotebook(clean.notebook);return clean;}
@@ -3498,7 +3507,7 @@ function close() { if (onboardingLocked) return; dialog.close(); }
 function newTask(title = '', category = 'Personal', start = '', end = '') { return { id: uid(), title, category, start, end, done: false, note: '' }; }
 function stopSpeed() { speed.playing = false; clearTimeout(speed.timer); speed.timer = null; }
 function isMuslimUser() { return state.settings.religion === 'Muslim'; }
-function setView(next) { stopSpeed(); if (next === 'salah' && !isMuslimUser()) next = 'today'; if (next === 'journal' && state.settings.lockHash && !unlockedThisSession) { requireUnlock(() => setView(next)); return; } if (next === 'coach') aiUI.setDate(dayKey()); view = next; editing = false; activeCourse = null; activeRoadmap = null; activeCustomCourse = null; if (next === 'today') selectedDate = dayKey(); if (next === 'journal' || next === 'salah') selectedDate = dayKey(); if (next === 'typing') resetTyping(); render(); main.classList.remove('view-enter'); void main.offsetWidth; main.classList.add('view-enter'); main.focus({ preventScroll: true }); }
+function setView(next) { stopSpeed(); if (view === 'notebook' && next !== 'notebook') notebook.closeOpenNote?.(false); if (next === 'salah' && !isMuslimUser()) next = 'today'; if (next === 'journal' && state.settings.lockHash && !unlockedThisSession) { requireUnlock(() => setView(next)); return; } if (next === 'coach') aiUI.setDate(dayKey()); view = next; editing = false; activeCourse = null; activeRoadmap = null; activeCustomCourse = null; if (next === 'today') selectedDate = dayKey(); if (next === 'journal' || next === 'salah') selectedDate = dayKey(); if (next === 'typing') resetTyping(); render(); main.classList.remove('view-enter'); void main.offsetWidth; main.classList.add('view-enter'); main.focus({ preventScroll: true }); }
 const accentHexMap = { sage: '#b7e4d1', ocean: '#9bd0ff', amber: '#f1c67f', violet: '#cbb8ff', rose: '#f3b8c8', slate: '#cfd9df', teal: '#6ee7b7', coral: '#fda488', indigo: '#a5b4fc', emerald: '#86efac', crimson: '#fca5a5', gold: '#fde047' };
 function applyAccentTheme(accent) {
   const val = accent || 'sage';

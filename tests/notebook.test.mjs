@@ -245,4 +245,22 @@ test('multi-page handwritten notes, shapes, styled textBlocks, and shapeHit vali
   });
   assert.equal(prevented, true);
   assert.equal(s.notebook[0].textBlocks[0].bold, false);
+
+  // Closing open note when switching sections saves and collapses it
+  let saveCalls = 0;
+  const nb2 = createNotebook({
+    main,
+    state: () => s,
+    save: () => { saveCalls++; return true; },
+    esc: v => String(v ?? ''),
+    heading: () => '',
+    notify: () => {}
+  });
+  nb2.render();
+  listeners.click({ target: { closest: sel => (sel === '[data-note-select]' ? { dataset: { noteSelect: 'ink-multi' } } : null) } });
+  assert.match(main.innerHTML, /data-ink="Done"/);
+  assert.equal(nb2.closeOpenNote(false), true);
+  assert.equal(saveCalls > 0, true);
+  nb2.render();
+  assert.doesNotMatch(main.innerHTML, /data-ink="Done"/);
 });
