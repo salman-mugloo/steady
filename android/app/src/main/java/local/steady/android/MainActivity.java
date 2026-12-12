@@ -263,7 +263,9 @@ public final class MainActivity extends android.app.Activity {
             });
         }
         @JavascriptInterface public void disableReminders() {
-            runOnUiThread(() -> cancelScheduled("task"));
+            runOnUiThread(() -> {
+                try { scheduleReminders("{\"enabled\":false,\"items\":[]}", "task"); } catch (Exception ignored) { }
+            });
         }
         @JavascriptInterface public void checkNotificationStatus() {
             runOnUiThread(() -> {
