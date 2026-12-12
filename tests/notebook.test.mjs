@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { emptyState } from '../dist/core.js';
 import { validateBackup } from '../dist/backup.js';
-import { validateNotebook, createNotebook } from '../dist/notebook.js';
+import { validateNotebook, createNotebook, shapeHit } from '../dist/notebook.js';
 
 test('normal notes and handwritten notes survive backup validation and legacy pages remain valid', () => {
   const s = emptyState();
@@ -154,4 +154,95 @@ test('createNotebook renders both normal and handwritten notes, filters, and sav
   assert.match(main.innerHTML, /note-grid/);
   assert.match(main.innerHTML, /My updated title/);
   assert.equal(notices.length, 0);
+});
+
+test('multi-page handwritten notes, shapes, styled textBlocks, and shapeHit validate and work', () => {
+  const s = emptyState();
+  s.notebook = [
+    {
+      id: 'ink-multi',
+      kind: 'handwritten',
+      title: 'Geometry notes',
+      paper: 'Grid',
+      background: '#fffdf6',
+      strokes: [],
+      shapes: [
+        { type: 'rect', color: '#202b31', size: 4, x1: 100, y1: 100, x2: 300, y2: 240 },
+        { type: 'arrow', color: '#235b9e', size: 3, x1: 50, y1: 50, x2: 200, y2: 50 }
+      ],
+      textBlocks: [
+        { x: 120, y: 140, text: 'Area', color: '#202b31', fontFamily: 'serif', fontSize: 24, bold: true, italic: false, underline: true }
+      ],
+      pages: [
+        { paper: 'Ruled', background: '#fffdf6', strokes: [], shapes: [], textBlocks: [] }
+      ]
+    }
+  ];
+
+  const restored = validateBackup(s);
+  assert.equal(restored.notebook[0].pages.length, 1);
+  assert.equal(restored.notebook[0].shapes.length, 2);
+  assert.equal(restored.notebook[0].textBlocks[0].bold, true);
+
+  assert.throws(() => validateNotebook([{ id: 'bad-sh', kind: 'handwritten', title: 'Bad', paper: 'Blank', strokes: [], shapes: [{ type: 'star', color: '#202b31', size: 4, x1: 0, y1: 0, x2: 10, y2: 10 }] }]));
+  assert.throws(() => validateNotebook([{ id: 'bad-tb', kind: 'handwritten', title: 'Bad', paper: 'Blank', strokes: [], textBlocks: [{ x: 10, y: 10, text: 'Hi', color: '#202b31', fontFamily: 'comic' }] }]));
+
+  assert.equal(shapeHit({ type: 'rect', size: 4, x1: 100, y1: 100, x2: 300, y2: 240 }, 100, 150), true);
+  assert.equal(shapeHit({ type: 'rect', size: 4, x1: 100, y1: 100, x2: 300, y2: 240 }, 500, 500), false);
+
+  const listeners = {};
+  const main = {
+    innerHTML: '',
+    addEventListener(type, fn) { listeners[type] = fn; },
+    querySelector() { return null; },
+    querySelectorAll() { return []; }
+  };
+  const nb = createNotebook({
+    main,
+    state: () => s,
+    save: () => true,
+    esc: v => String(v ?? ''),
+    heading: () => '',
+    notify: () => {}
+  });
+
+  nb.render();
+  listeners.click({ target: { closest: sel => (sel === '[data-note-select]' ? { dataset: { noteSelect: 'ink-multi' } } : null) } });
+  assert.match(main.innerHTML, /data-ink="Add page"/);
+  assert.match(main.innerHTML, /data-ink="Shapes"/);
+  assert.match(main.innerHTML, /data-ink="Select"/);
+  assert.match(main.innerHTML, /Page 1 of 2/);
+
+  // Add another page via the plus button below the note
+  listeners.click({ target: { closest: sel => (sel === '[data-ink]' ? { dataset: { ink: 'Add page' } } : null) } });
+  assert.equal(s.notebook[0].pages.length, 2);
+  assert.match(main.innerHTML, /Page 3 of 3/);
+  assert.match(main.innerHTML, /ink-color-wheel/);
+
+  // Switch to Shapes tool and verify scrollable shapes window with 32 shape icons is rendered
+  listeners.click({ target: { closest: sel => (sel === '[data-ink]' ? { dataset: { ink: 'Shapes' } } : null) } });
+  assert.match(main.innerHTML, /ink-shapes-window/);
+  const shapeMatches = main.innerHTML.match(/data-ink-shape="/g) || [];
+  assert.equal(shapeMatches.length, 32);
+  assert.match(main.innerHTML, /data-ink-page-resize="0"/);
+  assert.match(main.innerHTML, /ink-btn-label/);
+  assert.deepEqual(emptyState().settings.hiddenSections, ['journey']);
+
+  // Custom page height validates
+  s.notebook[0].height = 2400;
+  assert.equal(validateNotebook(s.notebook)[0].height, 2400);
+  assert.throws(() => validateNotebook([{ id: 'bad-h', kind: 'handwritten', title: 'Bad', paper: 'Blank', height: 200, strokes: [] }]));
+
+  // Keyboard shortcut Ctrl+B toggles bold on focused text block
+  let prevented = false;
+  listeners.keydown({
+    ctrlKey: true,
+    metaKey: false,
+    altKey: false,
+    key: 'b',
+    preventDefault() { prevented = true; },
+    target: { dataset: { inkText: '0', inkPage: '0' } }
+  });
+  assert.equal(prevented, true);
+  assert.equal(s.notebook[0].textBlocks[0].bold, false);
 });
