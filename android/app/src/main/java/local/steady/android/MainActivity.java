@@ -151,6 +151,7 @@ public final class MainActivity extends android.app.Activity {
                 + "taskReminders:{postMessage:v=>SteadyAndroid.schedule(JSON.stringify(v),'task')},"
                 + "salahReminders:{postMessage:v=>SteadyAndroid.schedule(JSON.stringify(v),'salah')},"
                 + "enableReminders:{postMessage:()=>SteadyAndroid.requestNotifications()},"
+                + "notificationStatus:{postMessage:()=>SteadyAndroid.checkNotificationStatus()},"
                 + "testReminders:{postMessage:()=>SteadyAndroid.testReminder()},"
                 + "batterySettings:{postMessage:()=>SteadyAndroid.openBatterySettings()},"
                 + "enableSalah:{postMessage:()=>SteadyAndroid.enableSalah()},"
@@ -257,6 +258,26 @@ public final class MainActivity extends android.app.Activity {
                 }
                 if (!needPerm && webView != null) {
                     webView.evaluateJavascript("window.steadyNotificationStatus?.(true)", null);
+                }
+            });
+        }
+        @JavascriptInterface public void checkNotificationStatus() {
+            runOnUiThread(() -> {
+                NotificationManager nm = getSystemService(NotificationManager.class);
+                boolean notifOn = nm != null && nm.areNotificationsEnabled();
+                boolean permOn = Build.VERSION.SDK_INT < 33 || checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED;
+                boolean exactOn = true;
+                if (Build.VERSION.SDK_INT >= 31) {
+                    AlarmManager alarms = getSystemService(AlarmManager.class);
+                    exactOn = alarms != null && alarms.canScheduleExactAlarms();
+                }
+                String msg = (!notifOn || !permOn)
+                        ? "Notifications are disabled on this device. Tap Enable notifications or allow Steady notifications in phone settings."
+                        : (!exactOn
+                            ? "Notifications are enabled, but exact alarms are off. Tap Enable notifications to allow exact alarm timing."
+                            : "Notifications and exact alarms are enabled on this device.");
+                if (webView != null) {
+                    webView.evaluateJavascript("window.steadyNotificationDetail?.(" + org.json.JSONObject.quote(msg) + ")", null);
                 }
             });
         }
