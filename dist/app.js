@@ -1331,22 +1331,10 @@ function flushAllPendingState() {
       const cur = JSON.stringify(state);
       if (cur !== lastStored) save();
     }
-    let openModal = null;
-    if (dialog?.open && $('#chatgpt-plan-form')) {
-      openModal = {
-        type: 'chatgpt-plan',
-        start: $('#cgpt-start')?.value || '09:00',
-        end: $('#cgpt-end')?.value || '21:00',
-        priorities: $('#cgpt-priorities')?.value || '',
-        reply: $('#chatgpt-plan-form [name="reply"]')?.value || ''
-      };
-    }
     localStorage.setItem('steady.session', JSON.stringify({
-      view,
       selectedDate,
       editing,
-      onboardDraft: state.settings.onboarded ? null : onboardDraft,
-      modal: openModal
+      onboardDraft: state.settings.onboarded ? null : onboardDraft
     }));
   } catch { }
 }
@@ -1356,17 +1344,14 @@ window.addEventListener('pagehide', flushAllPendingState);
 window.addEventListener('beforeunload', flushAllPendingState);
 window.addEventListener('blur', flushAllPendingState);
 
-let restoredModal = null;
 try {
   const sess = JSON.parse(localStorage.getItem('steady.session') || 'null');
   if (sess && typeof sess === 'object') {
     if (typeof sess.selectedDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(sess.selectedDate)) selectedDate = sess.selectedDate;
     if (typeof sess.editing === 'boolean') editing = sess.editing;
-    if (typeof sess.view === 'string' && sess.view !== 'journal') view = sess.view;
     if (!state.settings.onboarded && sess.onboardDraft && typeof sess.onboardDraft === 'object') {
       Object.assign(onboardDraft, sess.onboardDraft);
     }
-    if (sess.modal?.type === 'chatgpt-plan') restoredModal = sess.modal;
   }
 } catch { }
 
@@ -1374,13 +1359,6 @@ if (previewView) { document.getElementById('app-splash')?.remove(); view = previ
 else if (!state.settings.onboarded && (!lastStored || !state.settings.name?.trim()) && !blocked) { showOnboardingModal(); }
 else {
   render();
-  if (restoredModal?.type === 'chatgpt-plan') {
-    openChatGPTPlanModal();
-    if ($('#cgpt-start')) $('#cgpt-start').value = restoredModal.start || '09:00';
-    if ($('#cgpt-end')) $('#cgpt-end').value = restoredModal.end || '21:00';
-    if ($('#cgpt-priorities')) $('#cgpt-priorities').value = restoredModal.priorities || '';
-    if ($('#chatgpt-plan-form [name="reply"]')) $('#chatgpt-plan-form [name="reply"]').value = restoredModal.reply || '';
-  }
   setTimeout(checkBirthdayWish, 1300);
 }
 window.steadyNotificationStatus = ok => notify(ok ? 'Notifications enabled!' : 'Please allow notifications in phone settings.');
