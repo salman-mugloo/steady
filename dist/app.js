@@ -296,13 +296,23 @@ function applyAccentTheme(accent) {
   const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
   const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
   const ink = lum > 0.56 ? '#112220' : '#ffffff';
+  const deepScale = lum > 0.65 ? 0.38 : lum > 0.4 ? 0.5 : 0.72;
+  const dr = Math.round(r * deepScale), dg = Math.round(g * deepScale), db = Math.round(b * deepScale);
+  const deep = `rgb(${dr},${dg},${db})`;
+  const bgDark = `radial-gradient(circle at 20% 20%, rgb(${Math.round(24 + r * 0.16)},${Math.round(30 + g * 0.16)},${Math.round(36 + b * 0.16)}), rgb(${Math.round(14 + r * 0.1)},${Math.round(18 + g * 0.1)},${Math.round(22 + b * 0.1)}))`;
+  const bgLight = `rgb(${Math.round(224 + r * 0.12)},${Math.round(228 + g * 0.12)},${Math.round(230 + b * 0.12)})`;
   const root = document.documentElement;
   root.dataset.accent = /^#[0-9a-f]{6}$/i.test(val) ? 'custom' : val;
   root.style.setProperty('--accent', hex);
+  root.style.setProperty('--accent-rgb', `${r},${g},${b}`);
   root.style.setProperty('--mint', hex);
   root.style.setProperty('--accent-ink', ink);
+  root.style.setProperty('--accent-deep', deep);
   root.style.setProperty('--accent-soft', `rgba(${r},${g},${b},0.18)`);
+  root.style.setProperty('--accent-tint', `rgba(${r},${g},${b},0.11)`);
   root.style.setProperty('--accent-border', `rgba(${r},${g},${b},0.52)`);
+  root.style.setProperty('--accent-bg-dark', bgDark);
+  root.style.setProperty('--accent-bg-light', bgLight);
 }
 function render() { if (view === 'salah' && !isMuslimUser()) view = 'today'; if (view === 'journey' && (state.settings.hiddenSections || []).includes('journey')) view = 'today'; document.querySelectorAll('nav [data-nav], .top-actions [data-nav]').forEach(b => b.hidden = (state.settings.hiddenSections || []).includes(b.dataset.nav) || (b.dataset.nav === 'coach' && !hasConfiguredAI()) || (b.dataset.nav === 'salah' && !isMuslimUser())); document.body.classList.toggle('solid', state.settings.solid); applyAccentTheme(state.settings.accent); $('#profile-name').innerHTML = `${esc(state.settings.name || 'Your profile')}<small>Your personal space</small>`; const ini = initials(state.settings.name || 'Steady User'); $$('.profile-link .avatar, .top-avatar-btn .avatar').forEach(av => { av.textContent = ini; }); $$('[data-nav]').forEach(b => { const active = b.dataset.nav === (['academy', 'typing', 'writing'].includes(view) ? 'learn' : view); b.classList.toggle('active', active); if (active) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); }); $('.bottom-dock button.active')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); if (view === 'today') { if (!day().planned || editing) renderPlanner(); else renderDashboard(); } else if (view === 'calendar') renderCalendar(); else if (view === 'academy') academy.draw(); else if (view === 'learn') activeCustomCourse ? renderCustomCourse(activeCustomCourse) : activeRoadmap ? renderRoadmap(activeRoadmap) : activeCourse ? renderLesson() : renderLearning(); else if (view === 'notebook') notebook.render(); else if (view === 'journal') { if (state.settings.lockHash && !unlockedThisSession) requireUnlock(() => setView('journal')); else renderJournal(); } else if (view === 'salah') renderSalah(); else if (view === 'progress') renderProgress(); else if (view === 'typing') renderTyping(); else if (view === 'speed') renderSpeedReader(); else if (view === 'projects') renderProjects(); else if (view === 'books') renderBooks(); else if (view === 'journey') renderJourney(); else if (view === 'profile') renderProfile(); else if (view === 'admin') renderAdmin(); else if (view === 'writing') aiUI.renderWriting(); else if (view === 'coach') aiUI.renderCoach(); tickTimer(); }
 function openAppDrawer() {
