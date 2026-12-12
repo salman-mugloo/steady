@@ -521,7 +521,7 @@ html.theme-light .icon-choice[aria-pressed="true"]{border-color:#1c2c26;outline-
 .admin-collapse>summary::-webkit-details-marker{display:none}
 .admin-collapse>summary::after{content:'▼';font-size:12px;line-height:1;opacity:.75;transition:transform .2s cubic-bezier(.22,1,.36,1);flex-shrink:0}
 .admin-collapse[open]>summary::after{transform:rotate(180deg)}
-.admin-collapse-body{padding-top:14px;transition:opacity .18s ease-out,transform .18s ease-out}
+.admin-collapse-body{padding:14px 6px 4px;transition:opacity .18s ease-out,transform .18s ease-out}
 .admin-collapse:not([open]) .admin-collapse-body{opacity:0;transform:translateY(-4px)}
 .admin-collapse::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
 .admin-collapse:not([open])::details-content{block-size:0}
