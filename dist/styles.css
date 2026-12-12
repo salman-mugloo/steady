@@ -23,7 +23,7 @@ html.theme-light .field-error{color:#b42318}
 .routine-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.routine-panel{margin:20px 0;padding:18px;border:1px solid var(--line);border-radius:20px;background:#ffffff0b}.routine-panel summary{cursor:pointer;margin-bottom:14px}.routine-outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.revision-choice{display:inline-block;margin:8px 14px 8px 0}.revision-answer{white-space:pre-wrap;padding:20px;background:#ffffff16;border-radius:16px}[data-routine-form] .btn{margin:10px 6px 0 0}#dialog-body>.btn{margin:6px}@media(max-width:800px){.routine-outcomes{grid-template-columns:1fr}}
 
 /* Requested UI fix: group the planner's secondary actions and render them as buttons. */
-.planner-secondary-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 2px}
+.planner-secondary-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 18px}
 .planner-secondary-actions .btn,.planner-secondary-actions .add-task{margin-top:0;padding:10px 15px;min-height:40px;border-radius:12px;background:linear-gradient(130deg,#ffffff1c,#ffffff09);border-color:#ffffff3d;color:#f5f9fc;font-size:12px;font-weight:500}
 .planner-secondary-actions .btn:hover{background:#ffffff26;border-color:#ffffff5c}
 .planner-secondary-actions .ai-plan-btn{color:var(--mint);border-color:#cdeee057;background:linear-gradient(130deg,#d6f4ea20,#b8e3d50d)}
@@ -649,3 +649,5 @@ html.theme-light[data-accent] .cal-cell.selected,html.theme-light[data-accent] .
 html.theme-light[data-accent] .typing-level-card.active,html.theme-light[data-accent] .prayer-toggle[data-status="prayed"]{border-color:rgba(var(--accent-rgb),.55);background:rgba(var(--accent-rgb),.22)}
 html.theme-light[data-accent] input[type="checkbox"],html.theme-light[data-accent] input[type="radio"]{accent-color:var(--accent-deep)}
 html.theme-light[data-accent] .solid .glass,html.theme-light[data-accent] .solid .panel{background:rgb(244,247,248)}
+.panel+.panel{margin-top:20px}
+.admin-grid .panel,.split .panel,.course-grid .panel,.stack .panel{margin-top:0}
