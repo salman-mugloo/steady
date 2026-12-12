@@ -151,6 +151,7 @@ public final class MainActivity extends android.app.Activity {
                 + "taskReminders:{postMessage:v=>SteadyAndroid.schedule(JSON.stringify(v),'task')},"
                 + "salahReminders:{postMessage:v=>SteadyAndroid.schedule(JSON.stringify(v),'salah')},"
                 + "enableReminders:{postMessage:()=>SteadyAndroid.requestNotifications()},"
+                + "disableReminders:{postMessage:()=>SteadyAndroid.disableReminders()},"
                 + "notificationStatus:{postMessage:()=>SteadyAndroid.checkNotificationStatus()},"
                 + "testReminders:{postMessage:()=>SteadyAndroid.testReminder()},"
                 + "batterySettings:{postMessage:()=>SteadyAndroid.openBatterySettings()},"
@@ -260,6 +261,9 @@ public final class MainActivity extends android.app.Activity {
                     webView.evaluateJavascript("window.steadyNotificationStatus?.(true)", null);
                 }
             });
+        }
+        @JavascriptInterface public void disableReminders() {
+            runOnUiThread(() -> cancelScheduled("task"));
         }
         @JavascriptInterface public void checkNotificationStatus() {
             runOnUiThread(() -> {
