@@ -4,7 +4,7 @@ One codebase, zero cloud lock-in, and passwordless QR Wi-Fi sync across your dev
 
 | Device | Direct Link / Install | Notes |
 | :--- | :--- | :--- |
-| **Android** (Phones & Tablets) | [Download Steady-Android.apk](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-Android.apk) | Install the APK directly; supports QR sync, Azan/task alarms, and offline PDF export. |
+| **Android** (Phones & Tablets) | [Download Steady-Android.apk](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-Android.apk) | Install the APK directly; supports QR sync, Task alarms, and offline PDF export. |
 | **Windows Laptops** | [Download Steady-Windows.zip](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-Windows.zip) | Unzip and double-click `Start-Steady.bat` (requires Node.js 20+). |
 | **Macs (macOS)** | [Download Steady-macOS.zip](https://github.com/salman-mugloo/steady/releases/latest/download/Steady-macOS.zip) | Unzip and open `Start-Steady.command` (requires Node.js 20+). |
 | **iPad & iPhone (iOS / iPadOS)** | [Open Steady Web App (PWA)](https://salman-mugloo.github.io/steady/) | Open in Safari → **Share → Add to Home Screen** for full-screen offline use. |
